@@ -82,14 +82,14 @@ class Options{
     public static function get_recommended_themes(){
         $recommended_themes = array(
             'twentynineteen' => array(
-                'name'  => 'Twenty Nineteen',
-                'slug'  => 'twentynineteen',
-                'url'   => 'https://wordpress.org/themes/twentynineteen/',
+                'name'  => 'Twenty Twenty',
+                'slug'  => 'twentytwenty',
+                'url'   => 'https://wordpress.org/themes/twentytwenty/',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             ),
             'twentynineteen2' => array(
-                'name'  => 'Twenty Nineteen 2',
-                'slug'  => 'twentynineteen2',
+                'name'  => 'Twenty Nineteen',
+                'slug'  => 'twentynineteen',
                 'url'   => 'https://wordpress.org/themes/twentynineteen/',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             )
@@ -133,14 +133,14 @@ class Options{
                                 $data[$count]['version'] = trim($temp[0]);
                             }
                         }
-                        if (strpos($element, '* new:') !== false) {
-                            $data[$count]['new'][] = trim(str_replace('* new:', '', $element));
+                        if (strpos($element, '* New:') !== false) {
+                            $data[$count]['new'][] = trim(str_replace('* New:', '', $element));
                         }
-                        if (strpos($element, '* fix:') !== false) {
-                            $data[$count]['fix'][] = trim(str_replace('* fix:', '', $element));
+                        if (strpos($element, '* Fix:') !== false) {
+                            $data[$count]['fix'][] = trim(str_replace('* Fix:', '', $element));
                         }
-                        if (strpos($element, '* update:') !== false) {
-                            $data[$count]['update'][] = trim(str_replace('* update:', '', $element));
+                        if (strpos($element, '* Update:') !== false) {
+                            $data[$count]['update'][] = trim(str_replace('* Update:', '', $element));
                         }
                     }
                 }
@@ -236,7 +236,7 @@ class Options{
             $html .= '<div class="ultp-setting-header">';
                 $html .= '<h2><span class="dashicons dashicons-megaphone"></span>'.__('Support', 'ultimate-post').'</h2>';
                 $html .= '<p>'.esc_html__('Need help with Ultimate Post Block? Ask a question and get help from the support staff. Don not forget to read the documentation first.', 'ultimate-post').'</p>';
-                $html .= '<a target="_blank" href="https://www.wpxpo.com/documentation/"><span class="dashicons dashicons-book"></span> '.__('Documentation', 'ultimate-post').'</a>';
+                $html .= '<a target="_blank" href="https://www.wpxpo.com/docs/"><span class="dashicons dashicons-book"></span> '.__('Documentation', 'ultimate-post').'</a>';
                 // $html .= '<a target="_blank" href="https://www.facebook.com/"><span class="dashicons dashicons-facebook"></span> '.__('Facebook Group', 'ultimate-post').'</a>';
                 $html .= '<a target="_blank" href="https://www.wpxpo.com/support/"><span class="dashicons dashicons-format-chat"></span> '.__('Submit a Ticket', 'ultimate-post').'</a>';
             $html .= '</div>';

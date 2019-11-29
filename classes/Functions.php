@@ -13,11 +13,11 @@ class Functions{
     // Query Builder
     public function get_query($attr) {
         $query_args = array(
-            'posts_per_page' => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
-            'post_type' => isset($attr['queryType']) ? $attr['queryType'] : 'post',
-            'orderby' => isset($attr['queryOrderBy']) ? $attr['queryOrderBy'] : 'date',
-            'order' => isset($attr['queryOrder']) ? $attr['queryOrder'] : 'desc',
-            'paged' => isset($attr['paged']) ? $attr['paged'] : 1,
+            'posts_per_page'    => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
+            'post_type'         => isset($attr['queryType']) ? $attr['queryType'] : 'post',
+            'orderby'           => isset($attr['queryOrderBy']) ? $attr['queryOrderBy'] : 'date',
+            'order'             => isset($attr['queryOrder']) ? $attr['queryOrder'] : 'desc',
+            'paged'             => isset($attr['paged']) ? $attr['paged'] : 1,
         );
 
         if(isset($attr['queryOffset']) && $attr['queryOffset'] && !($query_args['paged'] > 1) ){

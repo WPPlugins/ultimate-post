@@ -1,6 +1,8 @@
 <?php
 namespace ULTP\blocks;
+
 defined('ABSPATH') || exit;
+
 class Post_Grid_1{
     public function __construct() {
         add_action('init', array($this, 'register'));

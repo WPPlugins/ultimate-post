@@ -9,33 +9,28 @@ class Initialization{
     private $api_endpoint = 'https://demo.wpxpo.com/wp-json/restapi/v2/';
 
     public function __construct(){
-        
-        do_action('ultp_before_load');
-
         $this->requires();
         $this->blocks();
 
-        add_action('wp_head',                      array($this, 'popular_posts_tracker_callback'));
-        add_filter('block_categories',             array($this, 'register_category_callback'), 10, 2); // Block Category Register
-        add_action('after_setup_theme',            array($this, 'add_image_size'));
+        add_action('wp_head',                       array($this, 'popular_posts_tracker_callback'));
+        add_filter('block_categories',              array($this, 'register_category_callback'), 10, 2); // Block Category Register
+        add_action('after_setup_theme',             array($this, 'add_image_size'));
 
-        add_action('enqueue_block_editor_assets',  array($this, 'register_scripts_back_callback')); // Only editor
-        add_action('admin_enqueue_scripts',        array($this, 'register_scripts_option_panel_callback')); // Option Panel
-        add_action('wp_enqueue_scripts',           array($this, 'register_scripts_front_callback')); // Both frontend
+        add_action('enqueue_block_editor_assets',   array($this, 'register_scripts_back_callback')); // Only editor
+        add_action('admin_enqueue_scripts',         array($this, 'register_scripts_option_panel_callback')); // Option Panel
+        add_action('wp_enqueue_scripts',            array($this, 'register_scripts_front_callback')); // Both frontend
 
-        add_action('wp_ajax_ultp_next_prev',     array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call
-        add_action('wp_ajax_ultp_filter',        array($this, 'ultp_filter_callback')); // Next Previous AJAX Call
-        add_action('wp_ajax_ultp_pagination',    array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
+        add_action('wp_ajax_ultp_next_prev',        array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call
+        add_action('wp_ajax_ultp_filter',           array($this, 'ultp_filter_callback')); // Next Previous AJAX Call
+        add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
 
-        add_action('wp_ajax_get_all_layouts',    array($this, 'get_all_layouts_callback')); // All Layout AJAX Call
-        add_action('wp_ajax_get_all_sections',   array($this, 'get_all_sections_callback')); // All Section AJAX Call
-        add_action('wp_ajax_get_single_section', array($this, 'get_single_section_callback')); // Page Number AJAX Call
+        add_action('wp_ajax_get_all_layouts',       array($this, 'get_all_layouts_callback')); // All Layout AJAX Call
+        add_action('wp_ajax_get_all_sections',      array($this, 'get_all_sections_callback')); // All Section AJAX Call
+        add_action('wp_ajax_get_single_section',    array($this, 'get_single_section_callback')); // Page Number AJAX Call
         
         register_activation_hook(ULTP_PATH.'ultimate-post.php', array($this, 'install_hook'));
 
-        add_action( 'activated_plugin', array($this, 'activation_redirect'));
-
-        do_action('ultp_after_load' );
+        add_action( 'activated_plugin',             array($this, 'activation_redirect'));
     }
 
     public function register_scripts_option_panel_callback(){
@@ -73,7 +68,7 @@ class Initialization{
     // Only Backend
     public function register_scripts_back_callback() {
         $this->register_scripts_common();
-        wp_enqueue_script('ultp-blocks-editor-script', ULTP_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), ULTP_VER, true);
+        wp_enqueue_script('ultp-blocks-editor-script', ULTP_URL.'assets/js/editor.blocks.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), ULTP_VER, true);
         wp_enqueue_style('ultp-blocks-editor-css', ULTP_URL.'assets/css/blocks.editor.css', array(), ULTP_VER);
         if(is_rtl()){ wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER); }
         wp_localize_script('ultp-blocks-editor-script', 'ultp_data', array(
@@ -208,11 +203,11 @@ class Initialization{
             return ;
         }
 
-        $paged = sanitize_text_field($_POST['paged']);
-        $blockId = sanitize_text_field($_POST['blockId']);
-        $postId = sanitize_text_field($_POST['postId']);
-        $blockRaw = sanitize_text_field($_POST['blockName']);
-        $blockName = str_replace('_','/', $blockRaw);
+        $paged      = sanitize_text_field($_POST['paged']);
+        $blockId    = sanitize_text_field($_POST['blockId']);
+        $postId     = sanitize_text_field($_POST['postId']);
+        $blockRaw   = sanitize_text_field($_POST['blockName']);
+        $blockName  = str_replace('_','/', $blockRaw);
 
         if( $paged && $blockId && $postId && $blockName ) {
             $post = get_post($postId); 

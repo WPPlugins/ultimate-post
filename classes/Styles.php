@@ -129,12 +129,9 @@ class Styles {
 	// Save Import CSS in the top of the File
 	public function set_top_css($get_css = ''){
 		$css_url = "@import url('https://fonts.googleapis.com/css?family=";
-		$google_font_exists = substr_count($get_css, $css_url);
-		if ($google_font_exists){
-			$pattern = sprintf(
-				'/%s(.+?)%s/ims',
-				preg_quote($css_url, '/'), preg_quote("');", '/')
-			);
+		$font_exists = substr_count($get_css, $css_url);
+		if ($font_exists){
+			$pattern = sprintf('/%s(.+?)%s/ims', preg_quote($css_url, '/'), preg_quote("');", '/'));
 			if (preg_match_all($pattern, $get_css, $matches)) {
 				$fonts = $matches[0];
 				$get_css = str_replace($fonts, '', $get_css);

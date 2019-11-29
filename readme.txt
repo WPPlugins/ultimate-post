@@ -22,6 +22,7 @@ Dynamic slider using posts is now easier to make using ultimate post blocks. Sli
 
 Using Ultimate Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code.  
 
+[layouts](https://demo.wpxpo.com/layouts/) || [Sections](https://demo.wpxpo.com/sections/) || [Documentation](https://www.wpxpo.com/docs/)
 
 = What you can be made using this plugin? =
 
@@ -59,15 +60,15 @@ These Gutenberg post blocks come with a lot of key features.
 
 <strong>Block List:</strong>
 <ul>
-    <li><a href="https://demo.wpxpo.com/sections/post-list-1/" target="_blank">Post List #1</a>: Display your blog page listing with top big image design.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-list2/" target="_blank">Post List #2</a>: Display dynamic posts with first post bold design.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-list-3/" target="_blank">Post List #3</a>: Display your blog page listing with side image design.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-grid1/" target="_blank">Post Grid #1</a>: Display grid posts with a top big image.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-grid2/" target="_blank">Post Grid #2</a>: Display grid post with gradient overlay style.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-grid3/" target="_blank">Post Grid #3</a>: Display gradient grid post with top bold design.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-grid4/" target="_blank">Post Grid #4</a>: Display gradient grid post with left bold design.</li>
-    <li><a href="https://demo.wpxpo.com/sections/post-slide1/" target="_blank">Post Slider #1</a>: Display dynamic slider from your blog post.</li>
-    <li><a href="https://demo.wpxpo.com/block-heading/" target="_blank">Heading</a>: Display heading of a specific section with lot of premade design.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-1/" target="_blank">Post List #1</a>: Display your blog page listing with top big image design.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-2/" target="_blank">Post List #2</a>: Display dynamic posts with first post bold design.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-3/" target="_blank">Post List #3</a>: Display your blog page listing with side image design.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-1/" target="_blank">Post Grid #1</a>: Display grid posts with a top big image.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-2/" target="_blank">Post Grid #2</a>: Display grid post with gradient overlay style.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-3/" target="_blank">Post Grid #3</a>: Display gradient grid post with top bold design.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-4/" target="_blank">Post Grid #4</a>: Display gradient grid post with left bold design.</li>
+    <li><a href="https://demo.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1</a>: Display dynamic slider from your blog post.</li>
+    <li><a href="https://demo.wpxpo.com/heading/" target="_blank">Heading</a>: Display heading of a specific section with lot of premade design.</li>
 </ul>
 
 = Author =
@@ -141,6 +142,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
+= 1.0.1 - 29 Nov 2019 =
+
+* New: Added Twenty Twenty theme support
+* New: Added Language File
+* Update: Performance Improved
+* Fix: Post List 1 CSS Fixed
+
 = 1.0.0 - 28 Nov 2019 =
 
-* new: Initaial version released
+* New: Initaial version released

@@ -1,6 +1,8 @@
 <?php
 namespace ULTP\blocks;
+
 defined('ABSPATH') || exit;
+
 class Taxonomy{
     public function __construct() {
         add_action('init', array($this, 'register'));

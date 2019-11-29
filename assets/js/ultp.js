@@ -1,18 +1,17 @@
 (function($) {
     'use strict';
 
-    // ----------------------------------
+    // *************************************
     // Flex Menu
-    // ----------------------------------
-    
+    // *************************************
     $(document).ready(function(){
         $('ul.ultp-flex-menu').flexMenu();
-   })
+    });
 
 
-    // ----------------------------------
+    // *************************************
     // Previous Next
-    // ----------------------------------
+    // *************************************
     $('.ultp-prev-action, .ultp-next-action').on('click', function(e){
         e.preventDefault();
 
@@ -45,7 +44,6 @@
                 }
             }
         }
-
 		$.ajax({
 			url: ultp_data.ajax,
             type: 'POST',
@@ -74,9 +72,9 @@
     });
        
 
-    // ----------------------------------
+    // *************************************
     // Loadmore Append
-    // ----------------------------------
+    // *************************************
     $('.ultp-loadmore-action').on('click', function(e){
         e.preventDefault();
 
@@ -125,9 +123,9 @@
     });
 
 
-    // ----------------------------------
+    // *************************************
     // Filter
-    // ----------------------------------
+    // *************************************
     $('.ultp-filter-wrap li a').on('click', function(e){
         e.preventDefault();
 
@@ -169,9 +167,9 @@
     });
 
 
-    // ----------------------------------
+    // *************************************
     // Pagination Number
-    // ----------------------------------
+    // *************************************
     function showHide(parents, pageNum, pages) {
         if (pageNum == 1) {
             parents.find('.ultp-prev-page-numbers').hide()
@@ -274,9 +272,9 @@
         }
     });
     
-
-    
+    // *************************************
     // SlideShow
+    // *************************************
     $('.wp-block-ultimate-post-post-slider-1').each(function () {
         const sectionId = '#' + $(this).attr('id');
         const selector = $(sectionId).find('.ultp-block-items-wrap');
@@ -297,56 +295,3 @@
     });
         
 })( jQuery );
-
-
-/*
-https://css-tricks.com/the-priority-navigation-pattern/
-$(document).ready(function() {
-        var $menu = $('#menu'),
-            $menuList = $menu.find('ul'),
-            bp = window.getComputedStyle(document.body,':after').getPropertyValue('content'),
-            $toggler;
-        
-        if(!$('#toggler').length) {
-            $('<li class="priority" id="toggler"><a href="#">More+</a></li>').appendTo($menuList);
-            $toggler = $('#toggler');
-        }
-      
-        function checkSize() {
-            if(bp=='large') {
-                showNav();
-            } else {
-                hideNav();
-                $toggler.text('More+');
-            }
-        }
-      
-        function showNav() { $menu.find('li:not(.priority)').removeClass('hidden'); }
-        function hideNav() { $menu.find('li:not(.priority)').addClass('hidden'); }
-    
-        function changeNavLabel() {
-            $toggler.toggleClass('active');
-            if($toggler.hasClass('active')) {
-                $toggler.text('Less-');
-                showNav();
-            } else {
-                $toggler.text('More+');
-                hideNav();
-            }
-        }
-    
-    $menu.on("click", "#toggler", function(e){ //Clicking toggle
-        e.preventDefault();
-        changeNavLabel();
-    });
-
-    $(window).resize(function() { //On Window resize
-        bp = window.getComputedStyle(document.body,':after').getPropertyValue('content');
-        checkSize();
-        togglerVisibility();
-    });
-    
-    checkSize();
-    togglerVisibility();
-});
-*/
