@@ -8,21 +8,23 @@ Stable tag: 5.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Post blocks is a Gutenberg block Plugin for creating dynamic blog listing, grid and slider.
+Ultimate Post blocks is a Gutenberg blocks Plugin for creating dynamic post listing blocks, grid blocks and slider blocks.
 
 == Description ==
 
-<strong>Ultimate Post Blocks</strong>
+Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds. 
 
-Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful post grid, post listing, post slider and post carousel within a few seconds. 
+[🔥 Live Demo](https://demo.wpxpo.com/layouts/) || [💥 Layout Pack](https://demo.wpxpo.com/) || [💿 Documentation](https://www.wpxpo.com/docs/)
 
-Each and every setting are visually editable. You can change your design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections and layouts are ready for your needs. 
+<strong>Live Editable Gutenberg Blocks</strong>
+Each and every setting are visually editable in Ultimate Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
 
+<strong>Slider Blocks</strong>
 Dynamic slider using posts is now easier to make using ultimate post blocks. Slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
 
 Using Ultimate Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code.  
 
-[layouts](https://demo.wpxpo.com/layouts/) || [Sections](https://demo.wpxpo.com/sections/) || [Documentation](https://www.wpxpo.com/docs/)
+
 
 = What you can be made using this plugin? =
 
@@ -38,37 +40,37 @@ Using Ultimate Post Blocks query builder you can create a complex query for your
 
 These Gutenberg post blocks come with a lot of key features. 
 
-* Category and Tag Filter 
+* Category and Tag Filter in Blocks
 * 9 beautifully Crafted Gutenberg Post Blocks
-* 1 Gutenberg Post Slider
+* 1 Gutenberg Post Slider Blocks
 * 10+ Premade Sections
-* 2+ Premade Layouts
+* 2+ Premade Layouts 
 * Blog Listing with ultimate controls
 * Post Grid with ultimate controls
 * Post Slider with Animation
-* Google Font Support
-* Advanced Post Query Builder
-* SVG custom icon
-* Load More with AJAX Powered
-* Navigation with AJAX Powerd
-* Next Previous with AJAX Powered
-* Responsive Settings
-* Advanced Typography Control
-* Animation Support
-* Custom CSS Option
-* Section Title with a lot of preset design
+* Google Font Support in Blocks
+* Advanced Post Query Builder in Blocks
+* SVG custom icon in Blocks
+* Load More with AJAX Powered Blocks
+* Navigation with AJAX Powered Blocks
+* Next Previous with AJAX Powered Blocks
+* Responsive Settings in Blocks
+* Advanced Typography Control in Blocks
+* Animation Support in Blocks
+* Custom CSS Option in Every Blocks
+* Section Title with a lot of preset design 
 
-<strong>Block List:</strong>
+<strong>Gutenberg Block List:</strong>
 <ul>
-    <li><a href="https://demo.wpxpo.com/post-list-1/" target="_blank">Post List #1</a>: Display your blog page listing with top big image design.</li>
-    <li><a href="https://demo.wpxpo.com/post-list-2/" target="_blank">Post List #2</a>: Display dynamic posts with first post bold design.</li>
-    <li><a href="https://demo.wpxpo.com/post-list-3/" target="_blank">Post List #3</a>: Display your blog page listing with side image design.</li>
-    <li><a href="https://demo.wpxpo.com/post-grid-1/" target="_blank">Post Grid #1</a>: Display grid posts with a top big image.</li>
-    <li><a href="https://demo.wpxpo.com/post-grid-2/" target="_blank">Post Grid #2</a>: Display grid post with gradient overlay style.</li>
-    <li><a href="https://demo.wpxpo.com/post-grid-3/" target="_blank">Post Grid #3</a>: Display gradient grid post with top bold design.</li>
-    <li><a href="https://demo.wpxpo.com/post-grid-4/" target="_blank">Post Grid #4</a>: Display gradient grid post with left bold design.</li>
-    <li><a href="https://demo.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1</a>: Display dynamic slider from your blog post.</li>
-    <li><a href="https://demo.wpxpo.com/heading/" target="_blank">Heading</a>: Display heading of a specific section with lot of premade design.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-1/" target="_blank">Post List #1 Blocks</a>: Display your blog page listing with top big image design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-2/" target="_blank">Post List #2 Blocks</a>: Display dynamic posts with first post bold design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-3/" target="_blank">Post List #3 Blocks</a>: Display your blog page listing with side image design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-1/" target="_blank">Post Grid #1 Blocks</a>: Display grid posts with a top big image in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-2/" target="_blank">Post Grid #2 Blocks</a>: Display grid post with gradient overlay style in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-3/" target="_blank">Post Grid #3 Blocks</a>: Display gradient grid post with top bold design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-grid-4/" target="_blank">Post Grid #4 Blocks</a>: Display gradient grid post with left bold design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1 Blocks</a>: Display dynamic slider from your blog post in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/heading/" target="_blank">Heading Blocks</a>: Display heading of a specific section with lot of premade design in Gutenberg Blocks.</li>
 </ul>
 
 = Author =
@@ -128,19 +130,18 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Screenshots ==
 
-1. Post List 1
-2. Post List 2
-3. Post List 3
+1. Panel Settings
+2. Post List
+3. Post Grid Overlay
 4. Post Grid 1
 5. Post Grid 2
-6. Post Grid 3
-7. Post Grid 4
-8. Post Slider 1
-9. Heading
-10. Settings Panel
-
+6. Post Slider
 
 == Changelog ==
+
+= 1.0.2 - 09 Dec 2019 =
+
+* Fix: Template Issue Fixed
 
 = 1.0.1 - 29 Nov 2019 =
 
