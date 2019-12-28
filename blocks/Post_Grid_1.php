@@ -1224,7 +1224,7 @@ class Post_Grid_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-image img { filter: grayscale({{imgGrayScale}}); }'
+                        'selector'=>'{{ULTP}} .ultp-block-image { filter: grayscale({{imgGrayScale}}); }'
                     ],
                 ],
             ],
@@ -1236,7 +1236,7 @@ class Post_Grid_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image img { filter: grayscale({{imgHoverGrayScale}}); }'
+                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image { filter: grayscale({{imgHoverGrayScale}}); }'
                     ],
                 ],
             ],

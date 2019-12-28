@@ -74,13 +74,9 @@ class Post_List_1{
             //--------------------------
             'columns' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>''],
+                'default' => (object)['lg' =>'1'],
                 'style' => [
                     (object)[
-                        'depends' => [
-                            // (object)['key'=>'showImage','condition'=>'==','value'=>true],
-                        ],
-                        //'selector'=>'{{ULTP}} .ultp-block-row { column-count: {{columns}}; }'
                         'selector'=>'{{ULTP}} .ultp-block-row { grid-template-columns: repeat({{columns}}, 1fr); }'
                     ],
                 ],
@@ -90,9 +86,6 @@ class Post_List_1{
                 'default' => (object)['lg' =>'30', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'depends' => [
-                            // (object)['key'=>'showImage','condition'=>'==','value'=>true],
-                        ],
                         'selector'=>'{{ULTP}} .ultp-block-row { grid-gap: {{columnGridGap}}; }'
                     ],
                 ],
@@ -1229,7 +1222,7 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-image img { filter: grayscale({{imgGrayScale}}); }'
+                        'selector'=>'{{ULTP}} .ultp-block-image { filter: grayscale({{imgGrayScale}}); }'
                     ],
                 ],
             ],
@@ -1241,7 +1234,7 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image img { filter: grayscale({{imgHoverGrayScale}}); }'
+                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image { filter: grayscale({{imgHoverGrayScale}}); }'
                     ],
                 ],
             ],
@@ -1361,7 +1354,6 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
                         ],
-                        //'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-color:{{septColor}}; }'
                         'selector'=>'{{ULTP}} .ultp-block-item { border-bottom-color:{{septColor}}; }'
                     ],
                 ],
@@ -1374,7 +1366,6 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
                         ],
-                        //'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-style:{{septStyle}}; }'
                         'selector'=>'{{ULTP}} .ultp-block-item { border-bottom-style:{{septStyle}}; }'
                     ],
                 ],
@@ -1387,7 +1378,6 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
                         ],
-                        //'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-width: {{septSize}}px; }'
                         'selector'=>'{{ULTP}} .ultp-block-item { border-bottom-width: {{septSize}}px; }'
                     ],
                 ],
@@ -1398,8 +1388,6 @@ class Post_List_1{
                 'style' => [
                     (object)[
                         'selector'=>'{{ULTP}} .ultp-block-item { padding-bottom: {{septSpace}}px; }'
-                        // 'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { padding-bottom: {{septSpace}}px; }'
-                        //'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { padding-bottom: {{septSpace}}px; } {{ULTP}} .ultp-block-item:not(:last-of-type) { margin-bottom: {{septSpace}}px; }'
                     ],
                 ],
             ],
@@ -2209,7 +2197,9 @@ class Post_List_1{
                                             include ULTP_PATH.'blocks/template/title.php';
                                         }
                                         // Meta
-                                        include ULTP_PATH.'blocks/template/meta.php';
+                                        if( $attr['metaPosition'] =='top' ) {
+                                            include ULTP_PATH.'blocks/template/meta.php';
+                                        }
                                         // Title
                                         if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0) {
                                             include ULTP_PATH.'blocks/template/title.php';
@@ -2232,6 +2222,10 @@ class Post_List_1{
                                         // Read More
                                         if ($attr['readMore']) {
                                             $post_loop .= '<div class="ultp-block-readmore"><a href="'.$titlelink.'">'.($attr['readMoreText'] ? $attr['readMoreText'] : __( "Read More", "ultimate-post" )).ultimate_post()->svg_icon($attr['readMoreIcon']).'</a></div>';
+                                        }
+                                        // Meta
+                                        if( $attr['metaPosition'] =='bottom' ) {
+                                            include ULTP_PATH.'blocks/template/meta.php';
                                         }
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';

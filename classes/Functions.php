@@ -210,7 +210,8 @@ class Functions{
         return $html;
     }
 
-    public function svg_icon($icons = 'view'){
+    public function svg_icon($icons = ''){
+
         $icon_lists = array(
             'eye' 			=> file_get_contents(ULTP_PATH.'assets/img/svg/eye.svg'),
             'user' 			=> file_get_contents(ULTP_PATH.'assets/img/svg/user.svg'),
@@ -227,7 +228,9 @@ class Functions{
             'refresh'       => file_get_contents(ULTP_PATH.'assets/img/svg/refresh.svg'),
             'rightArrowLg'  => file_get_contents(ULTP_PATH.'assets/img/svg/rightArrowLg.svg'),
         ); 
-        return $icon_lists[ $icons ];
+        if($icons){
+            return $icon_lists[ $icons ];
+        }
     }
     
 }
