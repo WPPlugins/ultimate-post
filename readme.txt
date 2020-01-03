@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Ultimate Post blocks is a Gutenberg blocks Plugin for creating dynamic post list
 
 Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds. 
 
-[🔥 Live Demo](https://demo.wpxpo.com/) || [💥 Layout Pack](https://demo.wpxpo.com/layouts/) || [💿 View Details](https://www.wpxpo.com/)
+[🔥 Live Demo](https://demo.wpxpo.com/) || [💥 Layout Pack](https://demo.wpxpo.com/layouts/) || [💿 Documentation](https://www.wpxpo.com/docs/)
 
 <strong>Live Editable Gutenberg Blocks</strong>
 Each and every setting are visually editable in Ultimate Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
@@ -33,7 +33,7 @@ Using Ultimate Post Blocks query builder you can create a complex query for your
 * Blog Post Grid
 * Blog Post Listing
 * Post Slider
-* Post Carousel
+* Post Carosel
 
 
 = Ultimate Post Blocks Key Feature: =
@@ -138,6 +138,18 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.0.4 - 28 Dec 2019 =
+
+* New: Coblog theme support added
+* New: Pre-made Design Option Added
+* Fix: Post Grid 1 Bug Fix
+* Fix: Responsive Issue Fix
+* Fix: Template Issue Fix
+* Fix: Import Option Improved
+* Fix: Block Preset Design Improvement
+* Update: Setting Panel Redesign
+* Update: WordPress 5.3.2 Tested
 
 = 1.0.3 - 11 Dec 2019 =
 

@@ -190,7 +190,7 @@ class Post_Grid_3{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
                 'style' => [(object)['selector' => '{{ULTP}} .ultp-heading-wrap .ultp-heading-inner']]
             ],
             'headingColor' => [
@@ -380,7 +380,7 @@ class Post_Grid_3{
             ],
             'headingBtnTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>'Roboto'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -650,7 +650,7 @@ class Post_Grid_3{
             ],
             'subHeadingTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -723,7 +723,7 @@ class Post_Grid_3{
             ],
             'titleLgTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'30', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'36', 'unit'=>'px'],'decoration'=>'none','family'=>'Roboto','weight'=>'700'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'30', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'36', 'unit'=>'px'],'decoration'=>'none','family'=>'','weight'=>'700'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -735,7 +735,7 @@ class Post_Grid_3{
             ],
             'titleTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'20', 'unit'=>'px'], 'height'=>(object)['lg'=>'26', 'unit'=>'px'], 'decoration'=>'none','family'=>'Roboto','weight'=>'600'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'20', 'unit'=>'px'], 'height'=>(object)['lg'=>'26', 'unit'=>'px'], 'decoration'=>'none','family'=>'','weight'=>'600'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -838,7 +838,7 @@ class Post_Grid_3{
             ],
             'excerptTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -928,7 +928,7 @@ class Post_Grid_3{
             ],
             'catTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>11, 'unit' =>'px'], 'height' => (object)['lg' =>15, 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'Roboto' ],
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>11, 'unit' =>'px'], 'height' => (object)['lg' =>15, 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1073,7 +1073,7 @@ class Post_Grid_3{
             ],
             'metaTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>13, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>13, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1307,7 +1307,7 @@ class Post_Grid_3{
             ],
             'readMoreTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '400', 'decoration' => 'none','family'=>'Roboto' ],
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1477,7 +1477,7 @@ class Post_Grid_3{
             ],
             'fliterTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto','weight'=>500],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'','weight'=>500],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1725,7 +1725,7 @@ class Post_Grid_3{
             ],
             'pagiTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2047,6 +2047,8 @@ class Post_Grid_3{
         register_block_type( 'ultimate-post/post-grid-3',
             array(
                 'attributes' => $this->get_attributes(),
+                'description' => __( 'Post grid with top big posts overlay style.' ),
+                'keywords' => [__( 'grid' ), __( 'post' ), __( 'article' ), __('listing')],
                 'render_callback' =>  array($this, 'content')
             )
         );

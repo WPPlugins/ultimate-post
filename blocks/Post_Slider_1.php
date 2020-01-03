@@ -179,7 +179,7 @@ class Post_Slider_1{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
                 'style' => [(object)['selector' => '{{ULTP}} .ultp-heading-wrap .ultp-heading-inner']]
             ],
             'headingColor' => [
@@ -369,7 +369,7 @@ class Post_Slider_1{
             ],
             'headingBtnTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>'Roboto'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -639,7 +639,7 @@ class Post_Slider_1{
             ],
             'subHeadingTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -711,7 +711,7 @@ class Post_Slider_1{
             ],
             'titleTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'28', 'unit'=>'px'], 'height'=>(object)['lg'=>'36', 'unit'=>'px'], 'decoration'=>'none','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'28', 'unit'=>'px'], 'height'=>(object)['lg'=>'36', 'unit'=>'px'], 'decoration'=>'none','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -755,7 +755,7 @@ class Post_Slider_1{
             ],
             'excerptTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>26, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>26, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1385,7 +1385,7 @@ class Post_Slider_1{
             ],
             'catTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>15, 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'Roboto' ],
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>15, 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1636,7 +1636,7 @@ class Post_Slider_1{
             ],
             'readMoreTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'Roboto' ],
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1800,7 +1800,7 @@ class Post_Slider_1{
             ],
             'metaTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>12, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>12, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2037,6 +2037,8 @@ class Post_Slider_1{
         register_block_type( 'ultimate-post/post-slider-1',
             array(
                 'attributes' => $this->get_attributes(),
+                'description' => __( 'Dynamic post slider with lots of settings.' ),
+                'keywords' => [__( 'Latest Post' ), __( 'Popular Post' ), __( 'Article' )],
                 'render_callback' =>  array($this, 'content')
             ));
     }

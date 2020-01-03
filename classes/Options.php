@@ -82,17 +82,11 @@ class Options{
     public static function get_recommended_themes(){
         $recommended_themes = array(
             'twentynineteen' => array(
-                'name'  => 'Twenty Twenty',
-                'slug'  => 'twentytwenty',
-                'url'   => 'https://wordpress.org/themes/twentytwenty/',
+                'name'  => 'Coblog',
+                'slug'  => 'coblog',
+                'url'   => 'https://wordpress.org/themes/coblog/',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             ),
-            'twentynineteen2' => array(
-                'name'  => 'Twenty Nineteen',
-                'slug'  => 'twentynineteen',
-                'url'   => 'https://wordpress.org/themes/twentynineteen/',
-                'logo'  => ULTP_URL.'assets/img/WordPress.png'
-            )
         );
 
         $html = '';

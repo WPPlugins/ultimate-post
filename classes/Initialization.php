@@ -23,10 +23,6 @@ class Initialization{
         add_action('wp_ajax_ultp_next_prev',        array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call
         add_action('wp_ajax_ultp_filter',           array($this, 'ultp_filter_callback')); // Next Previous AJAX Call
         add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
-
-        add_action('wp_ajax_get_all_layouts',       array($this, 'get_all_layouts_callback')); // All Layout AJAX Call
-        add_action('wp_ajax_get_all_sections',      array($this, 'get_all_sections_callback')); // All Section AJAX Call
-        add_action('wp_ajax_get_single_section',    array($this, 'get_single_section_callback')); // Page Number AJAX Call
         
         register_activation_hook(ULTP_PATH.'ultimate-post.php', array($this, 'install_hook'));
 
@@ -76,38 +72,6 @@ class Initialization{
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('ultp-nonce')
         ));
-    }
-
-
-    public function get_all_layouts_callback() {
-        $request_data = wp_remote_post($this->api_endpoint.'layouts', array('timeout' => 150, 'body' => array('request_from' => 'ultimate-post')));
-        if (!is_wp_error($request_data)) {
-            return wp_send_json_success(json_decode($request_data['body'], true));
-        } else {
-			wp_send_json_error(array('messages' => $request_data->get_error_messages()));
-        }
-    }
-
-    public function get_all_sections_callback() {
-        $request_data = wp_remote_post($this->api_endpoint.'sections', array('timeout' => 150, 'body' => array('request_from' => 'ultimate-post')));
-        if (!is_wp_error($request_data)) {
-            return wp_send_json_success(json_decode($request_data['body'], true));
-        } else {
-			wp_send_json_error(array('messages' => $request_data->get_error_messages()));
-        }
-    }
-
-    public function get_single_section_callback(){        
-        $template_id = (int) sanitize_text_field($_REQUEST['template_id']);
-        if (!$template_id) {
-			return false;
-        }
-        $request_data = wp_remote_post( $this->api_endpoint.'single-section', array('timeout' => 150, 'body' => array('request_from' => 'ultimate-post', 'template_id' => $template_id)));
-        if (!is_wp_error($request_data)) {
-            return wp_send_json_success(json_decode($request_data['body'], true));
-        } else {
-			wp_send_json_error(array('messages' => $request_data->get_error_messages()));
-        }
     }
 
     // Fire When Plugin First Install
