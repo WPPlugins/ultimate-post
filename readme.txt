@@ -1,10 +1,10 @@
-===  Gutenberg Blocks – Ultimate Post Blocks ===
+===  Gutenberg Post Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -138,6 +138,10 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.0.5 - 03 Jan 2020 =
+
+* Fix: Layout Reset Bug Fix
 
 = 1.0.4 - 28 Dec 2019 =
 
