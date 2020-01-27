@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -138,6 +138,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.0.6 - 08 Jan 2020 =
+
+* New: Added Full Excerpt Setting in Post List 1
+* New: Added Full Excerpt Setting in Post List 2
+* New: Added Full Excerpt Setting in Post List 3 
+* New: Added Full Excerpt Setting in Post List 4
 
 = 1.0.5 - 03 Jan 2020 =
 

@@ -722,9 +722,20 @@ class Post_List_1{
             //--------------------------
             // Content Setting/Style
             //--------------------------
+            'showFullExcerpt' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'excerptLimit' => [
                 'type' => 'string',
                 'default' => 40,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showFullExcerpt','condition'=>'==','value'=>false],
+                        ],
+                    ],
+                ],
             ],
             'excerptColor' => [
                 'type' => 'string',
@@ -2217,8 +2228,12 @@ class Post_List_1{
                                     }
                                     $post_loop .= '<div class="ultp-block-content">';
                                         // Excerpt
-                                        if($attr['excerptShow']) {
+                                        if( $attr['excerptShow'] ) { 
+                                            if ( $attr['showFullExcerpt']== 0 )  {
                                             $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
+                                            } else {
+                                                $post_loop .= '<div class="ultp-block-excerpt">'.get_the_excerpt().'</div>';
+                                            }
                                         }
 
                                         // Read More

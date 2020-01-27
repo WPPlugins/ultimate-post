@@ -749,9 +749,20 @@ class Post_List_2{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'showFullExcerpt' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'excerptLimit' => [
                 'type' => 'string',
                 'default' => 20,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showFullExcerpt','condition'=>'==','value'=>false],
+                        ],
+                    ],
+                ],
             ],
             'excerptColor' => [
                 'type' => 'string',
@@ -2190,7 +2201,11 @@ class Post_List_2{
 
                                     // Excerpt
                                     if(($idx == 0 || $attr['showSmallExcerpt']) && $attr['excerptShow']) {
-                                        $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
+                                        if ( $attr['showFullExcerpt']== 0 )  {
+                                            $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
+                                            } else {
+                                            $post_loop .= '<div class="ultp-block-excerpt">'.get_the_excerpt().'</div>';
+                                        }
                                     }
 
                                     // Read More

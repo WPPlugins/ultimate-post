@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Ultimate Post\n"
-"POT-Creation-Date: 2019-12-28 21:49+0600\n"
-"PO-Revision-Date: 2019-12-28 21:49+0600\n"
+"POT-Creation-Date: 2019-11-29 22:05+0600\n"
+"PO-Revision-Date: 2019-11-29 22:05+0600\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -20,104 +20,12 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
-#: blocks/Heading.php:679
-msgid "Show heading or title with ultimate controls."
-msgstr ""
-
-#: blocks/Heading.php:680
-msgid "heading"
-msgstr ""
-
-#: blocks/Heading.php:680
-msgid "title"
-msgstr ""
-
-#: blocks/Heading.php:680
-msgid "section"
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2121
-msgid "Post grid with classic style."
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2122 blocks/Post_Grid_2.php:2019
-#: blocks/Post_Grid_3.php:2051 blocks/Post_Grid_4.php:1998
-#: blocks/Post_List_1.php:2130 blocks/Post_List_2.php:2097
-#: blocks/Post_List_3.php:2071
-msgid "grid"
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2122 blocks/Post_Grid_2.php:2019
-#: blocks/Post_Grid_3.php:2051 blocks/Post_Grid_4.php:1998
-#: blocks/Post_List_1.php:2130 blocks/Post_List_2.php:2097
-#: blocks/Post_List_3.php:2071
-msgid "post"
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2122 blocks/Post_Grid_2.php:2019
-#: blocks/Post_Grid_3.php:2051 blocks/Post_Grid_4.php:1998
-#: blocks/Post_List_1.php:2130 blocks/Post_List_2.php:2097
-#: blocks/Post_List_3.php:2071
-msgid "article"
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2122 blocks/Post_Grid_2.php:2019
-#: blocks/Post_Grid_3.php:2051 blocks/Post_Grid_4.php:1998
-#: blocks/Post_List_1.php:2130 blocks/Post_List_2.php:2097
-#: blocks/Post_List_3.php:2071
-msgid "listing"
-msgstr ""
-
-#: blocks/Post_Grid_1.php:2220 blocks/Post_Grid_2.php:2119
-#: blocks/Post_Grid_3.php:2149 blocks/Post_Grid_4.php:2096
-#: blocks/Post_List_1.php:2226 blocks/Post_List_2.php:2198
-#: blocks/Post_List_3.php:2167 blocks/Post_Slider_1.php:2107
-#: blocks/Taxonomy.php:2163
+#: blocks/Post_Grid_1.php:2218 blocks/Post_Grid_2.php:2117
+#: blocks/Post_Grid_3.php:2147 blocks/Post_Grid_4.php:2094
+#: blocks/Post_List_1.php:2234 blocks/Post_List_2.php:2196
+#: blocks/Post_List_3.php:2165 blocks/Post_Slider_1.php:2105
+#: blocks/Taxonomy.php:2161
 msgid "Read More"
-msgstr ""
-
-#: blocks/Post_Grid_2.php:2018
-msgid "Post grid with gradient image overlay style."
-msgstr ""
-
-#: blocks/Post_Grid_3.php:2050
-msgid "Post grid with top big posts overlay style."
-msgstr ""
-
-#: blocks/Post_Grid_4.php:1997
-msgid "Post grid with left big posts overlay style."
-msgstr ""
-
-#: blocks/Post_List_1.php:2129
-msgid "Listing your post with classic style."
-msgstr ""
-
-#: blocks/Post_List_2.php:2096
-msgid "Listing your post with top big post."
-msgstr ""
-
-#: blocks/Post_List_3.php:2070
-msgid "Listing your post with left side image."
-msgstr ""
-
-#: blocks/Post_Slider_1.php:2040
-msgid "Dynamic post slider with lots of settings."
-msgstr ""
-
-#: blocks/Post_Slider_1.php:2041 blocks/Taxonomy.php:2065
-msgid "Latest Post"
-msgstr ""
-
-#: blocks/Post_Slider_1.php:2041 blocks/Taxonomy.php:2065
-msgid "Popular Post"
-msgstr ""
-
-#: blocks/Post_Slider_1.php:2041 blocks/Taxonomy.php:2065
-msgid "Article"
-msgstr ""
-
-#: blocks/Taxonomy.php:2064
-msgid "Listing your products in a easy way."
 msgstr ""
 
 #: blocks/template/data.php:17 classes/REST_API.php:100
@@ -150,7 +58,7 @@ msgid "Next"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
-#: classes/Initialization.php:235 classes/Options.php:14 classes/Options.php:15
+#: classes/Initialization.php:272 classes/Options.php:14 classes/Options.php:15
 msgid "Ultimate Post"
 msgstr ""
 
@@ -194,55 +102,55 @@ msgstr ""
 msgid "Change Container Width."
 msgstr ""
 
-#: classes/Options.php:100
+#: classes/Options.php:106
 msgid "Download Now"
 msgstr ""
 
-#: classes/Options.php:148
+#: classes/Options.php:154
 msgid "Released on "
 msgstr ""
 
-#: classes/Options.php:150
+#: classes/Options.php:156
 msgid "Version"
 msgstr ""
 
-#: classes/Options.php:231
+#: classes/Options.php:237
 msgid "Support"
 msgstr ""
 
-#: classes/Options.php:232
+#: classes/Options.php:238
 msgid ""
 "Need help with Ultimate Post Block? Ask a question and get help from the "
 "support staff. Don not forget to read the documentation first."
 msgstr ""
 
-#: classes/Options.php:233
+#: classes/Options.php:239
 msgid "Documentation"
 msgstr ""
 
-#: classes/Options.php:235
+#: classes/Options.php:241
 msgid "Submit a Ticket"
 msgstr ""
 
-#: classes/Options.php:448 classes/Options.php:449
+#: classes/Options.php:454 classes/Options.php:455
 msgid "Ultimate Post blocks"
 msgstr ""
 
-#: classes/Options.php:451
+#: classes/Options.php:457
 msgid ""
 "Best Gutenberg Post Listing/Grid plugin. Build a fast and supercharged "
 "WordPress post blog easily and perfectly."
 msgstr ""
 
-#: classes/Options.php:455
+#: classes/Options.php:461
 msgid "Settings"
 msgstr ""
 
-#: classes/Options.php:456
+#: classes/Options.php:462
 msgid "Recommended Theme"
 msgstr ""
 
-#: classes/Options.php:457
+#: classes/Options.php:463
 msgid "Changelog"
 msgstr ""
 

@@ -90,6 +90,7 @@ function ultp_route_post_data($prams,$local=false) {
             $var['title']       = get_the_title();
             $var['permalink']   = get_permalink();
             $var['excerpt']     = strip_tags(get_the_content());
+            $var['excerpt_full']= strip_tags(get_the_excerpt());
             $var['time']        = get_the_date();
             $var['post_time']   = human_time_diff(get_the_time('U'),current_time('U'));
             $var['view']        = get_post_meta(get_the_ID(),'__post_views_count', true);
