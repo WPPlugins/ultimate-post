@@ -85,7 +85,7 @@ class Post_Slider_1{
                 'default' => (object)['lg' =>'550', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{ULTP}} .ultp-block-image { height: {{height}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-image, {{ULTP}} .ultp-block-items-wrap .ultp-block-slider-wrap { height: {{height}}; }'
                     ],
                 ],
             ],

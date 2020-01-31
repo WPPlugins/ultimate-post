@@ -81,10 +81,16 @@ class Options{
 
     public static function get_recommended_themes(){
         $recommended_themes = array(
-            'twentynineteen' => array(
+            'coblog' => array(
                 'name'  => 'Coblog',
                 'slug'  => 'coblog',
-                'url'   => 'https://wordpress.org/themes/coblog/',
+                'url'   => 'https://github.com/wpxpo/coblog',
+                'logo'  => ULTP_URL.'assets/img/WordPress.png'
+            ),
+            'blocksy' => array(
+                'name'  => 'Blocksy',
+                'slug'  => 'blocksy',
+                'url'   => 'https://wordpress.org/themes/blocksy/',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             ),
         );
@@ -95,9 +101,9 @@ class Options{
                 $html .= '<div class="ultp-recommended-image">';
                     $html .= '<img src="'.$value['logo'].'" alt="'.$value['name'].'" />';
                 $html .= '</div>';
-                $html .= '<div class="ultp-recommended-name">'.$value['name'].'</div>';
+                $html .= '<div class="ultp-recommended-name"><a target="_blank" href="'.$value['url'].'">'.$value['name'].'</a></div>';
                 $html .= '<div class="ultp-recommended-button">';
-                    $html .= '<a target="_blank" href="'.$value['url'].'">'.__('Download Now').'</a>';
+                    $html .= '<a target="_blank" href="'.$value['url'].'" class="button button-success">'.__('Download Now').'</a>';
                 $html .= '</div>';
             $html .= '</div>';
         }
@@ -212,7 +218,7 @@ class Options{
                     $html .= '</div>';
                 $html .= '</div>';        
             }
-            $html .= '<div class="ultp-settings-wrap">';
+            $html .= '<div class="ultp-settings-wrap ultp-submit-button">';
             $html .= '<div></div>'.get_submit_button();
             $html .= '</div>';
 
@@ -226,15 +232,25 @@ class Options{
 
     public static function get_support_data() {
         $html = '';
-        $html .= '<div class="ultp-settings-support-wrap">';
-            $html .= '<div class="ultp-setting-header">';
-                $html .= '<h2><span class="dashicons dashicons-megaphone"></span>'.__('Support', 'ultimate-post').'</h2>';
-                $html .= '<p>'.esc_html__('Need help with Ultimate Post Block? Ask a question and get help from the support staff. Don not forget to read the documentation first.', 'ultimate-post').'</p>';
-                $html .= '<a target="_blank" href="https://www.wpxpo.com/docs/"><span class="dashicons dashicons-book"></span> '.__('Documentation', 'ultimate-post').'</a>';
-                // $html .= '<a target="_blank" href="https://www.facebook.com/"><span class="dashicons dashicons-facebook"></span> '.__('Facebook Group', 'ultimate-post').'</a>';
-                $html .= '<a target="_blank" href="https://www.wpxpo.com/support/"><span class="dashicons dashicons-format-chat"></span> '.__('Submit a Ticket', 'ultimate-post').'</a>';
-            $html .= '</div>';
-        $html .= '</div>';
+        $html .= '<div class="ultp-admin-sidebar">';
+
+            $html .= '<div class="ultp-admin-card ultp-sidebar-card">';
+                $html .= '<h3 class="ultp-sidebar-title">'.esc_html__( 'Coblog Theme', 'ultimate-post' ).'</h3>';
+                $html .= '<p class="ultp-sidebar-content">'.esc_html__( 'Responsive WordPress Theme news theme built for personal blog, blogging, blogger, journal, lifestyle, magazine, photography, editorial, traveler and so on.', 'ultimate-post' ).'</p>';
+                $html .= '<h4>'.esc_html__( 'Core Features', 'ultimate-post' ).'</h4>';
+                $html .= '<ul class="ultp-sidebar-list">';
+                    $html .= '<li>'.esc_html__( 'Based On Gutenberg', 'ultimate-post' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Header Variations', 'ultimate-post' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Footer Variations', 'ultimate-post' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Advanced Option Panel', 'ultimate-post' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Box Width layout', 'ultimate-post' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Unlimited Color Options', 'ultimate-post' ).'</li>';
+                $html .= '</ul>';
+                $html .= '<a class="button button-primary" target="_blank" href="https://coblog.wpxpo.com/">'.__('Live Demo', 'ultimate-post').'</a>';
+                $html .= '<a class="button button-success" target="_blank" href="https://github.com/wpxpo/coblog">'.__('Free Download', 'ultimate-post').'</a>';
+            $html .= '</div>';//ultp-admin-card
+
+        $html .= '</div>';//ultp-admin-sidebar
         echo $html;
     }
 
@@ -245,85 +261,228 @@ class Options{
         <style>
             /* ----Common--- */
             #wpbody-content, #wpwrap{
-                background-color: #ffffff;
+                background-color: #f2f2f2;
+                -webkit-font-smoothing: subpixel-antialiased;
+            }
+            .error, .notice {
+                display: none;
             }
             #wpcontent {
                 padding-left: 0px;
             }
-            .wrap{
-                margin: 0;
-                margin-top: -17px;
+            .ultp-option-body {
+                position: relative;
+                font-size: 15px;
+                max-width: 100%;
+                display:block;
             }
 
             /* ----Header--- */
-            .ultp-setting-header{
-                text-align: center;
-                background-color: #f5f7f9;
-                padding: 50px 0;
-            }
-            .ultp-setting-header h2{
-                font-size: 28px;
-                color: #3e5667;
-            }
-            .ultp-setting-header h2 span{
-                font-size: 30px;
-                margin-right: 15px;
-                line-height: 20px;
-            }
-            .ultp-setting-header a{
-                padding: 10px 20px;
-                color: rgba(46,68,83,0.8);
+            .ultp-setting-header {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                padding: 20px 40px;
+                box-sizing: border-box;
                 background: #fff;
-                border-color: #e2e6eb;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.07);
-                margin-top: 25px;
-                display: inline-block;
-                border-radius: 3px;
-                text-decoration: none;
+            }
+            .ultp-setting-header img {
+                margin-left:auto;
+            }
+            .ultp-setting-header-info h1 {
+                margin: 0;
+                font-weight: 300;
+                font-size: 35px;
+                line-height: normal;
+                color: #000;
+            }
+            .ultp-setting-header-info p {
                 font-size: 14px;
-                transition: 100ms;
-                margin-right: 10px;
+                margin-top: 5px;
+                margin-bottom: 0;
+                font-weight:300;
             }
-            .ultp-setting-header a:hover{
+            .ultp-setting-header-info p a {
+                margin-left: 5px;
+                text-decoration: none;
+                color: #007AFF;
+            }
+            .ultp-setting-header-info p a span {
+                color: #FF9920;
+                margin-left: 10px;
+                font-size: 18px;
+                letter-spacing: 4px;
+            }
+
+
+
+
+            /* ----common--- */
+            .ultp-admin-card {
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+                background-color: #fff;
+            }
+            .ultp-title {
+                margin-top:0;
+                color: #000;
+            }
+            .ultp-overview {
+                padding: 50px;
+                display:flex;
+            }
+            .ultp-overview-content {
+                max-width: 50%;
+                padding-right: 30px;
+            }
+            .wp-core-ui .button-primary {
+                background: #006ade;
+                border-color: #006ade;
+                border-radius: 2px;
+                padding: 3px 15px;
+                font-weight: 400;
+            }
+            .wp-core-ui .button.button-success {
+                background: #14bd62;
+                border-color: #14bd62;
                 color: #fff;
-                background: #0591c9;
-                border-color: rgba(1,118,165,0.85);
-                box-shadow: 0 1px 4px rgba(1,96,134,0.4);
+                margin-left: 10px;
+                transition: 400ms;
+                border-radius: 2px;
+                padding: 3px 15px;
+                font-weight: 400;
             }
-            .ultp-setting-header img{
-                width: 31px;
-                border-radius: 50%;
-                border: 2px solid #1740f5;
+            .wp-core-ui .button.button-success:hover {
+                background: #14d26c;
+                border-color: #14d26c;
+            }
+            .wp-core-ui .button.button-primary:hover {
+                background: #007afe;
+                border-color: #007afe;
+            }
+            .wp-core-ui .button.button-success:focus {
+                box-shadow: 0 0 0 1px #10b35b;
+            }
+            .wp-core-ui .button.button-primary:focus {
+                box-shadow: 0 0 0 1px #016BDF;
+            }
+            .ultp-overview-text {
+                font-size: 14px;
+                font-weight: 300;
+                line-height: 25px;
+            }
+            .ultp-overview-text .button {
+                margin-top: 30px;
+            }
+            .ultp-overview-feature {
+                margin-top: 40px;
+            }
+
+            .ultp-dashboard-list {
+                list-style: none;
+                padding: 0;
+            }
+            .ultp-dashboard-list li {
+                font-size: 14px;
+                font-weight: 300;
+                line-height: 26px;
                 position: relative;
-                bottom: -7px;
+                padding: 0 20px;
+                display: inline-block;
+                width: 40%;
             }
-            .ultp-setting-header p{
-                color: #687c93;
+            .ultp-dashboard-list li:after {
+                content: "";
+                left: 0;
+                width: 8px;
+                height: 8px;
+                border-radius: 100px;
+                background: #dcdcdc;
+                position: absolute;
+                top: 50%;
+                margin-top: -4px;
+            }
+
+
+
+            /* ----Sidebar--- */
+            .ultp-sidebar-card {
+                padding: 0 20px 25px;
+            }
+            .ultp-sidebar-title {
+                margin: 0 -20px 0;
+                background: #FAFAFA;
+                padding: 15px 20px;
                 font-size: 16px;
-                max-width: 550px;
-                margin: 0 auto;
-                line-height: 28px;
+                border-bottom: 1px solid #EEEEEE;
+                color: #000;
             }
+            .ultp-sidebar-card h4 {
+                color: #000;
+                margin-top: 25px;
+            }
+            .ultp-sidebar-list {
+                list-style: none;
+                padding: 0;
+                margin-bottom: 30px;
+            }
+            .ultp-sidebar-list li {
+                font-size: 13px;
+                padding: 0 20px;
+                position: relative;
+                margin-right: auto;
+                line-height: 24px;
+            }
+            .ultp-sidebar-list li:after {
+                content: "";
+                left: 0;
+                width: 8px;
+                height: 8px;
+                border-radius: 100px;
+                background: #dcdcdc;
+                position: absolute;
+                top: 50%;
+                margin-top: -4px;
+            }
+            .ultp-sidebar-content {
+                margin-top: 25px;
+            }
+
             /* ----Tab--- */
-            .ultp-tab-wrap{
-                background-color: #ffffff;
+            .ultp-content-wrap {
+                padding: 40px;
+                display: flex;
+                width: 100%;
+                box-sizing: border-box;
             }
+            .ultp-tab-content-wrap {
+                width: 75%;
+                margin-right: 30px;
+                -webkit-box-flex: 0;
+                -ms-flex: 0 0 75%;
+                flex: 0 0 75%;
+                max-width: 75%;
+            }
+
             .ultp-tab-title-wrap{
-                background-color: #f5f7f9;
-                text-align: center;
+                padding: 0 40px;
+                background-color: #ffffff;
+                border-bottom: 3px solid #d5d5d5;
             }
             .ultp-tab-title{
-                color: #3e5566;
+                font-weight: 300;
+                color: #555;
                 font-size: 15px;
                 display: inline-block;
-                padding: 16px 23px;
-                border-radius: 3px 3px 0 0;
+                margin-right: 25px;
+                padding: 10px 0;
             }
             .ultp-tab-title:hover{
                 cursor: pointer;
             }
             .ultp-tab-title.active{
-                background-color: #ffffff;
+                border-bottom: 3px solid #007AFF;
+                color: #007AFF;
+                margin-bottom: -3px;
             }
             .ultp-tab-content{
                 display: none;
@@ -333,32 +492,40 @@ class Options{
             }
 
             /* ----Settings--- */
-            .ultp-settings{
-                max-width: 500px;
-                margin: 50px auto;
-            }
             .ultp-settings-wrap {
                 margin-bottom: 20px;
                 display: grid;
-                grid-template-columns: 0.4fr 1fr;
+                grid-template-columns: 0.8fr 1fr;
             }
 
 
             /* ----Recomended--- */
             .ultp-recommended-theme{
-                max-width: 500px;
-                background-color: #ececec;
-                margin: 50px auto;
+                max-width: 100%;
+                background-color: #ffffff;
                 border-radius: 3px;
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+                margin-bottom: 30px;
             }
             .ultp-recommended-image, .ultp-recommended-name, .ultp-recommended-button {
                 display: inline-block;
                 vertical-align: middle;
             }
-            .ultp-recommended-name{
+            .ultp-recommended-name {
                 font-size: 18px;
                 margin-left: 20px;
-                color: #3e5566;
+            }
+            .ultp-recommended-name a {
+                transition: 400ms;
+                color: #000000;
+                text-decoration: none;
+                transition: 400ms;
+            }
+            .ultp-recommended-name a:hover {
+                color: #007AFF;
+            }
+            .ultp-recommended-image {
+                border-right: 1px solid #ececec;
             }
             .ultp-recommended-image img {
                 width: 70px;
@@ -370,48 +537,67 @@ class Options{
             }
             .ultp-recommended-button a{
                 float: right;
-                padding: 7px 15px;
-                border-radius: 3px;
-                color: #ffffff;
-                background-color: #1640f5;
                 transition: 200ms;
                 text-decoration: none;
             }
             .ultp-recommended-button a:hover{
                 cursor: pointer;
-                background-color: #0931e0;
             }
 
+            /* ---Video Tutorials--- */
+            .ultp-overview-video iframe {
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+            }
+            .ultp-video-tutorials {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                grid-gap: 30px;
+            }
+            .ultp-video-tutorial {
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+                background-color: #fff;
+            }
+            .ultp-video-tutorial iframe {
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+                width: 100%;
+                height: 207px;
+            }
+            .ultp-video-tutorial h4 {
+                color: #000;
+                margin: 0;
+                padding: 15px 20px 20px;
+            }
             /* ---Changelog--- */
             .ultp-changelog-wrap {
-                max-width: 600px;
-                background-color: #f5f7f9;
-                margin: 50px auto;
-                border-radius: 3px;
+                background-color: #ffffff;
+                margin: 0 auto 30px;
                 padding: 25px 30px;
                 position: relative;
+                box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
             }
             .ultp-changelog-date{
                 font-size: 14px;
                 display: inline-block;
                 right: 30px;
                 position: absolute;
-                color: #989898;
+                font-weight: 300;
             }
             .ultp-changelog-version{
-                font-size: 20px;
-                color: #5f6265;
+                font-size: 16px;
+                color: #000000;
                 font-weight: 700;
-                margin-bottom: 15px;
+                margin-bottom: 20px;
             }
             .ultp-changelog-title {
                 text-transform: capitalize;
                 font-size: 14px;
-                color: #3e5465;
+                color: #555555;
                 line-height: 28px;
+                font-weight: 300;
+                margin-bottom: 8px;
             }
             .ultp-changelog-title > span {
-                padding: 1px 10px;
+                padding: 2px 10px;
                 border-radius: 3px;
                 margin-right: 10px;
             }
@@ -431,54 +617,198 @@ class Options{
                 border-color: #c3e6cb;
             }
 
-            /* ----Support--- */
-            .ultp-settings-support-wrap{
-                max-width: 800px;
-                margin: 0 auto;
-                border-radius: 4px;
-                overflow: hidden;
-                margin-bottom: 50px;
+            /* ----Responsive--- */
+            @media (max-width: 1500px) {
+                .ultp-overview {
+                    flex-wrap: wrap;
+                    flex-direction: column-reverse;
+                }
+                .ultp-overview-content {
+                    max-width: 100%;
+                }
+                .ultp-overview-video {
+                    margin-bottom: 40px;
+                }
+                .ultp-overview-video iframe {
+                    width: 640px;
+                    height: 360px;
+                    box-shadow: 0 0 10px -5px rgba(0,0,0,0.5);
+                }
+                .ultp-video-tutorials {
+                    grid-template-columns: 1fr 1fr;
+                }
             }
+            @media (max-width: 1400px) {
+                .ultp-sidebar-card .button.button-primary {
+                    text-align: center;
+                    display: block;
+                }
+                .ultp-sidebar-card .button.button-success {
+                    text-align: center;
+                    display: block;
+                    margin-left: 0;
+                    margin-top: 10px;
+                }
+            }
+            @media (max-width: 1200px) {
+                .ultp-content-wrap {
+                    flex-wrap: wrap;
+                }
+                .ultp-tab-content-wrap {
+                    width: 100%;
+                    margin-right: 0;
+                    -webkit-box-flex: 0;
+                    -ms-flex: 0 0 100%;
+                    flex: 0 0 100%;
+                    max-width: 100%;
+                }
+                .ultp-admin-sidebar {
+                    margin-top: 40px;
+                }
+            }
+            @media (max-width: 1000px) {
+                .ultp-setting-header-info h1 {
+                    font-size: 28px;
+                }
+                .ultp-overview-video iframe {
+                    width: 350px;
+                    height: 250px;
+                }
+                .ultp-setting-header {
+                    padding: 20px 30px;
+                }
+                .ultp-tab-title-wrap {
+                    padding: 0 30px;
+                }
+                .ultp-overview {
+                    padding: 30px;
+                }
+                .ultp-video-tutorials {
+                    grid-template-columns: 1fr;
+                }
+            }
+
             
         </style>
-        <div class="wrap">
-            <div class="ultp-option-body">
-                <div class="ultp-setting-header">
-                    <h2>
-                        <img src="<?php echo ULTP_URL.'assets/img/menu-panel.svg'; ?>" alt="<?php _e('Ultimate Post blocks', 'ultimate-post'); ?>">
-                        <?php _e('Ultimate Post blocks', 'ultimate-post'); ?>
-                    </h2>
-                    <p><?php esc_html_e('Best Gutenberg Post Listing/Grid plugin. Build a fast and supercharged WordPress post blog easily and perfectly.', 'ultimate-post'); ?></p>
+
+        <div class="ultp-option-body">
+            <div class="ultp-setting-header">
+                <div class="ultp-setting-header-info">
+                    <h1>
+                        <?php _e('Welcome to <strong>Ultimate Post</strong> - Version', 'ultimate-post'); ?><span> 1.0.7</span>
+                    </h1>
+                    <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Kit', 'ultimate-post'); ?><a href="https://wordpress.org/support/plugin/ultimate-post/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'ultimate-post'); ?><span>★★★★★<span></a></p>
                 </div>
-                <div class="ultp-tab-wrap">
-                    <div class="ultp-tab-title-wrap">
-                        <div class="ultp-tab-title active"><?php _e('Settings', 'ultimate-post'); ?></div>
-                        <div class="ultp-tab-title"><?php _e('Recommended Theme', 'ultimate-post'); ?></div>
-                        <div class="ultp-tab-title"><?php _e('Changelog', 'ultimate-post'); ?></div>
-                    </div>
+                <img src="<?php echo ULTP_URL.'assets/img/logo-option.svg'; ?>" alt="<?php _e('Ultimate Post', 'ultimate-post'); ?>">
+            </div>
+            <div class="ultp-tab-wrap">
+                <div class="ultp-tab-title-wrap">
+                    <div class="ultp-tab-title active"><?php _e('Getting Started', 'ultimate-post'); ?></div>
+                    <div class="ultp-tab-title"><?php _e('General Settings', 'ultimate-post'); ?></div>
+                    <div class="ultp-tab-title"><?php _e('Recommended Theme', 'ultimate-post'); ?></div>
+                    <div class="ultp-tab-title"><?php _e('Video Tutorials', 'ultimate-post'); ?></div>
+                    <div class="ultp-tab-title"><?php _e('Changelog', 'ultimate-post'); ?></div>
+                </div>
+                <div class="ultp-content-wrap">
                     <div class="ultp-tab-content-wrap">
-                        <div class="ultp-tab-content active"><!-- #Settings Content -->
-                            <?php self::get_settings_data(); ?>
+                        <div class="ultp-tab-content active"><!-- #Recommended Theme Content -->
+                            <div class="ultp-overview ultp-admin-card">
+                                <div class="ultp-overview-content">
+                                    <div class="ultp-overview-text">
+                                        <h3 class="ultp-title"><?php esc_html_e( 'Quick Overview', 'ultimate-post' ); ?></h3>
+                                        <?php esc_html_e('Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds.', 'ultimate-post'); ?>
+                                        <div>
+                                        <a href="https://www.wpxpo.com/" class="button button-primary"><?php esc_html_e('Plugin Details', 'ultimate-post'); ?></a>
+                                        <a class="button button-success" target="_blank" href="https://demo.wpxpo.com/layouts/"><?php esc_html_e('Free Layout Pack', 'ultimate-post'); ?></a>
+                                        </div>
+                                    </div><!--/.ultp-about-text-->
+                                    <div class="ultp-overview-feature">
+                                        <h3 class="ultp-title"><?php esc_html_e( 'Core Features', 'ultimate-post' ); ?></h3>
+                                        <ul class="ultp-dashboard-list">
+                                            <li><?php esc_html_e( 'Infinite Load More', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Advanced Pagination', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Advanced Query', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Premade Layouts', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Premade Blocks', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Post List View', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Post Grid View', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Filter Option', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Post Carousel', 'ultimate-post' ); ?></li>
+                                            <li><?php esc_html_e( 'Image Overlay', 'ultimate-post' ); ?></li>
+                                        </ul>
+                                    </div><!--/.ultp-overview-feature-->
+                                </div><!--/.ultp-overview-content-->
+                                <div class="ultp-overview-video">
+                                    <h3 class="ultp-title"><?php esc_html_e( 'Getting started', 'ultimate-post' ); ?></h3>
+                                        <iframe width="500" height="315" src="https://www.youtube.com/embed/JZxIflYKOuM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                            </div><!--/.ultp-dashboard-->
+                        
+                        </div>
+                        <div class="ultp-tab-content"><!-- #Settings Content -->
+                            <div class="ultp-overview ultp-admin-card"><!-- #Settings Content --> 
+                                <?php self::get_settings_data(); ?>
+                            </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Recommended Theme Content -->
-                            <?php self::get_recommended_themes(); ?>
+                            <div class="ultp-admin-themes"><!-- #Settings Content --> 
+                                <?php self::get_recommended_themes(); ?>
+                            </div>
+                        </div>
+                        <div class="ultp-tab-content"><!-- #Video Tutorial -->
+                            <div class="ultp-video-tutorials">
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/S0kU_FSa2wc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
+                                    <h4>How to Import Layouts</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/lvRO359JuPw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use advaced query builder</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Eoz5yr8BAWY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Post Slider</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/gqaXZ9nQEV8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Advanced Pagination</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/kwGhNfBD6AA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Pre-made Blocks</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/bcZJt2aN7hM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Image Overlay</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/2yIcx-2QkiE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Category</h4>
+                                </div>
+                                <div class="ultp-video-tutorial">
+                                    <iframe src="https://www.youtube.com/embed/WGRy7CHcMFU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4>How to use Meta</h4>
+                                </div>
+                            </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Changelog Content -->
                             <?php self::get_changelog_data(); ?>
                         </div>
                     </div>
+                    <?php self::get_support_data(); ?>
                 </div>
-                <?php self::get_support_data(); ?>
-                <script type="text/javascript">
-                    jQuery( document ).ready(function() {
-                        jQuery( document ).on( "click", '.ultp-tab-title', function(e){ 
-                            jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
-                            jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
-                        });
-                    });
-                </script>
             </div>
+            
+            <script type="text/javascript">
+                jQuery( document ).ready(function() {
+                    jQuery( document ).on( "click", '.ultp-tab-title', function(e){ 
+                        jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
+                        jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
+                    });
+                });
+            </script>
         </div>
+
     <?php }
 }
 

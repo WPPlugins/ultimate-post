@@ -109,17 +109,24 @@ class Initialization{
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId) {
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['paged'] = $paged;
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
+            }
+        }
+    }
+
+    public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName) {
+        foreach ($blocks as $key => $value) {
+            if($blockName == $value['blockName']) {
+                if($value['attrs']['blockId'] == $blockId) {
+                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
+                    $attr['paged'] = $paged;
+                    $attr = array_merge($attr, $value['attrs']);
+                    echo $this->all_blocks[$blockRaw]->content($attr, true);
+                    die();
                 }
+            }
+            if(!empty($value['innerBlocks'])){
+                $this->block_return($value['innerBlocks'], $paged, $blockId, $blockRaw, $blockName);
             }
         }
     }
@@ -141,26 +148,34 @@ class Initialization{
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId) {
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['queryTax'] = $taxtype == 'category' ? 'category' : 'tag';
-                            if($taxtype == 'category' && $taxonomy) {
-                                $attr['queryCat'] = json_encode(array($taxonomy));
-                            }
-                            if($taxtype == 'post_tag' && $taxonomy) {
-                                $attr['queryTag'] = json_encode(array($taxonomy));
-                            }
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
-                }
+                $this->filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
             }
         }
     }
+
+    public function filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy) {
+        foreach ($blocks as $key => $value) {
+            if($blockName == $value['blockName']) {
+                if($value['attrs']['blockId'] == $blockId) {
+                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
+                    $attr['queryTax'] = $taxtype == 'category' ? 'category' : 'tag';
+                    if($taxtype == 'category' && $taxonomy) {
+                        $attr['queryCat'] = json_encode(array($taxonomy));
+                    }
+                    if($taxtype == 'post_tag' && $taxonomy) {
+                        $attr['queryTag'] = json_encode(array($taxonomy));
+                    }
+                    $attr = array_merge($attr, $value['attrs']);
+                    echo $this->all_blocks[$blockRaw]->content($attr, true);
+                    die();
+                }
+            }
+            if(!empty($value['innerBlocks'])){
+                $this->filter_block_return($value['innerBlocks'], $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
+            }
+        }
+    }
+
 
     public function ultp_next_prev_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
@@ -177,17 +192,7 @@ class Initialization{
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId){
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['paged'] = $paged;
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
-                }
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
             }
         }
     }

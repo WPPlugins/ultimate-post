@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,6 +18,8 @@ Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gu
 
 <strong>Live Editable Gutenberg Blocks</strong>
 Each and every setting are visually editable in Ultimate Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
+
+[youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
 <strong>Slider Blocks</strong>
 Dynamic slider using posts is now easier to make using ultimate post blocks. Slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
@@ -138,6 +140,17 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.0.7 - 27 Jan 2020 =
+
+* New: Blocksy Theme Support Added
+* Update: Setting Panel Redesign
+* Fix: Fixed Slider Height Issue
+* Fix: Fixed Pagination Issue
+* Fix: Fixed Post Grid 2 click Issue
+* Fix: Fixed Load More Issue 
+* Fix: Fixed Title Issue
+
 
 = 1.0.6 - 08 Jan 2020 =
 
