@@ -747,7 +747,7 @@ class Post_List_2{
 
             'showSmallExcerpt' => [
                 'type' => 'boolean',
-                'default' => true,
+                'default'=> true,
             ],
             'showFullExcerpt' => [
                 'type' => 'boolean',
@@ -1272,7 +1272,7 @@ class Post_List_2{
             ],
             'overlayColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#0e1523'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1284,7 +1284,7 @@ class Post_List_2{
 
             ],
             'imgOpacity' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => .7,
                 'style' => [
                     (object)[

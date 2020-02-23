@@ -340,6 +340,7 @@ class Options{
                 border-radius: 2px;
                 padding: 3px 15px;
                 font-weight: 400;
+                height: auto;
             }
             .wp-core-ui .button.button-success {
                 background: #14bd62;
@@ -350,6 +351,7 @@ class Options{
                 border-radius: 2px;
                 padding: 3px 15px;
                 font-weight: 400;
+                height: auto;
             }
             .wp-core-ui .button.button-success:hover {
                 background: #14d26c;
@@ -695,7 +697,7 @@ class Options{
             <div class="ultp-setting-header">
                 <div class="ultp-setting-header-info">
                     <h1>
-                        <?php _e('Welcome to <strong>Ultimate Post</strong> - Version', 'ultimate-post'); ?><span> 1.0.7</span>
+                        <?php _e('Welcome to <strong>Ultimate Post</strong> - Version', 'ultimate-post'); ?><span> 1.1.0</span>
                     </h1>
                     <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Kit', 'ultimate-post'); ?><a href="https://wordpress.org/support/plugin/ultimate-post/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'ultimate-post'); ?><span>★★★★★<span></a></p>
                 </div>

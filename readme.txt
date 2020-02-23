@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.0.7
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,12 +14,12 @@ Ultimate Post blocks is a Gutenberg blocks Plugin for creating dynamic post list
 
 Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds. 
 
-[🔥 Live Demo](https://demo.wpxpo.com/) || [💥 Layout Pack](https://demo.wpxpo.com/layouts/) || [💿 Documentation](https://www.wpxpo.com/docs/)
+[🔥 Plugin Details](https://wpxpo.com/) || [💥 Free Starter Pack](https://demo.wpxpo.com/layouts/) || [😱 Download Free Theme](https://github.com/wpxpo/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4)
+
+[youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
 <strong>Live Editable Gutenberg Blocks</strong>
 Each and every setting are visually editable in Ultimate Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
-
-[youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
 <strong>Slider Blocks</strong>
 Dynamic slider using posts is now easier to make using ultimate post blocks. Slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
@@ -64,7 +64,7 @@ These Gutenberg post blocks come with a lot of key features.
 
 <strong>Gutenberg Block List:</strong>
 <ul>
-    <li><a href="https://demo.wpxpo.com/post-list-1/" target="_blank">Post List #1 Blocks</a>: Display your blog page listing with top big image design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/post-list-1/" target="_blank">Post List #1 Blocks</a>: Display your blog page listing with top big image design in <strong>Gutenberg Blocks</strong>.</li>
     <li><a href="https://demo.wpxpo.com/post-list-2/" target="_blank">Post List #2 Blocks</a>: Display dynamic posts with first post bold design in Gutenberg Blocks.</li>
     <li><a href="https://demo.wpxpo.com/post-list-3/" target="_blank">Post List #3 Blocks</a>: Display your blog page listing with side image design in Gutenberg Blocks.</li>
     <li><a href="https://demo.wpxpo.com/post-grid-1/" target="_blank">Post Grid #1 Blocks</a>: Display grid posts with a top big image in Gutenberg Blocks.</li>
@@ -73,11 +73,11 @@ These Gutenberg post blocks come with a lot of key features.
     <li><a href="https://demo.wpxpo.com/post-grid-4/" target="_blank">Post Grid #4 Blocks</a>: Display gradient grid post with left bold design in Gutenberg Blocks.</li>
     <li><a href="https://demo.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1 Blocks</a>: Display dynamic slider from your blog post in Gutenberg Blocks.</li>
     <li><a href="https://demo.wpxpo.com/heading/" target="_blank">Heading Blocks</a>: Display heading of a specific section with lot of premade design in Gutenberg Blocks.</li>
+    <li><a href="https://demo.wpxpo.com/image/" target="_blank">Image Blocks</a>: Display Image with lot of style, button and overlay in Gutenberg Post Blocks.</li>
 </ul>
 
 = Author =
 Developed by [WPXPO](https://www.wpxpo.com)
-
 
 == Installation ==
 
@@ -140,6 +140,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.1.0 - 31 Jan 2020 =
+* New: Image Block Added
+* Fix: Image Overlay Opacity Issue Fixed
+* Fix: Image Overlay Default Color Issue Fixed
+* Fix: Dashboard Settings Fix
+* Update: Setting Panel Design Update
 
 = 1.0.7 - 27 Jan 2020 =
 

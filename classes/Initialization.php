@@ -208,6 +208,7 @@ class Initialization{
         require_once ULTP_PATH.'blocks/Post_Grid_3.php';
         require_once ULTP_PATH.'blocks/Post_Grid_4.php';
         require_once ULTP_PATH.'blocks/Heading.php';
+        require_once ULTP_PATH.'blocks/Image.php';
         require_once ULTP_PATH.'blocks/Taxonomy.php';
         $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
         $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
@@ -219,6 +220,7 @@ class Initialization{
         $this->all_blocks['ultimate-post_post-grid-4'] = new \ULTP\blocks\Post_Grid_4();
         $this->all_blocks['ultimate-post_heading'] = new \ULTP\blocks\Heading();
         $this->all_blocks['ultimate-post_taxonomy'] = new \ULTP\blocks\Taxonomy();
+        $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
     }
 
     // Require Categories
