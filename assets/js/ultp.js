@@ -201,7 +201,7 @@
     }
 
     function serial(parents, pageNum, pages){
-        let datas = pageNum < 2 ? [1,2,3] : ( pages == pageNum ? [pages-2,pages-1, pages] : [pageNum-1,pageNum,pageNum+1] )
+        let datas = pageNum <= 2 ? [1,2,3] : ( pages == pageNum ? [pages-2,pages-1, pages] : [pageNum-1,pageNum,pageNum+1] )
         let i = 0
         parents.find('.ultp-center-item').each(function() {
             if(pageNum == datas[i]){

@@ -21,8 +21,11 @@ class Initialization{
         add_action('wp_enqueue_scripts',            array($this, 'register_scripts_front_callback')); // Both frontend
 
         add_action('wp_ajax_ultp_next_prev',        array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call
+        add_action('wp_ajax_nopriv_ultp_next_prev', array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call Logout User
         add_action('wp_ajax_ultp_filter',           array($this, 'ultp_filter_callback')); // Next Previous AJAX Call
+        add_action('wp_ajax_nopriv_ultp_filter',    array($this, 'ultp_filter_callback')); // Next Previous AJAX Call Logout User
         add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
+        add_action('wp_ajax_nopriv_ultp_pagination',array($this, 'ultp_pagination_callback')); // Page Number AJAX Call Logout User
         
         register_activation_hook(ULTP_PATH.'ultimate-post.php', array($this, 'install_hook'));
 
@@ -209,7 +212,7 @@ class Initialization{
         require_once ULTP_PATH.'blocks/Post_Grid_4.php';
         require_once ULTP_PATH.'blocks/Heading.php';
         require_once ULTP_PATH.'blocks/Image.php';
-        require_once ULTP_PATH.'blocks/Taxonomy.php';
+        //require_once ULTP_PATH.'blocks/Taxonomy.php';
         $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
         $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
         $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
@@ -219,7 +222,7 @@ class Initialization{
         $this->all_blocks['ultimate-post_post-grid-3'] = new \ULTP\blocks\Post_Grid_3();
         $this->all_blocks['ultimate-post_post-grid-4'] = new \ULTP\blocks\Post_Grid_4();
         $this->all_blocks['ultimate-post_heading'] = new \ULTP\blocks\Heading();
-        $this->all_blocks['ultimate-post_taxonomy'] = new \ULTP\blocks\Taxonomy();
+        //$this->all_blocks['ultimate-post_taxonomy'] = new \ULTP\blocks\Taxonomy();
         $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
     }
 

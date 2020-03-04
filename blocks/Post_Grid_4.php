@@ -66,8 +66,8 @@ class Post_Grid_4{
                 'default' => ''
             ],
             'queryOffset' => [
-                'type' => 'number',
-                'default' => 0,
+                'type' => 'string',
+                'default' => '0',
             ],
             //--------------------------
             //      General Setting

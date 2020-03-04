@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -140,6 +140,14 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.1.1 - 23 Feb 2020 =
+* Fix: Query Builder Offset not Save Issue Fixed
+* Fix: Pagination Issue Fixed
+* Fix: Next Previous Issue Fixed
+* Fix: Load More Issue Fixed
+* Fix: Filter Issue Fixed
+* Fix: Pagination Style for Mobile CSS Issue Fixed
 
 = 1.1.0 - 31 Jan 2020 =
 * New: Image Block Added
