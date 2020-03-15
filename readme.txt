@@ -1,14 +1,14 @@
 ===  Gutenberg Post Blocks ===
 Contributors: wpxpo
-Tags: gutenberg, blocks, gutenberg blocks, post blocks, blog
+Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Post blocks is a Gutenberg blocks Plugin for creating dynamic post listing blocks, grid blocks and slider blocks.
+Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post grid, post list, popular post and post slider blocks.
 
 == Description ==
 
@@ -140,6 +140,15 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.1.2 - 4 Mar 2020 =
+* New: Wrapper Addons
+* New: Custom Post Type Added in Query
+* New: Post List 2 Inner Content Style Added
+* New: Post List 3 inner Content Style Added
+* Fix: Pagination Hover on Mobile Device Issue Fixed 
+* Fix: Post List 3 Number of Post in Query Save Issue Fixed
+* Fix: Slick Theme CSS issue Fixed
 
 = 1.1.1 - 23 Feb 2020 =
 * Fix: Query Builder Offset not Save Issue Fixed

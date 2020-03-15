@@ -79,6 +79,12 @@ class Functions{
     }
 
 
+    public function get_post_type() {
+        $post_type = get_post_types( '', 'names' );
+        return array_diff($post_type, array( 'attachment', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block' ));
+    }
+
+
     // Pagination
     public function pagination($pages = '', $paginationNav, $range = 1) {
         $html = '';

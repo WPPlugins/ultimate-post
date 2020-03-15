@@ -697,7 +697,7 @@ class Options{
             <div class="ultp-setting-header">
                 <div class="ultp-setting-header-info">
                     <h1>
-                        <?php _e('Welcome to <strong>Ultimate Post</strong> - Version', 'ultimate-post'); ?><span> 1.1.1</span>
+                        <?php _e('Welcome to <strong>Gutenberg Post Blocks</strong> - Version', 'ultimate-post'); ?><span> 1.1.2</span>
                     </h1>
                     <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Kit', 'ultimate-post'); ?><a href="https://wordpress.org/support/plugin/ultimate-post/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'ultimate-post'); ?><span>★★★★★<span></a></p>
                 </div>

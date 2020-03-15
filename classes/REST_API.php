@@ -24,12 +24,26 @@ function ultp_register_route() {
             'callback' => 'ultp_route_imagesize_data',
         )
     );
+    register_rest_route( 'ultp', 'posttype', array(
+            'methods' => WP_REST_Server::READABLE,
+            'args' => array('wpnonce'),
+            'callback' => 'ultp_route_posttype_data',
+        )
+    );
     register_rest_route( 'ultp', 'tax_info', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('taxonomy', 'wpnonce'),
             'callback' => 'ultp_route_taxonomy_info_data',
         )
     );
+}
+
+function ultp_route_posttype_data() {
+    if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
+        return ;
+    }
+    
+    return ultimate_post()->get_post_type();
 }
 
 function ultp_route_imagesize_data() {
@@ -54,7 +68,7 @@ function ultp_route_post_data($prams,$local=false) {
     );
 
     if(isset($prams['count'])){ $args['posts_per_page'] = esc_attr($prams['count']); }
-    // if(isset($prams['post_type'])){ $args['post_type'] = esc_attr( $prams['post_type'] ); }
+    if(isset($prams['post_type'])){ $args['post_type'] = esc_attr( $prams['post_type'] ); }
 
     if(isset($prams['taxonomy'])){ // taxonomy  slug__val__slug__val
         $tax_arr = array('relation' => 'OR');

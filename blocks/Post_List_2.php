@@ -1030,8 +1030,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'metaShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-meta span { color: {{metaColor}}; } {{ULTP}} .ultp-block-meta span svg { fill: {{metaColor}}; } {{ULTP}} .ultp-block-meta span a { color: {{metaColor}}; }
-                        {{ULTP}} .ultp-block-meta-dot span:after { background:{{metaColor}}; }  {{ULTP}} .ultp-block-meta span:after { color:{{metaColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-meta span { color: {{metaColor}}; } {{ULTP}} .ultp-block-meta span svg { fill: {{metaColor}}; } {{ULTP}} .ultp-block-meta span a { color: {{metaColor}}; }{{ULTP}} .ultp-block-meta-dot span:after { background:{{metaColor}}; }  {{ULTP}} .ultp-block-meta span:after { color:{{metaColor}}; }'
                     ],
                 ],
             ],
@@ -1108,6 +1107,124 @@ class Post_List_2{
                 ],
             ],
 
+
+            //--------------------------
+            // Inner Content Setting/Style
+            //--------------------------
+            'contentAlign' => [
+                'type' => 'string',
+                'default' => "left",
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'left'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-start;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'center'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: center;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;}'
+                    ],
+                ],
+            ],
+            'contentWrapBg' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { background:{{contentWrapBg}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapHoverBg' => [
+                'type' => 'string',
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover { background:{{contentWrapHoverBg}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap'
+                    ],
+                ],
+            ],
+            'contentWrapHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover'
+                    ],
+                ],
+            ],
+            'contentWrapRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { border-radius: {{contentWrapRadius}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover { border-radius: {{contentWrapHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap'
+                    ],
+                ],
+            ],
+            'contentWrapHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover'
+                    ],
+                ],
+            ],
+
+            'contentWrapInnerPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=>'','right'=>'', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content { padding: {{contentWrapInnerPadding}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=>'','right'=>'', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { padding: {{contentWrapPadding}}; }'
+                    ],
+                ],
+            ],            
 
 
             //--------------------------
@@ -1876,19 +1993,19 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-pagination li a:hover, {{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover { color:{{pagiHoverColor}}; } {{ULTP}} .ultp-pagination li a:hover svg { fill:{{pagiHoverColor}}; } {{ULTP}} .ultp-next-prev-wrap ul li a:hover svg { fill:{{pagiHoverColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover { color:{{pagiHoverColor}}; } {{ULTP}} .ultp-pagination li a:hover svg { fill:{{pagiHoverColor}}; } {{ULTP}} .ultp-next-prev-wrap ul li a:hover svg { fill:{{pagiHoverColor}}; } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { color:{{pagiHoverColor}};}}'
                     ],
                 ],
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5','replace'=>1],
                 'style' => [
                     (object)[
                         'depends' => [
                             (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-pagination li a:hover, {{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover'
+                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover { {{pagiHoverbg}} } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { {{pagiHoverbg}} }}'
                     ],
                 ],
             ],
@@ -2167,51 +2284,53 @@ class Post_List_2{
                             include ULTP_PATH.'blocks/template/category.php';
                             
                             $post_loop .= '<div class="ultp-block-item ultp-block-media">';
-                                if( has_post_thumbnail() && $attr['showImage'] ){
-                                    $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
-                                        if ($idx == 0) {
-                                            $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" /></a>';
-                                        } else {
-                                            $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCropSmall'] ? $attr['imgCropSmall'] : 'full') ).'" /></a>';
-                                        } 
-                                        if( ($attr['catPosition'] != 'aboveTitle') && ($idx == 0 || $attr['showSmallCat']) && $attr['catShow'] ) {
-                                            $post_loop .= '<div class="ultp-category-img-grid">'.$category.'</div>';
+                                $post_loop .= '<div class="ultp-block-content-wrap">';
+                                    if( has_post_thumbnail() && $attr['showImage'] ){
+                                        $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
+                                            if ($idx == 0) {
+                                                $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" /></a>';
+                                            } else {
+                                                $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCropSmall'] ? $attr['imgCropSmall'] : 'full') ).'" /></a>';
+                                            } 
+                                            if( ($attr['catPosition'] != 'aboveTitle') && ($idx == 0 || $attr['showSmallCat']) && $attr['catShow'] ) {
+                                                $post_loop .= '<div class="ultp-category-img-grid">'.$category.'</div>';
+                                            }
+                                        $post_loop .= '</div>';
+                                    }
+                                    $post_loop .= '<div class="ultp-block-content">';
+                                        
+                                        // Category
+                                        if(($attr['catPosition'] == 'aboveTitle') && ($idx == 0 || $attr['showSmallCat'] ) && $attr['catShow']) {
+                                            $post_loop .= $category;
+                                        }
+
+                                        // Title
+                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 1) {
+                                            include ULTP_PATH.'blocks/template/title.php';
+                                        }
+                                        
+                                        // Meta
+                                        include ULTP_PATH.'blocks/template/meta.php';
+                                        
+                                        // Title
+                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0) {
+                                            include ULTP_PATH.'blocks/template/title.php';
+                                        }
+
+                                        // Excerpt
+                                        if(($idx == 0 || $attr['showSmallExcerpt']) && $attr['excerptShow']) {
+                                            if ( $attr['showFullExcerpt']== 0 )  {
+                                                $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
+                                                } else {
+                                                $post_loop .= '<div class="ultp-block-excerpt">'.get_the_excerpt().'</div>';
+                                            }
+                                        }
+
+                                        // Read More
+                                        if ($attr['readMore'] && ($idx == 0 || $attr['showSmallBtn'])) {
+                                            $post_loop .= '<div class="ultp-block-readmore"><a href="'.$titlelink.'">'.($attr['readMoreText'] ? $attr['readMoreText'] : __( "Read More", "ultimate-post" )).ultimate_post()->svg_icon($attr['readMoreIcon']).'</a></div>';
                                         }
                                     $post_loop .= '</div>';
-                                }
-                                $post_loop .= '<div class="ultp-block-content">';
-                                    
-                                    // Category
-                                    if(($attr['catPosition'] == 'aboveTitle') && ($idx == 0 || $attr['showSmallCat'] ) && $attr['catShow']) {
-                                        $post_loop .= $category;
-                                    }
-
-                                    // Title
-                                    if ($title && $attr['titleShow'] && $attr['titlePosition'] == 1) {
-                                        include ULTP_PATH.'blocks/template/title.php';
-                                    }
-                                    
-                                    // Meta
-                                    include ULTP_PATH.'blocks/template/meta.php';
-                                    
-                                    // Title
-                                    if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0) {
-                                        include ULTP_PATH.'blocks/template/title.php';
-                                    }
-
-                                    // Excerpt
-                                    if(($idx == 0 || $attr['showSmallExcerpt']) && $attr['excerptShow']) {
-                                        if ( $attr['showFullExcerpt']== 0 )  {
-                                            $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
-                                            } else {
-                                            $post_loop .= '<div class="ultp-block-excerpt">'.get_the_excerpt().'</div>';
-                                        }
-                                    }
-
-                                    // Read More
-                                    if ($attr['readMore'] && ($idx == 0 || $attr['showSmallBtn'])) {
-                                        $post_loop .= '<div class="ultp-block-readmore"><a href="'.$titlelink.'">'.($attr['readMoreText'] ? $attr['readMoreText'] : __( "Read More", "ultimate-post" )).ultimate_post()->svg_icon($attr['readMoreIcon']).'</a></div>';
-                                    }
                                 $post_loop .= '</div>';
                             $post_loop .= '</div>';
                             $idx ++;
