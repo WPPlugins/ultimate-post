@@ -1969,7 +1969,7 @@ class Post_List_3{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true, 'replace'=>1],
                         ],
                         'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover { {{pagiHoverbg}} } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { {{pagiHoverbg}} }}'
                     ],

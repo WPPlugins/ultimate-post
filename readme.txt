@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post 
 
 Ultimate Post Blocks is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds. 
 
-[🔥 Plugin Details](https://wpxpo.com/) || [💥 Free Starter Pack](https://demo.wpxpo.com/layouts/) || [😱 Download Free Theme](https://github.com/wpxpo/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4)
+[🔥 Plugin Details](https://wpxpo.com/) || [💥 Free Starter Pack](https://demo.wpxpo.com/layouts/) || [😱 Download Free Theme](https://wordpress.org/themes/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4)
 
 [youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
@@ -140,6 +140,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 1.1.3 - 14 Mar 2020 =
+* New: Added New Layout Named (Fashion)
+* Update: Update Import Layout Popup
+* Fix: Navigation Color Issue Fixed
+* Fix: Font Typography Default Issue Fixed 
+* Fix: Pagination Color Issue Fixed
 
 = 1.1.2 - 4 Mar 2020 =
 * New: Wrapper Addons

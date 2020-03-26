@@ -84,7 +84,7 @@ class Options{
             'coblog' => array(
                 'name'  => 'Coblog',
                 'slug'  => 'coblog',
-                'url'   => 'https://github.com/wpxpo/coblog',
+                'url'   => 'https://wordpress.org/themes/coblog/',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             ),
             'blocksy' => array(
@@ -121,7 +121,7 @@ class Options{
                 $resource_data = explode("\n", $resource_data);
                 $inner = false;
                 $count = -1;
-                
+
                 foreach ($resource_data as $element) {
                     if ($element){
                         if (substr_count($element, '=') > 1) {
@@ -165,7 +165,7 @@ class Options{
         }
         echo $html;
     }
-    
+
     public static function get_settings_data() {
         $html = '';
         $option_data = get_option( 'ultp_options' );
@@ -209,14 +209,29 @@ class Options{
                                     $html .= '<p class="description">'.$value['desc'].'</p>';
                                 $html .= '</div>';
                                 break;
+                            /*
+                            case 'select_multiple':
+                                $html .= '<div class="ultp-settings-field">';
+                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
 
+
+                                    $html .= '<select name="" multiple>';
+                                        foreach ($value['attr'] as $k => $value) {
+                                            $html .= '<option value="'.$k.'" '.in_array('selected').'>'.$value.'</option>';
+                                        }
+                                    $html .= '</select>';
+
+
+                                    $html .= '<p class="description">'.$value['desc'].'</p>';
+                                $html .= '</div>';
+                            */
                             default:
                                 # code...
                                 break;
 
                         }
                     $html .= '</div>';
-                $html .= '</div>';        
+                $html .= '</div>';
             }
             $html .= '<div class="ultp-settings-wrap ultp-submit-button">';
             $html .= '<div></div>'.get_submit_button();
@@ -224,8 +239,8 @@ class Options{
 
         $html .= '</div>';
 
-        
-        
+
+
         echo '<form method="post" action="options.php">'.$html.'</form>';
     }
 
@@ -246,8 +261,8 @@ class Options{
                     $html .= '<li>'.esc_html__( 'Box Width layout', 'ultimate-post' ).'</li>';
                     $html .= '<li>'.esc_html__( 'Unlimited Color Options', 'ultimate-post' ).'</li>';
                 $html .= '</ul>';
-                $html .= '<a class="button button-primary" target="_blank" href="https://coblog.wpxpo.com/">'.__('Live Demo', 'ultimate-post').'</a>';
-                $html .= '<a class="button button-success" target="_blank" href="https://github.com/wpxpo/coblog">'.__('Free Download', 'ultimate-post').'</a>';
+                // $html .= '<a class="button button-primary" target="_blank" href="https://coblog.wpxpo.com/">'.__('Live Demo', 'ultimate-post').'</a>';
+                $html .= '<a class="button button-success" target="_blank" href="https://wordpress.org/themes/coblog">'.__('Free Download', 'ultimate-post').'</a>';
             $html .= '</div>';//ultp-admin-card
 
         $html .= '</div>';//ultp-admin-sidebar
@@ -689,15 +704,13 @@ class Options{
                     grid-template-columns: 1fr;
                 }
             }
-
-            
         </style>
 
         <div class="ultp-option-body">
             <div class="ultp-setting-header">
                 <div class="ultp-setting-header-info">
                     <h1>
-                        <?php _e('Welcome to <strong>Gutenberg Post Blocks</strong> - Version', 'ultimate-post'); ?><span> 1.1.2</span>
+                        <?php _e('Welcome to <strong>Gutenberg Post Blocks</strong> - Version', 'ultimate-post'); ?><span> 1.1.3</span>
                     </h1>
                     <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Kit', 'ultimate-post'); ?><a href="https://wordpress.org/support/plugin/ultimate-post/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'ultimate-post'); ?><span>★★★★★<span></a></p>
                 </div>
@@ -745,51 +758,51 @@ class Options{
                                         <iframe width="500" height="315" src="https://www.youtube.com/embed/JZxIflYKOuM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                                 </div>
                             </div><!--/.ultp-dashboard-->
-                        
+
                         </div>
                         <div class="ultp-tab-content"><!-- #Settings Content -->
-                            <div class="ultp-overview ultp-admin-card"><!-- #Settings Content --> 
+                            <div class="ultp-overview ultp-admin-card"><!-- #Settings Content -->
                                 <?php self::get_settings_data(); ?>
                             </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Recommended Theme Content -->
-                            <div class="ultp-admin-themes"><!-- #Settings Content --> 
+                            <div class="ultp-admin-themes"><!-- #Settings Content -->
                                 <?php self::get_recommended_themes(); ?>
                             </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Video Tutorial -->
                             <div class="ultp-video-tutorials">
                                 <div class="ultp-video-tutorial">
-                                    <iframe src="https://www.youtube.com/embed/S0kU_FSa2wc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
-                                    <h4>How to Import Layouts</h4>
+                                    <iframe src="https://www.youtube.com/embed/S0kU_FSa2wc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <h4><?php esc_html_e('How to Import Layouts','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe src="https://www.youtube.com/embed/lvRO359JuPw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use advaced query builder</h4>
+                                    <h4><?php esc_html_e('How to use advaced query builder','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe width="560" height="315" src="https://www.youtube.com/embed/Eoz5yr8BAWY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Post Slider</h4>
+                                    <h4><?php esc_html_e('How to use Post Slider','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe src="https://www.youtube.com/embed/gqaXZ9nQEV8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Advanced Pagination</h4>
+                                    <h4><?php esc_html_e('How to use Advanced Pagination','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe width="560" height="315" src="https://www.youtube.com/embed/kwGhNfBD6AA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Pre-made Blocks</h4>
+                                    <h4><?php esc_html_e('How to use Pre-made Blocks','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe src="https://www.youtube.com/embed/bcZJt2aN7hM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Image Overlay</h4>
+                                    <h4><?php esc_html_e('How to use Image Overlay','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe src="https://www.youtube.com/embed/2yIcx-2QkiE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Category</h4>
+                                    <h4><?php esc_html_e('How to use Category','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
                                     <iframe src="https://www.youtube.com/embed/WGRy7CHcMFU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    <h4>How to use Meta</h4>
+                                    <h4><?php esc_html_e('How to use Meta','ultimate-post'); ?></h4>
                                 </div>
                             </div>
                         </div>
@@ -800,10 +813,10 @@ class Options{
                     <?php self::get_support_data(); ?>
                 </div>
             </div>
-            
+
             <script type="text/javascript">
                 jQuery( document ).ready(function() {
-                    jQuery( document ).on( "click", '.ultp-tab-title', function(e){ 
+                    jQuery( document ).on( "click", '.ultp-tab-title', function(e){
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
                     });

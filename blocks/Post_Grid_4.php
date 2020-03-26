@@ -1783,7 +1783,7 @@ class Post_Grid_4{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5', 'replace'=>1],
                 'style' => [
                     (object)[
                         'depends' => [
