@@ -84,7 +84,7 @@ class Options{
             'coblog' => array(
                 'name'  => 'Coblog',
                 'slug'  => 'coblog',
-                'url'   => 'https://wordpress.org/themes/coblog/',
+                'url'   => 'https://wordpress.org/themes/coblog',
                 'logo'  => ULTP_URL.'assets/img/WordPress.png'
             ),
             'blocksy' => array(
@@ -121,7 +121,7 @@ class Options{
                 $resource_data = explode("\n", $resource_data);
                 $inner = false;
                 $count = -1;
-
+                
                 foreach ($resource_data as $element) {
                     if ($element){
                         if (substr_count($element, '=') > 1) {
@@ -165,7 +165,7 @@ class Options{
         }
         echo $html;
     }
-
+    
     public static function get_settings_data() {
         $html = '';
         $option_data = get_option( 'ultp_options' );
@@ -209,11 +209,11 @@ class Options{
                                     $html .= '<p class="description">'.$value['desc'].'</p>';
                                 $html .= '</div>';
                                 break;
-                            /*
+                            /*    
                             case 'select_multiple':
                                 $html .= '<div class="ultp-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-
+                                    
 
                                     $html .= '<select name="" multiple>';
                                         foreach ($value['attr'] as $k => $value) {
@@ -231,7 +231,7 @@ class Options{
 
                         }
                     $html .= '</div>';
-                $html .= '</div>';
+                $html .= '</div>';        
             }
             $html .= '<div class="ultp-settings-wrap ultp-submit-button">';
             $html .= '<div></div>'.get_submit_button();
@@ -239,8 +239,8 @@ class Options{
 
         $html .= '</div>';
 
-
-
+        
+        
         echo '<form method="post" action="options.php">'.$html.'</form>';
     }
 
@@ -710,7 +710,7 @@ class Options{
             <div class="ultp-setting-header">
                 <div class="ultp-setting-header-info">
                     <h1>
-                        <?php _e('Welcome to <strong>Gutenberg Post Blocks</strong> - Version', 'ultimate-post'); ?><span> 1.1.3</span>
+                        <?php _e('Welcome to <strong>Gutenberg Post Blocks</strong> - Version', 'ultimate-post'); ?><span> 1.1.4</span>
                     </h1>
                     <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Kit', 'ultimate-post'); ?><a href="https://wordpress.org/support/plugin/ultimate-post/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'ultimate-post'); ?><span>★★★★★<span></a></p>
                 </div>
@@ -758,22 +758,22 @@ class Options{
                                         <iframe width="500" height="315" src="https://www.youtube.com/embed/JZxIflYKOuM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                                 </div>
                             </div><!--/.ultp-dashboard-->
-
+                        
                         </div>
                         <div class="ultp-tab-content"><!-- #Settings Content -->
-                            <div class="ultp-overview ultp-admin-card"><!-- #Settings Content -->
+                            <div class="ultp-overview ultp-admin-card"><!-- #Settings Content --> 
                                 <?php self::get_settings_data(); ?>
                             </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Recommended Theme Content -->
-                            <div class="ultp-admin-themes"><!-- #Settings Content -->
+                            <div class="ultp-admin-themes"><!-- #Settings Content --> 
                                 <?php self::get_recommended_themes(); ?>
                             </div>
                         </div>
                         <div class="ultp-tab-content"><!-- #Video Tutorial -->
                             <div class="ultp-video-tutorials">
                                 <div class="ultp-video-tutorial">
-                                    <iframe src="https://www.youtube.com/embed/S0kU_FSa2wc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                    <iframe src="https://www.youtube.com/embed/S0kU_FSa2wc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
                                     <h4><?php esc_html_e('How to Import Layouts','ultimate-post'); ?></h4>
                                 </div>
                                 <div class="ultp-video-tutorial">
@@ -813,10 +813,10 @@ class Options{
                     <?php self::get_support_data(); ?>
                 </div>
             </div>
-
+            
             <script type="text/javascript">
                 jQuery( document ).ready(function() {
-                    jQuery( document ).on( "click", '.ultp-tab-title', function(e){
+                    jQuery( document ).on( "click", '.ultp-tab-title', function(e){ 
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
                     });
