@@ -168,6 +168,10 @@ class Initialization{
                     if($taxtype == 'post_tag' && $taxonomy) {
                         $attr['queryTag'] = json_encode(array($taxonomy));
                     }
+                    if(isset($value['attrs']['queryNumber'])){
+                        $attr['queryNumber'] = $value['attrs']['queryNumber'];
+                    }
+                    $attr = array_merge($attr, $value['attrs']);
                     echo $this->all_blocks[$blockRaw]->content($attr, true);
                     die();
                 }
