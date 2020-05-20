@@ -35,7 +35,7 @@ class Options{
             $settings = self::get_option_settings();
             foreach ($settings as $key => $setting) {
                 if (!empty($key)) {
-                    $options[$key] = sanitize_text_field($options[$key]);
+                    $options[$key] = isset($options[$key]) ? sanitize_text_field($options[$key]) : '';
                 }
             }
         }

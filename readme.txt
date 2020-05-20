@@ -2,9 +2,9 @@
 Contributors: wpxpo
 Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
-Tested up to: 5.4
+Tested up to: 5.4.1
 Requires PHP: 5.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -140,10 +140,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+= 1.1.9 - 20 May 2020 =
+* New: All Sections Title Tag P and SPAN Issue
+* Fix: Undefined Index in Options.php Page
 
 = 1.1.8 - 18 May 2020 =
 * New: Import Layout Enable/Disable Button Added
-* Fix: Excerpt Duplicate Issue in Post Grid 2
+* Fix: Excerpt Duplicate Issue in Product Grid 2
 * Fix: Change name "Ultimate-post" to "Gutenberg Post Blocks"
 * Fix: Pagination Not Working for some Criteria
 * Fix: CSS links HTTPS mixed content issue fixed
