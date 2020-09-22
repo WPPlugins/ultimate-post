@@ -16,9 +16,22 @@ class Post_Grid_4{
                 'type' => 'string',
                 'default' => '',
             ],
+
+            //--------------------------
+            //      Layout
+            //--------------------------
+            'layout' => [
+                'type' => 'string',
+                'default' => 'layout1',
+            ],
+
             //--------------------------
             //      Query Setting
             //--------------------------
+            'queryQuick' => [
+                'type' => 'string',
+                'default' =>'',
+            ],
             'queryNumber' => [
                 'type' => 'string',
                 'default' => 3,
@@ -110,10 +123,44 @@ class Post_Grid_4{
                 'default' => (object)['lg' =>'20', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{ULTP}} .ultp-block-row { grid-gap: {{columnGridGap}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-row { grid-row-gap: {{columnGridGap}}; } {{ULTP}} .ultp-block-row {grid-column-gap: {{columnGridGap}}; }'
                     ],
                 ],
             ],
+            'columnFlip' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'columnFlip','condition'=>'==','value'=>true],
+                        ],
+                        //'selector'=>'{{ULTP}} .ultp-block-content-true .ultp-block-media, {{ULTP}} .ultp-block-content-1 .ultp-block-media { flex-direction: row-reverse; }'
+                    ]
+                ],
+            ],
+            
+            'overlayHeight' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'500', 'unit' =>'px'],
+                'style' => [
+                    (object)[ 
+                        'selector'=>'{{ULTP}} .ultp-block-row.ultp-layout4 {min-height: {{overlayHeight}};} {{ULTP}} .ultp-block-row.ultp-layout1 {min-height: {{overlayHeight}};} {{ULTP}} .ultp-block-row.ultp-layout2 .ultp-block-item:nth-child(2) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout3 .ultp-block-item:nth-child(3) .ultp-block-content-overlay {height: calc( {{overlayHeight}}/2.5 );} {{ULTP}} .ultp-block-row.ultp-layout3 .ultp-block-item:nth-child(2) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout2 .ultp-block-item:nth-child(3) .ultp-block-content-overlay {height: calc( {{overlayHeight}}/1.666 );} {{ULTP}} .ultp-block-item .ultp-block-image img, {{ULTP}} .ultp-block-item .ultp-block-empty-image {width: 100%; object-fit: cover; height: 100%; }'
+                    ],
+                ],
+            ],
+            
+            // 'overlayHeight' => [
+            //     'type' => 'object',
+            //     'default' => (object)['lg' =>'500', 'unit' =>'px'],
+            //     'style' => [
+            //         (object)[ 
+            //             // 'selector'=>'{{ULTP}} .ultp-block-row.ultp-layout4 .ultp-block-item:nth-child(2) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout4 .ultp-block-item:nth-child(4) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout4 .ultp-block-item:nth-child(3) .ultp-block-content-overlay {height: calc({{overlayHeight}}/3);} {{ULTP}} .ultp-block-row.ultp-layout2 .ultp-block-item:nth-child(2) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout3 .ultp-block-item:nth-child(3) .ultp-block-content-overlay {height: calc( {{overlayHeight}}/2.5 );} {{ULTP}} .ultp-block-row.ultp-layout3 .ultp-block-item:nth-child(2) .ultp-block-content-overlay, {{ULTP}} .ultp-block-row.ultp-layout2 .ultp-block-item:nth-child(3) .ultp-block-content-overlay {height: calc( {{overlayHeight}}/1.666 );} {{ULTP}} .ultp-block-row {min-height: {{overlayHeight}}; } {{ULTP}} .ultp-block-item .ultp-block-image img, {{ULTP}} .ultp-block-item .ultp-block-empty-image {width: 100%; object-fit: cover; height: 100%; } {{ULTP}} .ultp-block-row .ultp-block-item:first-child .ultp-block-image img, {{ULTP}} .ultp-block-row .ultp-block-item:first-child .ultp-block-empty-image {width: 100%; object-fit: cover; height: 100%; } {{ULTP}} .ultp-block-row.ultp-layout1 .ultp-block-item .ultp-block-content-overlay {min-height: calc({{overlayHeight}}/2);} {{ULTP}} .ultp-block-row.ultp-layout1 .ultp-block-item:first-child {min-height: {{overlayHeight}};}'
+            //         ],
+            //     ],
+            // ],
+
+            
             'titleShow' => [
                 'type' => 'boolean',
                 'default' => true,
@@ -693,6 +740,10 @@ class Post_Grid_4{
                 'type' => 'string',
                 'default' => 'h3',
             ],
+            'titleAnimation' => [
+                'type' => 'string',
+                'default' => '',
+            ],
             'titlePosition' => [
                 'type' => 'boolean',
                 'default' => true,
@@ -761,24 +812,6 @@ class Post_Grid_4{
             //--------------------------
             // Overlay Content Setting/Style
             //--------------------------
-            'overlaySmallHeight' => [
-                'type' => 'object',
-                'default' => (object)['lg' =>'240', 'unit' =>'px'],
-                'style' => [
-                    (object)[
-                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image img, {{ULTP}} .ultp-block-item .ultp-block-empty-image {width: 100%; object-fit: cover; height: {{overlaySmallHeight}}; }'
-                    ],
-                ],
-            ],
-            'overlayHeight' => [
-                'type' => 'object',
-                'default' => (object)['lg' =>'500', 'unit' =>'px'],
-                'style' => [
-                    (object)[ 
-                        'selector'=>'{{ULTP}} .ultp-block-row .ultp-block-item:first-child .ultp-block-image img, {{ULTP}} .ultp-block-row .ultp-block-item:first-child .ultp-block-empty-image {width: 100%; object-fit: cover; height: {{overlayHeight}}; }'
-                    ],
-                ],
-            ],
             'overlayContentPosition' => [
                 'type' => 'string',
                 'default' => 'bottomPosition',
@@ -802,6 +835,15 @@ class Post_Grid_4{
                         'selector'=>'{{ULTP}} .ultp-block-content-bottomPosition { align-items:flex-end; }'
                     ],
                 ]
+            ],
+            'overlayBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => ''],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-inner'
+                    ],
+                ],
             ],
             'overlayWrapPadding' => [
                 'type' => 'object',
@@ -887,6 +929,32 @@ class Post_Grid_4{
                 'type' => 'string',
                 'default' => 'aboveTitle',
             ],
+            'customCatColor' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'seperatorLink' => [
+                'type' => 'string',
+                'default' => admin_url( 'edit-tags.php?taxonomy=category' ),
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
+            'onlyCatColor' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
             'catLineWidth' => [
                 'type' => 'object',
                 'default' => (object)['lg'=>'20'],
@@ -956,6 +1024,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a { color:{{catColor}}; }'
                     ],
@@ -968,6 +1037,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a'
                     ],
@@ -980,6 +1050,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a'
                     ],
@@ -992,6 +1063,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a { border-radius:{{catRadius}}; }'
                     ],
@@ -1004,6 +1076,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a:hover { color:{{catHoverColor}}; }'
                     ],
@@ -1016,6 +1089,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a:hover'
                     ],
@@ -1028,6 +1102,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a:hover'
                     ],
@@ -1052,6 +1127,7 @@ class Post_Grid_4{
                     (object)[
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-category-grid a { padding:{{catPadding}}; }'
                     ],
@@ -1728,7 +1804,7 @@ class Post_Grid_4{
                         'depends' => [
                             (object)['key'=>'paginationType','condition'=>'==','value'=>'navigation'],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-next-prev-wrap ul li a { font-size:{{pagiArrowSize}}px; }'
+                        'selector'=>'{{ULTP}} .ultp-next-prev-wrap ul li a svg { width:{{pagiArrowSize}}px; }'
                     ],
                 ],
 
@@ -1741,7 +1817,7 @@ class Post_Grid_4{
                         'depends' => [
                             (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action { color:{{pagiColor}}; } .ultp-next-prev-wrap ul li a svg { fill:{{pagiColor}}; } .ultp-pagination li a svg { fill:{{pagiColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action { color:{{pagiColor}}; } {{ULTP}} .ultp-next-prev-wrap ul li a svg { fill:{{pagiColor}}; } {{ULTP}} .ultp-pagination li a svg { fill:{{pagiColor}}; }'
                     ],
                 ],
             ],
@@ -2070,7 +2146,7 @@ class Post_Grid_4{
                         $wraper_before .= '</div>';
                     }
              
-                    $wraper_before .= '<div class="ultp-block-items-wrap ultp-block-row">';
+                    $wraper_before .= '<div class="ultp-block-items-wrap ultp-block-row ultp-'.$attr['layout'].' ultp-block-content-'.$attr['columnFlip'].'">';
                         $idx = $noAjax ? 1 : 0;
                         while ( $recent_posts->have_posts() ): $recent_posts->the_post();
                             
@@ -2078,12 +2154,12 @@ class Post_Grid_4{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div class="ultp-block-item ultp-animation-'.$attr['titleAnimation'].'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap ultp-block-content-overlay">';
 
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
-                                            $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, 'full' ).'" /></a>';
+                                            $post_loop .= '<a href="'.$titlelink.'">'.ultimate_post()->get_image($post_thumb_id, 'full', '', $title).'</a>';
                                             if( ($attr['catPosition'] != 'aboveTitle') && ($idx == 0 || $attr['showSmallCat']) && $attr['catShow'] ) {
                                                 $post_loop .= '<div class="ultp-category-img-grid">'.$category.'</div>';
                                             }

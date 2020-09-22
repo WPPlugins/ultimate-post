@@ -8,32 +8,37 @@ add_action( 'rest_api_init', 'ultp_register_route' );
 function ultp_register_route() {
     register_rest_route( 'ultp', 'posts', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('post_type', 'taxonomy', 'include', 'exclude', 'order', 'orderby', 'count', 'size', 'tag', 'cat', 'meta_key', 'wpnonce'),
+            'args' => array('post_type', 'taxonomy', 'include', 'exclude', 'order', 'orderby', 'count', 'size', 'tag', 'cat', 'meta_key', 'queryQuick', 'wpnonce'),
             'callback' => 'ultp_route_post_data',
+            'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'taxonomy', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('taxonomy', 'wpnonce'),
             'callback' => 'ultp_route_taxonomy_data',
+            'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'imagesize', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('taxonomy', 'wpnonce'),
             'callback' => 'ultp_route_imagesize_data',
+            'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'posttype', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('wpnonce'),
             'callback' => 'ultp_route_posttype_data',
+            'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'tax_info', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('taxonomy', 'wpnonce'),
             'callback' => 'ultp_route_taxonomy_info_data',
+            'permission_callback' => '__return_true'
         )
     );
 }
@@ -95,6 +100,15 @@ function ultp_route_post_data($prams,$local=false) {
     if(isset($prams['orderby']) && isset($prams['meta_key'])){
         if($prams['orderby'] == 'meta_value_num') {
             $args['meta_key'] = $prams['meta_key'];
+            $args['meta_type'] = 'NUMERIC';
+        }
+    }
+
+    if(isset($prams['queryQuick'])){
+        if($prams['queryQuick'] != ''){
+            if(function_exists('ultimate_post_pro')){
+                $args = ultimate_post_pro()->get_quick_query($prams, $args);
+            }
         }
     }
     
@@ -146,7 +160,7 @@ function ultp_route_post_data($prams,$local=false) {
             if(!empty($cat)){
                 $v = array();
                 foreach ($cat as $val) {
-                    $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => get_term_link($val->term_id));
+                    $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => get_term_link($val->term_id), 'color' => get_term_meta($val->term_id, 'ultp_category_color', true));
                 }
                 $var['category'] = $v;
             }

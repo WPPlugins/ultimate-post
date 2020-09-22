@@ -5,6 +5,40 @@ defined('ABSPATH') || exit;
 
 class Functions{
 
+    public function get_image_html($url = '', $size = 'full', $class = '', $alt = ''){
+        $alt = $alt ? ' alt="'.$alt.'" ' : '';
+        if( function_exists('ultimate_post_pro') ){
+            $addon_enable = get_option('ultp_pro_options');
+            if($addon_enable['addons_imageloading']){
+                $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
+                return '<img '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.$url.'"/>';    
+            }else{
+                $class = $class ? ' class="'.$class.'" ' : '';
+                return '<img '.$class.$alt.' src="'.$url.'" />';
+            }
+        } else {
+            $class = $class ? ' class="'.$class.'" ' : '';
+            return '<img '.$class.$alt.' src="'.$url.'" />';
+        }
+    }
+
+    public function get_image($attach_id, $size = 'full', $class = '', $alt = ''){
+        $alt = $alt ? ' alt="'.$alt.'" ' : '';
+        if( function_exists('ultimate_post_pro') ){
+            $addon_enable = get_option('ultp_pro_options');
+            if($addon_enable['addons_imageloading']){
+                $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
+                return '<img '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+            }else{
+                $class = $class ? ' class="'.$class.'" ' : '';
+                return '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
+            }
+        } else {
+            $class = $class ? ' class="'.$class.'" ' : '';
+            return '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
+        }
+    }
+
     // Init data
     public function init_set_data(){
         $option_data = array(

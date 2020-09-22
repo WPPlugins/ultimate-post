@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 
 if ($attr['metaShow']) {
+    $avatar         = get_avatar_url($user_id);
     $meta = $idx == 0 ? $attr['metaList'] : ( isset($attr['metaListSmall']) ? $attr['metaListSmall'] : $attr['metaList'] );
     $meta = json_decode($meta);
     $authorImgOnly = in_array('metaAuthor', $meta) ? '<span class="ultp-block-author"><img class="ultp-meta-author-img" src="'.$avatar.'" alt="'.__("By","ultimate-post").'" /></span>' : '';
