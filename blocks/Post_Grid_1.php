@@ -2262,7 +2262,7 @@ class Post_Grid_1{
                                 $divStyle = 'background-image:url('.get_the_post_thumbnail_url($post_id, $attr['imgCrop']).')';
                             }
                             // print_r($divStyle);
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     if( has_post_thumbnail() && $attr['showImage'] && ( $attr['layout'] != 'layout2') ) {
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';

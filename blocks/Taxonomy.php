@@ -2182,7 +2182,7 @@ class Taxonomy{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';

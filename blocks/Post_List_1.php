@@ -2259,7 +2259,7 @@ class Post_List_1{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     $post_loop .= '<div class="ultp-block-entry-heading">';
                                         // Category

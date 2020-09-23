@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.5.1
 Requires PHP: 5.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -58,10 +58,13 @@ These Gutenberg post blocks come with a lot of key features.
 * Section Title with a lot of preset design 
 
 
-### 🏆 Slider Blocks
+### 🏆 Post Slider Blocks
 Dynamic slider using posts is now easier to make using Gutenberg post blocks. Slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
 
-[youtube https://www.youtube.com/watch?v=Eoz5yr8BAWY]
+### 🏆 Premade Design Library
+Build your News, Magazine, and Blog website within a few minutes using our premade Starter packs and Blocks design.
+
+[youtube https://www.youtube.com/watch?v=S0kU_FSa2wc]
 
 ### 🏆 Advanced Query Builder
 Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code. 
@@ -161,7 +164,16 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
-= 2.0.0 - 20 September 2020 =
+= 2.0.1 - 23 September 2020 =
+* New: One ID / Class to identify the loop Added
+* New: Post List 2 Blocks Spacing Added
+* Fix: Heading Blocks Issue
+* Fix: Post List 2 Blocks Image Height Issue
+* Fix: Reading Time Issue
+* Fix: display All Post Issue
+* Fix: Sticky Post Issue
+
+= 2.0.0 - 22 September 2020 =
 * New: Post List #4 Blocks Added
 * New: Post Grid #5 Blocks Added
 * New: Post Grid #6 Blocks Added

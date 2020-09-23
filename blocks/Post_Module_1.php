@@ -2415,7 +2415,7 @@ class Post_Module_1{
 
                             include ULTP_PATH.'blocks/template/category.php';
 
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item">';
 
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     if( has_post_thumbnail() && $attr['showImage'] ){

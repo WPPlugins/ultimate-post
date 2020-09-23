@@ -107,6 +107,14 @@ class Functions{
             }
         }
 
+        if(isset($attr['queryQuick'])){
+            if($attr['queryQuick'] != ''){
+                if(function_exists('ultimate_post_pro')){
+                    $query_args = ultimate_post_pro()->get_quick_query($attr, $query_args);
+                }
+            }
+        }
+
         $query_args['wpnonce'] = wp_create_nonce( 'ultp-nonce' );
         
         return $query_args;

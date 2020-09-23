@@ -2134,7 +2134,7 @@ class Post_Slider_1{
                             
                             include ULTP_PATH.'blocks/template/data.php';
 
-                            $post_loop .= '<div class="ultp-block-item">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item">';
                                 $post_loop .= '<div class="ultp-block-slider-wrap">';
 
                                     $post_loop .= '<div class="ultp-block-image-inner">';

@@ -121,6 +121,7 @@ function ultp_route_post_data($prams,$local=false) {
             $var                = array();
             $post_id            = get_the_ID();
             $user_id            = get_the_author_meta('ID');
+            $var['ID']          = $post_id;
             $var['title']       = get_the_title();
             $var['permalink']   = get_permalink();
             $var['excerpt']     = strip_tags(get_the_content());

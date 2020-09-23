@@ -252,6 +252,7 @@ class Initialization{
 
     // Require Categories
     public function requires() {
+        require_once ULTP_PATH.'classes/Notice.php';
         require_once ULTP_PATH.'classes/Styles.php';
         require_once ULTP_PATH.'classes/Options.php';
         require_once ULTP_PATH.'classes/REST_API.php';
@@ -259,6 +260,7 @@ class Initialization{
         new \ULTP\Caches();
         new \ULTP\Options();
         new \ULTP\Styles();
+        new \ULTP\Notice();
     }
 
     // Block Categories

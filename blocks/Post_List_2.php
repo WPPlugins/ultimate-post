@@ -26,7 +26,7 @@ class Post_List_2{
             ],
             'largeHeight' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'245', 'unit' =>'px'],
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[ 
                         'selector'=>'{{ULTP}} .ultp-block-item:first-child .ultp-block-image img {width: 100%; object-fit: cover; height: {{largeHeight}};}'
@@ -1547,6 +1547,18 @@ class Post_List_2{
                     ],
                 ],
             ],
+            'largeimgSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true]
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:first-child .ultp-block-image { margin-bottom: {{largeimgSpacing}}px; }'
+                    ]
+                ],
+            ],
             'imgOverlay' => [
                'type' => 'boolean',
                 'default' => false,
@@ -2456,7 +2468,7 @@ class Post_List_2{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item ultp-block-media">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item ultp-block-media">';
                                 $post_loop .= '<div class="ultp-block-content-wrap'.(($idx===0) ? ' ultp-first-postlist-2' : ' ultp-all-postlist-2').'">';
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';

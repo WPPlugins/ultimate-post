@@ -2193,7 +2193,7 @@ class Post_Grid_3{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item ultp-animation-'.$attr['titleAnimation'].'">';
+                            $post_loop .= '<div id="post-id-'.$post_id.'" class="ultp-block-item ultp-animation-'.$attr['titleAnimation'].'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap ultp-block-content-overlay">';
 
                                     if( has_post_thumbnail() && $attr['showImage'] ){
