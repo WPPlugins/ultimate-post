@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 
 class Options_Contact{
     public function __construct() {
-        add_submenu_page('ultp-settings', 'Contact Us', 'Contact Us', 'manage_options', 'ultp-contact', array( self::class, 'create_admin_page'), 20);
+        add_submenu_page('ultp-settings', 'Contact', 'Contact / Support', 'manage_options', 'ultp-contact', array( self::class, 'create_admin_page'), 20);
     }
 
     /**

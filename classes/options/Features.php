@@ -22,7 +22,7 @@ class Options_Features{
                     <div class="ultp-feature-items"> 
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img src="<?php echo ULTP_URL.'assets/img/admin/pro-f1.png'; ?>" alt="Filter Category">    
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f1.png'; ?>" alt="Filter Category">    
                             </div>
                             <div class="ultp-feature-content">
                                 <h4><?php _e('Quick Query Builder', 'ultimate-post'); ?></h4> 
@@ -31,7 +31,7 @@ class Options_Features{
                         </div>
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img src="<?php echo ULTP_URL.'assets/img/admin/pro-f2.png'; ?>" alt="Starter Packs"> 
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f2.png'; ?>" alt="Starter Packs"> 
                             </div> 
                             <div class="ultp-feature-content">
                                 <h4><?php _e('Starter Packs', 'ultimate-post'); ?></h4> 
@@ -41,7 +41,7 @@ class Options_Features{
 
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready Design"> 
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready Design"> 
                             </div> 
                             <div class="ultp-feature-content">
                                 <h4><?php _e('Ready Design', 'ultimate-post'); ?></h4> 
@@ -51,7 +51,7 @@ class Options_Features{
                         
                         <div class="ultp-feature-item"> 
                             <div class="ultp-feature-image"> 
-                                <img src="<?php echo ULTP_URL.'assets/img/admin/pro-f4.png'; ?>" alt="Filter Category">
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f4.png'; ?>" alt="Filter Category">
                             </div>
                             <div class="ultp-feature-content"> 
                                 <h4><?php _e('Image Loading', 'ultimate-post'); ?></h4> 
@@ -149,12 +149,12 @@ class Options_Features{
                 <div class="ultp-content-wrap">
                     <div class="ultp-money-back-item">
                         <div class="ultp-money-back-image">
-                            <img src="<?php echo ULTP_URL.'assets/img/money-back.svg'; ?>" alt="<?php _e('Money Back', 'ultimate-post'); ?>">
+                            <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/money-back.svg'; ?>" alt="<?php _e('Money Back', 'ultimate-post'); ?>">
                         </div>
                         <div class="ultp-money-back-content">
                             <h3><?php _e('100% No-Risk Money Back Guarantee! <span>(No questions asked!)</span>', 'ultimate-post'); ?></h3>
                             <div><?php _e('You are fully protected by our 100% No-Risk Double-Guarantee. If you don’t like  plugins over the next 14 days, then we will happily refund 100% of your money.', 'ultimate-post'); ?></div>
-                            <img src="<?php echo ULTP_URL.'assets/img/credit-cards.svg'; ?>" alt="<?php _e('Credit Cards', 'ultimate-post'); ?>">
+                            <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/credit-cards.svg'; ?>" alt="<?php _e('Credit Cards', 'ultimate-post'); ?>">
                         </div>
                     </div>
                 </div>

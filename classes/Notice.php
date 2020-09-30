@@ -14,28 +14,24 @@ class Notice {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-free-nonce')) {
 			return ;
         }
-        set_transient( 'ultp_get_pro_notice', 'off', 2592000 ); // 30 days notice
+        set_transient( 'ultp_get_pro_notice_v2', 'off', 2592000 ); // 30 days notice
 	}
-
-
 	public function ultp_installation_notice_callback() {
-		if (get_transient('ultp_get_pro_notice') != 'off' && (!defined('ULTP_PRO_VER'))) {
+		if (get_transient('ultp_get_pro_notice_v2') != 'off' && (!defined('ULTP_PRO_VER'))) {
 			$this->ultp_notice_css();
 			$this->ultp_notice_js();
 			?>
-			<div class="wc-install ultp-pro-notice">
-				<img width="85" src="<?php echo ULTP_URL.'assets/img/ultp.png'; ?>" alt="logo" />
-				<div class="wc-install-body">
-					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('ultp-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'ultimate-post'); ?></a>
-					<h3><?php _e('Thanks for using Gutenberg Post Blocks.', 'ultimate-post'); ?></h3>
-					<div><?php _e('Gutenberg Post Blocks Pro comes with Design Library, Readymade Blocks Design, Advance Query, Blocks layouts and much more.', 'ultimate-post'); ?></div>
-					<a class="button button-primary button-hero" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium"><span class="dashicons dashicons-image-rotate"></span><?php _e('Upgrade Pro', 'ultimate-post'); ?></a>
-				</div>
+			<div class="ultp-pro-notice">
+                <div class="ultp-pro-notice-content">
+                    <a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('ultp-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'ultimate-post'); ?></a>
+                    <a target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium">
+                        <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
+                    </a>
+                </div>
 			</div>
 			<?php
 		}
 	}
-
 	public function ultp_notice_css() {
 		?>
 		<style type="text/css">
@@ -50,10 +46,29 @@ class Notice {
                 padding: 15px;
                 border-radius: 4px;
             }   
+            .ultp-pro-notice {
+                margin-top: 40px;
+                width: calc(100% - 50px); 
+            }
+            .ultp-pro-notice img { 
+                max-width: 100%;
+            }
+            .ultp-pro-notice-content {
+                position: relative;
+                padding-top: 30px;
+                display: inline-block;
+            }
+            .ultp-pro-notice-content .wc-dismiss-notice {
+                padding-top: 0px;
+                position: absolute;
+                right: 0;
+                top: 6px;
+            }
             .wc-install img {
                 margin-right: 10px; 
+				max-width: 100%;
             }
-            .wc-install-body {
+            .wc-install-body img{
                 -ms-flex: 1;
                 flex: 1;
             }
@@ -80,43 +95,9 @@ class Notice {
 				margin-top: 12px;
 				margin-right: 5px;
 			}
-            .ultp-pro-notice {
-                border-radius: 0;
+            .wc-install-body img {
+                max-width: 100%;
             }
-            .ultp-pro-notice img {
-                margin-right: 20px;
-            }
-            .ultp-pro-notice .wc-install-body h3 {
-                font-size: 20px;
-                margin-bottom: 5px;
-            }
-            .ultp-pro-notice .wc-install-body > div {
-                max-width: 800px;
-                margin-bottom: 10px;
-            }
-            .ultp-pro-notice .button-hero {
-                padding: 8px 10px !important;
-                min-height: inherit !important;
-                line-height: 1 !important;
-                background: #1dc783;
-                box-shadow: none;
-                border: none;
-                transition: 400ms;
-            }
-            .ultp-pro-notice .button-hero:hover,
-            .ultp-pro-notice .button-hero:focus {
-                background: #16a56c;
-                border: none;
-                box-shadow: none;
-            }
-			@keyframes dashicons-spin {
-				0% {
-					transform: rotate( 0deg );
-				}
-				100% {
-					transform: rotate( 360deg );
-				}
-			}
 			.wc-dismiss-notice {
 				position: relative;
 				text-decoration: none;
@@ -150,7 +131,6 @@ class Notice {
 							wpnonce: that.data('security')
 						},
 						success: function (data) {
-                            console.log('Here');
 							that.parents('.wc-install').hide("slow", function() { that.parents('.wc-install').remove(); });
 						},
 						error: function(xhr) {

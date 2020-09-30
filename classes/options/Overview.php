@@ -77,7 +77,7 @@ class Options_Overview{
                 <div class="ultp-content-wrap">
                     <div class="ultp-featured-item ultp-admin-card">   
                         <div class="ultp-featured-image"> 
-                            <img src="<?php echo ULTP_URL.'assets/img/admin/starter-packs.png'; ?>" alt="Filter Category"> 
+                            <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/starter-packs.png'; ?>" alt="Filter Category"> 
                         </div>
                         <div class="ultp-featured-content">     
                             <h4><?php _e('Design Library', 'ultimate-post'); ?></h4> 
@@ -93,7 +93,7 @@ class Options_Overview{
                         <div class="ultp-feature-items">    
                             <div class="ultp-feature-item">    
                                 <div class="ultp-feature-image">    
-                                    <img src="<?php echo ULTP_URL.'assets/img/admin/free-f1.png'; ?>" alt="Filter Category">        
+                                    <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/free-f1.png'; ?>" alt="Filter Category">        
                                 </div>
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('AJAX Powered Post Filter', 'ultimate-post'); ?></h4> 
@@ -102,7 +102,7 @@ class Options_Overview{
                             </div>
                             <div class="ultp-feature-item"> 
                                 <div class="ultp-feature-image">    
-                                    <img src="<?php echo ULTP_URL.'assets/img/admin/free-f2.png'; ?>" alt="Filter Category">        
+                                    <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/free-f2.png'; ?>" alt="Filter Category">        
                                 </div>   
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Advacned Pagination Options', 'ultimate-post'); ?></h4> 
@@ -111,7 +111,7 @@ class Options_Overview{
                             </div>
                             <div class="ultp-feature-item">    
                                 <div class="ultp-feature-image">    
-                                    <img src="<?php echo ULTP_URL.'assets/img/admin/free-f3.png'; ?>" alt="Filter Category">        
+                                    <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/free-f3.png'; ?>" alt="Filter Category">        
                                 </div>
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Awesome Typography Control', 'ultimate-post'); ?></h4> 
@@ -120,7 +120,7 @@ class Options_Overview{
                             </div>
                             <div class="ultp-feature-item"> 
                                 <div class="ultp-feature-image">    
-                                    <img src="<?php echo ULTP_URL.'assets/img/admin/free-f4.png'; ?>" alt="Filter Category">        
+                                    <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/free-f4.png'; ?>" alt="Filter Category">        
                                 </div>   
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Dynamic Post Slider', 'ultimate-post'); ?></h4> 

@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.5.1
 Requires PHP: 5.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -163,6 +163,26 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 2.0.2 - 30 September 2020 =
+* New: Meta Style 2 Added
+* New: Magazine Starter Packs Added
+* New: Preloader Color Added
+* New: Gutenberg Editor Container Width Added
+* New: Gutenberg Post Blocks Compatible With astra Theme
+* New: Gutenberg Post Blocks Compatible With neve Theme
+* New: Gutenberg Post Blocks Compatible With blocksy Theme
+* New: Gutenberg Post Blocks Compatible With sydney Theme
+* New: Gutenberg Post Blocks Compatible With twentytwenty Theme
+* Update: Premade Design Library Improved
+* Update: Compatible With Gutenberg Plugin Version 9.0
+* Fix: Heading Button Color Issue
+* Fix: Post Tags Filter Issue
+* Fix: WordPress Lazy Load Issue
+* Fix: Install Plugin Error Issue
+* Fix: Pagination Offset Issue
+* Fix: Order By Include Issue
+
 
 = 2.0.1 - 23 September 2020 =
 * New: One ID / Class to identify the loop Added

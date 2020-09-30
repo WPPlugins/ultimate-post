@@ -27,11 +27,6 @@ class Initialization{
         add_action('wp_ajax_nopriv_ultp_pagination',array($this, 'ultp_pagination_callback')); // Page Number AJAX Call Logout User
         register_activation_hook(ULTP_PATH.'ultimate-post.php', array($this, 'install_hook'));
         add_action( 'activated_plugin',             array($this, 'activation_redirect'));
-        add_action( 'upgrader_process_complete',    array($this,'redirect_after_upgrade'), 10, 2 );
-    }
-
-    public function redirect_after_upgrade( $upgrader_object, $options ){
-        exit(wp_redirect(admin_url('admin.php?page=ultp-features')));
     }
 
     public function register_scripts_option_panel_callback(){
@@ -39,6 +34,9 @@ class Initialization{
         wp_enqueue_script('wp-color-picker');
         wp_enqueue_script('ultp-option-script', ULTP_URL.'assets/js/ultp-option.js', array('jquery'), ULTP_VER, true);
         wp_enqueue_style('ultp-option-style', ULTP_URL.'assets/css/ultp-option.css', array(), ULTP_VER);
+        wp_localize_script('ultp-option-script', 'ultp_option', array(
+            'width' => ultimate_post()->get_setting('editor_container')
+        ));
     }
 
     public function register_scripts_common(){

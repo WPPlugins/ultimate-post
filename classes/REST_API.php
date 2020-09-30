@@ -90,7 +90,6 @@ function ultp_route_post_data($prams,$local=false) {
         }
     }
 
-    if(isset($prams['include'])){ $args['post__in'] = explode('__', esc_attr($prams['include'])); }
     if(isset($prams['exclude'])){ $args['post__not_in'] = explode('__', esc_attr($prams['exclude'])); }
     if(isset($prams['orderby'])){ $args['orderby'] = esc_attr($prams['orderby']); }
     if(isset($prams['order'])){ $args['order'] = esc_attr($prams['order']); }
@@ -111,6 +110,12 @@ function ultp_route_post_data($prams,$local=false) {
             }
         }
     }
+
+    if(isset($prams['include'])){ 
+        $args['post__in'] = explode('__', esc_attr($prams['include'])); 
+        $args['ignore_sticky_posts'] = 1;
+        $args['orderby'] = 'post__in';
+    }
     
     $data = [];
     $loop = new WP_Query($args);
@@ -121,10 +126,11 @@ function ultp_route_post_data($prams,$local=false) {
             $var                = array();
             $post_id            = get_the_ID();
             $user_id            = get_the_author_meta('ID');
+            $content_data       = get_the_content();
             $var['ID']          = $post_id;
             $var['title']       = get_the_title();
             $var['permalink']   = get_permalink();
-            $var['excerpt']     = strip_tags(get_the_content());
+            $var['excerpt']     = strip_tags($content_data);
             $var['excerpt_full']= strip_tags(get_the_excerpt());
             $var['time']        = get_the_date();
             $var['post_time']   = human_time_diff(get_the_time('U'),current_time('U'));
@@ -133,7 +139,7 @@ function ultp_route_post_data($prams,$local=false) {
             $var['author_link'] = get_author_posts_url($user_id);
             $var['avatar_url']  = get_avatar_url($user_id);
             $var['display_name']= get_the_author_meta('display_name');
-            $var['reading_time']= ceil(strlen(get_the_content())/1200).__(' min read', 'ultimate-post');
+            $var['reading_time']= ceil(strlen($content_data)/1200).__(' min read', 'ultimate-post');
             
             // image
             if( has_post_thumbnail() ){

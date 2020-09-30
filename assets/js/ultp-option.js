@@ -10,4 +10,8 @@
         }
     });
 
+    if($('body').hasClass('block-editor-page')){
+        $('body').addClass('ultp-editor-'+ultp_option.width);
+    }
+
 })( jQuery );

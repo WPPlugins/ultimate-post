@@ -52,7 +52,17 @@ class Options_Settings{
                 'type' => 'number',
                 'label' => __('Container Width', 'ultimate-post'),
                 'default' => '1140',
-                'desc' => __('Change Container Width.', 'ultimate-post')
+                'desc' => __('Change Container Width of the Page Template(Gutenberg Post Blocks Template).', 'ultimate-post')
+            ),
+            'editor_container' => array(
+                'type' => 'select',
+                'label' => __('Editor Container', 'ultimate-post'),
+                'options' => array(
+                    'full_width' => __( 'Full Width','ultimate-post' ),
+                    'theme_default' => __( 'Theme Default','ultimate-post' )
+                ),
+                'default' => 'full_width',
+                'desc' => __('Select Editor Container Width.', 'ultimate-post')
             ),
             'hide_import_btn' => array(
                 'type' => 'switch',
