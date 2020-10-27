@@ -4,30 +4,30 @@ namespace ULTP;
 defined('ABSPATH') || exit;
 
 class Saved_Templates {
-    public function __construct() {
-        $this->templates_post_type_callback();
+    public function __construct(){
         add_action('admin_head', array($this, 'custom_head_templates'));
         add_action('load-post-new.php', array($this, 'disable_new_post_templates'));
+        add_action('init', array($this, 'templates_post_type_callback'));
         add_filter('manage_ultp_templates_posts_columns', array($this, 'templates_table_head'));
         add_action('manage_ultp_templates_posts_custom_column', array($this, 'templates_table_content'), 10, 2);
     }
 
     public function custom_head_templates() {
-        if ('ultp_templates' == get_current_screen()->post_type && (!defined('ULTP_PRO_VER')) ) {
+        if( 'ultp_templates' == get_current_screen()->post_type && (!defined('ULTP_PRO_VER')) ) {
             $post_count = wp_count_posts('ultp_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if( $post_count > 0 ) { ?>
-                <span class="ultp-saved-templates-action" data-link="<?php echo esc_url(ultimate_post()->get_premium_link('', 'menu_save_temp_pro')); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php echo esc_attr($post_count); ?>" style="display:none;"></span>
+                <span class="ultp-saved-templates-action" data-link="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium" data-text="Go Pro for Unlimited Templates" data-count="<?php echo $post_count; ?>" style="display:none;"></span>
             <?php }
         }
     }
 
     public function disable_new_post_templates() {
-        if (get_current_screen()->post_type == 'ultp_templates' && (!defined('ULTP_PRO_VER'))) {
+        if ( get_current_screen()->post_type == 'ultp_templates' && (!defined('ULTP_PRO_VER')) ){
             $post_count = wp_count_posts('ultp_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if ($post_count > 0) {
-                wp_die( 'You cannot do that! Only one template can be created in the free version. Please <a target="_blank" href="'.esc_url(ultimate_post()->get_premium_link()).'">Upgrade Pro.</a>' );
+                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium">Upgrade Pro.</a>' );
             }
         }        
     }
@@ -41,7 +41,9 @@ class Saved_Templates {
 
     // Column Content
     public function templates_table_content( $column_name, $post_id ) {
-        echo '<code class="ultp-shortcode-copy">[postx_template id="'.esc_attr($post_id).'"]</code>';
+        if ($column_name == 'shortcode') {
+            echo '<code>[gutenberg_post_blocks id="'.$post_id.'"]</code>';
+        }
     }
 
 
@@ -70,7 +72,7 @@ class Saved_Templates {
             'public'              => false,
             'rewrite'             => false,
             'show_ui'             => true,
-            'show_in_menu'        => false,
+            'show_in_menu'        => 'ultp-settings',
             'show_in_nav_menus'   => false,
             'exclude_from_search' => true,
             'capability_type'     => 'page',

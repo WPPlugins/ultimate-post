@@ -7,106 +7,587 @@ class Image{
     public function __construct() {
         add_action('init', array($this, 'register'));
     }
-    public function get_attributes() {
+    public function get_attributes($default = false){
 
-        return array(
-            'blockId' => '',
-            'previewImg' => '',
-            /*--------------------------
-                Image Settings
-            --------------------------*/
-            'imageUpload' => (object)[ 'id'=>'999999', 'url' => ULTP_URL.'assets/img/ultp-placeholder.jpg' ],
-            'linkType' => 'link',
-            'imgLink' => '',
-            'linkTarget' => '_blank',
-            'imgAlt' => 'Image',
-            'imgAlignment' => ['lg' => 'left'],
-            'imgWidth' => (object)['lg' =>'', 'ulg' =>'px'],
-            'imgHeight' => (object)['lg' =>'', 'unit' =>'px'],
-            'imageScale' => 'cover',
-            'imgAnimation' => 'none',
-            'imgGrayScale' => (object)['lg' =>'0', 'ulg' =>'%', 'unit' =>'%'],
-            'imgHoverGrayScale' => (object)['lg' =>'0', 'unit' =>'%'],
-            'imgRadius' => (object)['lg' =>'', 'unit' =>'px'],
-            'imgHoverRadius' => (object)['lg' =>'', 'unit' =>'px'],
-            'imgShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'imgHoverShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'imgMargin' => (object)['lg'=>''],
-            'imgOverlay' => false,
-            'imgOverlayType' => 'default',
-            'overlayColor' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
-            'imgOpacity' => .7,
-            'imgLazy' => false,
+        $attributes = array(
+            'blockId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+            //--------------------------
+            // Image Setting/Style
+            //--------------------------
+            'imageUpload' => [
+                'type' => 'object',
+                'default' => (object)[ 'id'=>'999999', 'url' => ULTP_URL.'assets/img/ultp-placeholder.jpg' ],
+            ],
+            'linkType' => [
+                'type' => 'string',
+                'default' => 'link',
+            ],
+            'imgLink' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+            'linkTarget' => [
+                'type' => 'string',
+                'default' => '_blank',
+            ],
+            'imgAlt' => [
+                'type' => 'string',
+                'default' => 'Image',
+            ],
+            'imgAlignment' => [
+                'type' => 'object',
+                'default' =>  ['md' => 'left'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper {text-align: {{imgAlignment}};}'
+                    ],
+                ],
+            ],
+            'imgWidth' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block { max-width: {{imgWidth}}; }'
+                    ],
+                ],
+            ],
+            'imgHeight' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block {object-fit: cover; height: {{imgHeight}}; } {{ULTP}} .ultp-image-block .ultp-image {height: 100%;object-fit: cover; }'
+                    ],
+                ],
+            ],
+            'imgAnimation' => [
+                'type' => 'string',
+                'default' => 'none',
+            ],
+            'imgGrayScale' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'0', 'unit' =>'%'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image { filter: grayscale({{imgGrayScale}}); }'
+                    ],
+                ],
+            ],
+            'imgHoverGrayScale' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'0', 'unit' =>'%'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper:hover .ultp-image { filter: grayscale({{imgHoverGrayScale}}); }'
+                    ],
+                ],
+            ],
+            'imgRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block { border-radius:{{imgRadius}}; }'
+                    ],
+                ],
+            ],
+            'imgHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper:hover .ultp-image-block { border-radius:{{imgHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'imgShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block'
+                    ],
+                ],
+            ],
+            'imgHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper:hover .ultp-image-block'
+                    ],
+                ],
+            ],
+            'imgMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>''],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper { margin: {{imgMargin}}; }'
+                    ],
+                ],
+            ],
+            'imgOverlay' => [
+               'type' => 'boolean',
+                'default' => false,
+            ],
+            'imgOverlayType' => [
+                'type' => 'string',
+                'default' => 'default',
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'imgOverlay','condition'=>'==','value'=>true],
+                        ]
+                    ],
+                ]         
+            ],
+            'overlayColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'imgOverlayType','condition'=>'==','value'=>'custom'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block::before'
+                    ],
+                ],
 
-            /*--------------------------
-                Heading Setting/Style
-            --------------------------*/
-            'headingText' => 'This is a Image Example',
-            'headingEnable' => false,
-            'headingColor' => '',
-            'alignment' => ['lg' => 'left'],
-            'headingTypo' => (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => '', 'transform' => '', 'family'=>'','weight'=>''],
-            'headingMargin' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
+            ],
+            'imgOpacity' => [
+                'type' => 'string',
+                'default' => .7,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'imgOverlayType','condition'=>'==','value'=>'custom'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block::before { opacity: {{imgOpacity}}; }'
+                    ],
+                ],
+            ],
 
-            /*--------------------------
-                Button Settings
-            --------------------------*/
-            'buttonEnable' => false,
-            'btnText' => 'Free Download',
-            'btnLink' => '#',
-            'btnTarget' => '_blank',
-            'btnPosition' => 'centerCenter',
+            //Caption
+            'headingText' => [
+                'type' => 'string',
+                'default' => 'This is a Image Example',
+            ],
+            'headingEnable' => [
+                'type' => 'boolean',
+                'default' => false
+            ],
+            'headingColor' => [
+                'type' => 'string',
+                'default' =>  '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingEnable','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-caption { color:{{headingColor}}; }'
+                    ],
+                ],
+            ],
+            'alignment' => [
+                'type' => 'object',
+                'default' =>  ['md' => 'left'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingEnable','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-caption {text-align: {{alignment}};}'
+                    ],
+                ],
+            ],
+            'headingTypo' => [
+                'type' => 'object',
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => '', 'transform' => '', 'family'=>'','weight'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingEnable','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-caption'
+                    ],
+                ],
+            ],
+            'headingMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
+                'style' => [
+                     (object)[
+                        'depends' => [
+                            (object)['key'=>'headingEnable','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-caption { margin:{{headingMargin}}; }'
+                    ],
+                ],
+            ],
+
+
+            //--------------------------
+            //  Button Setting & Style
+            //--------------------------
+            'buttonEnable' => [
+                'type' => 'boolean',
+                'default' => false
+            ],
+            'btnText' => [
+                'type' => 'string',
+                'default' => 'Free Download',
+            ],
+            'btnLink' => [
+                'type' => 'string',
+                'default' => '#',
+            ],
+            'btnTarget' => [
+                'type' => 'string',
+                'default' => '_blank',
+            ],
+            'btnPosition' => [
+                'type' => 'string',
+                'default' => 'centerCenter',
+            ],
 
             //style
-            'btnTypo' => (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' =>20, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => '', 'weight' => '', 'decoration' => 'none','family'=>'' ],
-            'btnColor' => '#fff',
-            'btnBgColor' => (object)['openColor' => 1,'type' => 'color', 'color' => '#037fff'],
-            'btnBorder' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'btnRadius' => (object)['lg' =>'2', 'unit' =>'px'],
-            'btnShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'btnHoverColor' => '#fff',
-            'btnBgHoverColor' => (object)['openColor' => 1,'type' => 'color', 'color' => '#1239e2'],
-            'btnHoverBorder' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'btnHoverRadius' => (object)['lg' =>'', 'unit' =>'px'],
-            'btnHoverShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'btnSacing' => (object)['lg' =>(object)['top' => 0,'bottom' => 0,'left' => 0,'right' => 0, 'unit' =>'px']],
-            'btnPadding' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "12",'right' => "12", 'unit' =>'px']],
+            'btnTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' =>20, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => 'capitalize', 'weight' => '', 'decoration' => 'none','family'=>'' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a'
+                    ],
+                ],
+            ],
+            'btnColor' => [
+                'type' => 'string',
+                'default' => '#fff',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a { color:{{btnColor}}; }'
+                    ],
+                ],
+            ],
+            'btnBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#1740f5'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a'
+                    ],
+                ],
+            ],
+            'btnBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a'
+                    ],
+                ],
+            ],
+            'btnRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'2', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a { border-radius:{{btnRadius}}; }'
+                    ],
+                ],
+            ],
+            'btnShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a'
+                    ],
+                ],
+            ],
+            'btnHoverColor' => [
+                'type' => 'string',
+                'default' => '#fff',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a:hover { color:{{btnHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'btnBgHoverColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#1239e2'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a:hover'
+                    ],
+                ],
+            ],
+            'btnHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a:hover'
+                    ],
+                ],
+            ],
+            'btnHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a:hover { border-radius:{{btnHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'btnHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a:hover'
+                    ],
+                ],
+            ],
+            'btnSacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => 0,'bottom' => 0,'left' => 0,'right' => 0, 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a { margin:{{btnSacing}}; }'
+                    ],
+                ],
+            ],
+            'btnPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "12",'right' => "12", 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'linkType','condition'=>'==','value'=>'button'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-image-block-wrapper .ultp-image-button a { padding:{{btnPadding}}; }'
+                    ],
+                ],
+            ],
 
-            /*--------------------------
-                Wrapper Settings
-            --------------------------*/
-            'wrapBg' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#f5f5f5'],
-            'wrapBorder' => (object)['openBorder'=>0, 'width' =>(object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'wrapShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'wrapRadius' => (object)['lg' =>'', 'unit' =>'px'],
-            'wrapHoverBackground' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
-            'wrapHoverBorder' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'wrapHoverRadius' => (object)['lg' =>'', 'unit' =>'px'],
-            'wrapHoverShadow' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'wrapMargin' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
-            'wrapOuterPadding' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
-            'advanceId' => '',
-            'advanceZindex' => '',
-            'hideExtraLarge' => false,
-            'hideTablet' => false,
-            'hideMobile' => false,
-            'advanceCss' => '',
+            //--------------------------
+            //  Wrapper Style
+            //--------------------------
+            'wrapBg' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#f5f5f5'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' =>(object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { border-radius:{{wrapRadius}}; }'
+                    ],
+                ],
+            ],
+            'wrapHoverBackground' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover { border-radius:{{wrapHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'wrapHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { margin:{{wrapMargin}}; }'
+                    ],
+                ],
+            ],
+            'wrapOuterPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { padding:{{wrapOuterPadding}}; }'
+                    ],
+                ],
+            ],
+            'advanceId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+            'advanceZindex' => [
+                'type' => 'number',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {z-index:{{advanceZindex}};}'
+                    ],
+                ],
+            ],
+            'hideExtraLarge' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideDesktop' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideTablet' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideMobile' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'advanceCss' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [(object)['selector' => '']],
+            ]
+
         );
+        
+        if( $default ){
+            $temp = array();
+            foreach ($attributes as $key => $value) {
+                if( isset($value['default']) ){
+                    $temp[$key] = $value['default'];
+                }
+            }
+            return $temp;
+        }else{
+            return $attributes;
+        }
     }
 
     public function register() {
         register_block_type( 'ultimate-post/image',
             array(
-                'editor_script' => 'ultp-blocks-editor-script',
-                'editor_style'  => 'ultp-blocks-editor-css',
-                'render_callback' => array($this, 'content')
+                'attributes' => $this->get_attributes(),
+                'description' => __( 'Show heading or title with ultimate controls.' ),
+                'keywords' => [ __( 'heading' ), __( 'title' ), __( 'section' ) ],
+                'render_callback' =>  array($this, 'content')
             )
         );
     }
 
     public function content($attr, $noAjax) {
-        $attr = wp_parse_args($attr, $this->get_attributes());
-        
         $wraper_before = '';
         $block_name = 'image';
         $attr['headingShow'] = true;
@@ -116,18 +597,18 @@ class Image{
                     $wraper_before .= '<div class="ultp-image-block ultp-image-block-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-image-block-overlay ultp-image-block-'.$attr["imgOverlayType"] : '' ).'">';
                         // Single Image
                         $img_arr = (array)$attr['imageUpload'];
-                        if (!empty($img_arr)) {
-                            if (($attr['linkType'] == 'link') && $attr['imgLink']) {
-                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'">'.ultimate_post()->get_image_html($img_arr['url'], 'full', 'ultp-image', $attr['imgAlt'], $attr['imgLazy']).'</a>';
+                        if( !empty($img_arr) ){
+                            if(  ($attr['linkType'] == 'link') && $attr['imgLink'] ){
+                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'">'.ultimate_post()->get_image_html($img_arr['url'], 'full', 'ultp-image', $attr['imgAlt']).'</a>';
                             } else {
-                                $wraper_before .= ultimate_post()->get_image_html($img_arr['url'], 'full', 'ultp-image', $attr['imgAlt'], $attr['imgLazy']);
+                                $wraper_before .= ultimate_post()->get_image_html($img_arr['url'], 'full', 'ultp-image', $attr['imgAlt']);
                             }
                         }
-                        if ($attr['btnLink'] && ($attr['linkType'] == 'button')) {
+                        if( $attr['btnLink'] && ($attr['linkType'] == 'button') ){
                             $wraper_before .= '<div class="ultp-image-button ultp-image-button-'.$attr['btnPosition'].'"><a href="'.$attr['btnLink'].'" target="'.$attr['btnTarget'].'">'.$attr['btnText'].'</a></div>';
                         }
                     $wraper_before .= '</div>';
-                    if ($attr['headingEnable'] == 1) {
+                    if( $attr['headingEnable'] == 1 ){
                         $wraper_before .= '<figcaption class="ultp-image-caption">'.$attr['headingText'].'</figcaption>';
                     }
                 $wraper_before .= '</figure>';
@@ -136,4 +617,5 @@ class Image{
 
         return $wraper_before;
     }
+
 }

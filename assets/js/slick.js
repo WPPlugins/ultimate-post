@@ -339,7 +339,7 @@
         var _ = this,
             asNavFor = _.options.asNavFor;
 
-        if (asNavFor && asNavFor !== null ) {
+        if ( asNavFor && asNavFor !== null ) {
             asNavFor = $(asNavFor).not(_.$slider);
         }
 
@@ -352,10 +352,10 @@
         var _ = this,
             asNavFor = _.getNavTarget();
 
-        if (asNavFor !== null && typeof asNavFor === 'object' ) {
+        if ( asNavFor !== null && typeof asNavFor === 'object' ) {
             asNavFor.each(function() {
                 var target = $(this).slick('getSlick');
-                if (!target.unslicked) {
+                if(!target.unslicked) {
                     target.slideHandler(index, true);
                 }
             });
@@ -388,7 +388,7 @@
 
         _.autoPlayClear();
 
-        if (_.slideCount > _.options.slidesToShow ) {
+        if ( _.slideCount > _.options.slidesToShow ) {
             _.autoPlayTimer = setInterval( _.autoPlayIterator, _.options.autoplaySpeed );
         }
 
@@ -409,19 +409,19 @@
         var _ = this,
             slideTo = _.currentSlide + _.options.slidesToScroll;
 
-        if (!_.paused && !_.interrupted && !_.focussed ) {
+        if ( !_.paused && !_.interrupted && !_.focussed ) {
 
-            if (_.options.infinite === false ) {
+            if ( _.options.infinite === false ) {
 
-                if (_.direction === 1 && ( _.currentSlide + 1 ) === ( _.slideCount - 1 )) {
+                if ( _.direction === 1 && ( _.currentSlide + 1 ) === ( _.slideCount - 1 )) {
                     _.direction = 0;
                 }
 
-                else if (_.direction === 0 ) {
+                else if ( _.direction === 0 ) {
 
                     slideTo = _.currentSlide - _.options.slidesToScroll;
 
-                    if (_.currentSlide - 1 === 0 ) {
+                    if ( _.currentSlide - 1 === 0 ) {
                         _.direction = 1;
                     }
 
@@ -444,7 +444,7 @@
             _.$prevArrow = $(_.options.prevArrow).addClass('slick-arrow');
             _.$nextArrow = $(_.options.nextArrow).addClass('slick-arrow');
 
-            if (_.slideCount > _.options.slidesToShow ) {
+            if( _.slideCount > _.options.slidesToShow ) {
 
                 _.$prevArrow.removeClass('slick-hidden').removeAttr('aria-hidden tabindex');
                 _.$nextArrow.removeClass('slick-hidden').removeAttr('aria-hidden tabindex');
@@ -559,14 +559,14 @@
         newSlides = document.createDocumentFragment();
         originalSlides = _.$slider.children();
 
-        if (_.options.rows > 0) {
+        if(_.options.rows > 0) {
 
             slidesPerSection = _.options.slidesPerRow * _.options.rows;
             numOfSlides = Math.ceil(
                 originalSlides.length / slidesPerSection
             );
 
-            for(a = 0; a < numOfSlides; a++) {
+            for(a = 0; a < numOfSlides; a++){
                 var slide = document.createElement('div');
                 for(b = 0; b < _.options.rows; b++) {
                     var row = document.createElement('div');
@@ -607,7 +607,7 @@
             respondToWidth = Math.min(windowWidth, sliderWidth);
         }
 
-        if (_.options.responsive &&
+        if ( _.options.responsive &&
             _.options.responsive.length &&
             _.options.responsive !== null) {
 
@@ -673,7 +673,7 @@
             }
 
             // only trigger breakpoints during an actual break. not on initialize.
-            if (!initial && triggerBreakpoint !== false ) {
+            if( !initial && triggerBreakpoint !== false ) {
                 _.$slider.trigger('breakpoint', [_, triggerBreakpoint]);
             }
         }
@@ -687,12 +687,12 @@
             indexOffset, slideOffset, unevenOffset;
 
         // If target is a link, prevent default action.
-        if ($target.is('a')) {
+        if($target.is('a')) {
             event.preventDefault();
         }
 
         // If target is not the <li> element (ie: a child), find the <li>.
-        if (!$target.is('li')) {
+        if(!$target.is('li')) {
             $target = $target.closest('li');
         }
 
@@ -821,7 +821,7 @@
 
         var _ = this, originalSlides;
 
-        if (_.options.rows > 0) {
+        if(_.options.rows > 0) {
             originalSlides = _.$slides.children().children();
             originalSlides.removeAttr('style');
             _.$slider.empty().append(originalSlides);
@@ -857,26 +857,26 @@
             _.$dots.remove();
         }
 
-        if (_.$prevArrow && _.$prevArrow.length ) {
+        if ( _.$prevArrow && _.$prevArrow.length ) {
 
             _.$prevArrow
                 .removeClass('slick-disabled slick-arrow slick-hidden')
                 .removeAttr('aria-hidden aria-disabled tabindex')
                 .css('display','');
 
-            if (_.htmlExpr.test( _.options.prevArrow )) {
+            if ( _.htmlExpr.test( _.options.prevArrow )) {
                 _.$prevArrow.remove();
             }
         }
 
-        if (_.$nextArrow && _.$nextArrow.length ) {
+        if ( _.$nextArrow && _.$nextArrow.length ) {
 
             _.$nextArrow
                 .removeClass('slick-disabled slick-arrow slick-hidden')
                 .removeAttr('aria-hidden aria-disabled tabindex')
                 .css('display','');
 
-            if (_.htmlExpr.test( _.options.nextArrow )) {
+            if ( _.htmlExpr.test( _.options.nextArrow )) {
                 _.$nextArrow.remove();
             }
         }
@@ -888,7 +888,7 @@
                 .removeClass('slick-slide slick-active slick-center slick-visible slick-current')
                 .removeAttr('aria-hidden')
                 .removeAttr('data-slick-index')
-                .each(function() {
+                .each(function(){
                     $(this).attr('style', $(this).data('originalStyling'));
                 });
 
@@ -909,7 +909,7 @@
 
         _.unslicked = true;
 
-        if (!refresh) {
+        if(!refresh) {
             _.$slider.trigger('destroy', [_]);
         }
 
@@ -1024,7 +1024,7 @@
                     var $sf = $(this);
 
                     setTimeout(function() {
-                        if (_.options.pauseOnFocus ) {
+                        if( _.options.pauseOnFocus ) {
                             if ($sf.is(':focus')) {
                                 _.focussed = true;
                                 _.autoPlay();
@@ -1039,7 +1039,7 @@
                     var $sf = $(this);
 
                     // When a blur occurs on any elements within the slider we become unfocused
-                    if (_.options.pauseOnFocus ) {
+                    if( _.options.pauseOnFocus ) {
                         _.focussed = false;
                         _.autoPlay();
                     }
@@ -1074,7 +1074,7 @@
             }
         } else if (_.options.centerMode === true) {
             pagerQty = _.slideCount;
-        } else if (!_.options.asNavFor) {
+        } else if(!_.options.asNavFor) {
             pagerQty = 1 + Math.ceil((_.slideCount - _.options.slidesToShow) / _.options.slidesToScroll);
         }else {
             while (breakPoint < _.slideCount) {
@@ -1314,7 +1314,7 @@
             _.initADA();
         }
 
-        if (_.options.autoplay ) {
+        if ( _.options.autoplay ) {
 
             _.paused = false;
             _.autoPlay();
@@ -1443,7 +1443,7 @@
 
         var _ = this;
 
-        if (_.options.pauseOnHover ) {
+        if ( _.options.pauseOnHover ) {
 
             _.$list.on('mouseenter.slick', $.proxy(_.interrupt, _, true));
             _.$list.on('mouseleave.slick', $.proxy(_.interrupt, _, false));
@@ -1520,7 +1520,7 @@
 
         var _ = this;
          //Dont slide if the cursor is inside the form fields and arrow keys are pressed
-        if (!event.target.tagName.match('TEXTAREA|INPUT|SELECT')) {
+        if(!event.target.tagName.match('TEXTAREA|INPUT|SELECT')) {
             if (event.keyCode === 37 && _.options.accessibility === true) {
                 _.changeSlide({
                     data: {
@@ -1712,7 +1712,7 @@
 
         var _ = this;
 
-        if (!_.unslicked ) {
+        if( !_.unslicked ) {
 
             _.$slider.trigger('afterChange', [_, index]);
 
@@ -1724,7 +1724,7 @@
 
             _.swipeLeft = null;
 
-            if (_.options.autoplay ) {
+            if ( _.options.autoplay ) {
                 _.autoPlay();
             }
 
@@ -1771,7 +1771,7 @@
             imageSizes,
             imageToLoad;
 
-        if ($imgsToLoad.length ) {
+        if ( $imgsToLoad.length ) {
 
             image = $imgsToLoad.first();
             imageSource = image.attr('data-lazy');
@@ -1796,7 +1796,7 @@
                     .removeAttr('data-lazy data-srcset data-sizes')
                     .removeClass('slick-loading');
 
-                if (_.options.adaptiveHeight === true ) {
+                if ( _.options.adaptiveHeight === true ) {
                     _.setPosition();
                 }
 
@@ -1807,7 +1807,7 @@
 
             imageToLoad.onerror = function() {
 
-                if (tryCount < 3 ) {
+                if ( tryCount < 3 ) {
 
                     /**
                      * try to load the image 3 times,
@@ -1851,12 +1851,12 @@
 
         // in non-infinite sliders, we don't want to go past the
         // last visible index.
-        if (!_.options.infinite && ( _.currentSlide > lastVisibleIndex )) {
+        if( !_.options.infinite && ( _.currentSlide > lastVisibleIndex )) {
             _.currentSlide = lastVisibleIndex;
         }
 
         // if less slides than to show, go to start.
-        if (_.slideCount <= _.options.slidesToShow ) {
+        if ( _.slideCount <= _.options.slidesToShow ) {
             _.currentSlide = 0;
 
         }
@@ -1869,7 +1869,7 @@
 
         _.init();
 
-        if (!initializing ) {
+        if( !initializing ) {
 
             _.changeSlide({
                 data: {
@@ -1887,7 +1887,7 @@
         var _ = this, breakpoint, currentBreakpoint, l,
             responsiveSettings = _.options.responsive || null;
 
-        if ($.type(responsiveSettings) === 'array' && responsiveSettings.length ) {
+        if ( $.type(responsiveSettings) === 'array' && responsiveSettings.length ) {
 
             _.respondTo = _.options.respondTo || 'window';
 
@@ -1901,7 +1901,7 @@
                     // loop through the breakpoints and cut out any existing
                     // ones with the same breakpoint number, we don't want dupes.
                     while( l >= 0 ) {
-                        if (_.breakpoints[l] && _.breakpoints[l] === currentBreakpoint ) {
+                        if( _.breakpoints[l] && _.breakpoints[l] === currentBreakpoint ) {
                             _.breakpoints.splice(l,1);
                         }
                         l--;
@@ -1981,7 +1981,7 @@
             _.windowDelay = window.setTimeout(function() {
                 _.windowWidth = $(window).width();
                 _.checkResponsive();
-                if (!_.unslicked ) { _.setPosition(); }
+                if( !_.unslicked ) { _.setPosition(); }
             }, 50);
         }
     };
@@ -2151,23 +2151,23 @@
 
         var _ = this, l, item, option, value, refresh = false, type;
 
-        if ($.type( arguments[0] ) === 'object' ) {
+        if( $.type( arguments[0] ) === 'object' ) {
 
             option =  arguments[0];
             refresh = arguments[1];
             type = 'multiple';
 
-        } else if ($.type( arguments[0] ) === 'string' ) {
+        } else if ( $.type( arguments[0] ) === 'string' ) {
 
             option =  arguments[0];
             value = arguments[1];
             refresh = arguments[2];
 
-            if (arguments[0] === 'responsive' && $.type( arguments[1] ) === 'array' ) {
+            if ( arguments[0] === 'responsive' && $.type( arguments[1] ) === 'array' ) {
 
                 type = 'responsive';
 
-            } else if (typeof arguments[1] !== 'undefined' ) {
+            } else if ( typeof arguments[1] !== 'undefined' ) {
 
                 type = 'single';
 
@@ -2175,12 +2175,12 @@
 
         }
 
-        if (type === 'single' ) {
+        if ( type === 'single' ) {
 
             _.options[option] = value;
 
 
-        } else if (type === 'multiple' ) {
+        } else if ( type === 'multiple' ) {
 
             $.each( option , function( opt, val ) {
 
@@ -2189,11 +2189,11 @@
             });
 
 
-        } else if (type === 'responsive' ) {
+        } else if ( type === 'responsive' ) {
 
             for ( item in value ) {
 
-                if ($.type( _.options.responsive ) !== 'array' ) {
+                if( $.type( _.options.responsive ) !== 'array' ) {
 
                     _.options.responsive = [ value[item] ];
 
@@ -2204,7 +2204,7 @@
                     // loop through the responsive object and splice out duplicates.
                     while( l >= 0 ) {
 
-                        if (_.options.responsive[l].breakpoint === value[item].breakpoint ) {
+                        if( _.options.responsive[l].breakpoint === value[item].breakpoint ) {
 
                             _.options.responsive.splice(l,1);
 
@@ -2222,7 +2222,7 @@
 
         }
 
-        if (refresh ) {
+        if ( refresh ) {
 
             _.unload();
             _.reinit();
@@ -2270,9 +2270,9 @@
             }
         }
 
-        if (_.options.fade ) {
-            if (typeof _.options.zIndex === 'number' ) {
-                if (_.options.zIndex < 3 ) {
+        if ( _.options.fade ) {
+            if ( typeof _.options.zIndex === 'number' ) {
+                if( _.options.zIndex < 3 ) {
                     _.options.zIndex = 3;
                 }
             } else {
@@ -2464,7 +2464,7 @@
 
         var _ = this;
 
-        if (!toggle ) {
+        if( !toggle ) {
             _.autoPlay();
         }
         _.interrupted = toggle;
@@ -2546,7 +2546,7 @@
             return;
         }
 
-        if (_.options.autoplay ) {
+        if ( _.options.autoplay ) {
             clearInterval(_.autoPlayTimer);
         }
 
@@ -2575,12 +2575,12 @@
 
         _.setSlideClasses(_.currentSlide);
 
-        if (_.options.asNavFor ) {
+        if ( _.options.asNavFor ) {
 
             navTarget = _.getNavTarget();
             navTarget = navTarget.slick('getSlick');
 
-            if (navTarget.slideCount <= navTarget.options.slidesToShow ) {
+            if ( navTarget.slideCount <= navTarget.options.slidesToShow ) {
                 navTarget.setSlideClasses(_.currentSlide);
             }
 
@@ -2687,15 +2687,15 @@
         _.interrupted = false;
         _.shouldClick = ( _.touchObject.swipeLength > 10 ) ? false : true;
 
-        if (_.touchObject.curX === undefined ) {
+        if ( _.touchObject.curX === undefined ) {
             return false;
         }
 
-        if (_.touchObject.edgeHit === true ) {
+        if ( _.touchObject.edgeHit === true ) {
             _.$slider.trigger('edge', [_, _.swipeDirection() ]);
         }
 
-        if (_.touchObject.swipeLength >= _.touchObject.minSwipe ) {
+        if ( _.touchObject.swipeLength >= _.touchObject.minSwipe ) {
 
             direction = _.swipeDirection();
 
@@ -2730,7 +2730,7 @@
 
             }
 
-            if (direction != 'vertical' ) {
+            if( direction != 'vertical' ) {
 
                 _.slideHandler( slideCount );
                 _.touchObject = {};
@@ -2740,7 +2740,7 @@
 
         } else {
 
-            if (_.touchObject.startX !== _.touchObject.curX ) {
+            if ( _.touchObject.startX !== _.touchObject.curX ) {
 
                 _.slideHandler( _.currentSlide );
                 _.touchObject = {};
@@ -2949,7 +2949,7 @@
 
         centerOffset = Math.floor(_.options.slidesToShow / 2);
 
-        if (_.options.arrows === true &&
+        if ( _.options.arrows === true &&
             _.slideCount > _.options.slidesToShow &&
             !_.options.infinite ) {
 
@@ -3001,9 +3001,9 @@
 
         var _ = this;
 
-        if (_.options.autoplay ) {
+        if ( _.options.autoplay ) {
 
-            if (document[_.hidden] ) {
+            if ( document[_.hidden] ) {
 
                 _.interrupted = true;
 

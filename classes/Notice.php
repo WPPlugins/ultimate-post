@@ -1,135 +1,59 @@
 <?php
-/**
- * Notice Action.
- * 
- * @package ULTP\Notice
- * @since v.1.0.0
- */
 namespace ULTP;
-
 defined('ABSPATH') || exit;
-
-/**
- * Notice class.
- */
 class Notice {
-    /**
-	 * Setup class.
-	 *
-	 * @since v.1.0.0
-	 */
-    private $notice_version = 'v12';
-
     public function __construct(){
-        $default_notice = ultimate_post()->get_notice_data();
-        if (count($default_notice) > 0) {
-            foreach ($default_notice as $key => $notice) {
-                $current_time = date('U');
-                if ($current_time > strtotime($notice['start']) && $current_time < strtotime($notice['end'])) {
-                    $this->type = $notice['type'];
-                    $this->content = $notice['content'];
-                    $this->force = $notice['force'];
-                    // add_action('admin_notices', array($this, 'ultp_installation_notice_callback'));
-                }
-            }
-        }
-		add_action('admin_init', array($this, 'set_dismiss_notice_callback'));
+		add_action('admin_notices', array($this, 'ultp_installation_notice_callback'));
+		add_action('wp_ajax_ultp_get_pro_notice', array($this, 'set_dismiss_notice_callback'));
 	}
-
-    /**
-	 * Promotional Dismiss Notice Option Data
-     * 
-     * @since v.2.0.1
-	 * @param NULL
-	 * @return NULL
-	 */
+	// Dismiss Notice Callback
 	public function set_dismiss_notice_callback() {
-		if (!isset($_GET['disable_postx_notice_' . $this->notice_version])) {
+		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-free-nonce')) {
 			return ;
         }
-        if (sanitize_key($_GET['disable_postx_notice_' . $this->notice_version]) == 'yes') {
-            set_transient( 'ultp_get_pro_notice_' . $this->notice_version, 'off', 2592000 ); // 30 days notice
-        }
+        set_transient( 'ultp_get_pro_notice_v4', 'off', 2592000 ); // 30 days notice
 	}
-
-    /**
-	 * Dismiss Notice HTML Data
-     * 
-     * @since v.1.0.0
-	 * @param NULL
-	 * @return STRING
-	 */
 	public function ultp_installation_notice_callback() {
-		if (ultimate_post()->get_tran('ultp_get_pro_notice_' . $this->notice_version) != 'off') {
-            if (!ultimate_post()->is_lc_active() && ($this->force || get_transient('wpxpo_installation_date') != 'yes')) {
-                if (!isset($_GET['disable_postx_notice_' . $this->notice_version])) {
-                    $this->ultp_notice_css();
-                    ?>
-                    <div class="wc-install ultp-free-notice">
-                        <?php
-                            switch ($this->type) {
-                                case 'banner': ?>
-                                    <div class="wc-install-body ultp-image-banner">
-                                        <a class="wc-dismiss-notice" href="<?php echo esc_url( add_query_arg( 'disable_postx_notice_' . $this->notice_version, 'yes' ) ); ?>">
-                                            Dismiss
-                                        </a>
-                                        <a class="ultp-btn-image" target="_blank" href="<?php echo esc_url(ultimate_post()->get_premium_link('', 'dashboard_db_banner')); ?>">
-                                            <img loading="lazy" src="<?php echo esc_url($this->content); ?>" alt="Discount Banner"/>
-                                        </a>
-                                    </div>
-                                <?php break;
-                                case 'content': ?>
-                                    <div class="wc-install-body">
-                                    <?php echo $this->content; ?>
-                                        <!-- <a class="button button-primary button-hero ultp-btn-notice-pro" target="_blank" href="< ?php echo esc_url(ultimate_post()->get_premium_link('','dashboard_db_banner')); ?  >"><span class="dashicons dashicons-image-rotate"></span>< ?php esc_html_e('Upgrading to Pro', 'ultimate-post'); ?></a>
-                                        <a class="button-secondary button-large" href="< ?php echo esc_url( add_query_arg( 'disable_postx_notice_' . $this->notice_version, 'yes' ) ); ? >">< ?php esc_html_e('No Thanks / Close.', 'ultimate-post'); ? ></a>  -->
-                                    </div>
-                                <?php break;
-                            }
-                        ?>
-                    </div>
-                    <?php
-                }
-            }
+		if (get_transient('ultp_get_pro_notice_v4') != 'off' && (!defined('ULTP_PRO_VER'))) {
+			$this->ultp_notice_css();
+			$this->ultp_notice_js();
+			?>
+            <div class="wc-install ultp-pro-notice">
+				<div class="wc-install-body">
+					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('ultp-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-dismiss"></span></a>
+					<div><?php _e('Want to help make <b>Gutenberg Post Blocks</b> even more awesome? You can get a <b style="color:#e5561e;">50% Discount coupon</b> for all premium features.', 'ultimate-post'); ?></div>
+					<a class="button button-primary button-hero ultp-btn-notice-pro" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium"><span class="dashicons dashicons-image-rotate"></span><?php _e('Get Now', 'ultimate-post'); ?></a>
+				</div>
+			</div>
+			<?php
 		}
 	}
-
-    /**
-	 * Admin Notice CSS File
-     * 
-     * @since v.1.0.0
-	 * @param NULL
-	 * @return STRING
-	 */
 	public function ultp_notice_css() {
 		?>
 		<style type="text/css">
-            .ultp-free-notice.wc-install {
+            .wc-install {
                 display: flex;
                 align-items: center;
                 background: #fff;
                 margin-top: 40px;
                 width: calc(100% - 50px);
                 border: 1px solid #ccd0d4;
-                padding: 4px;
+                padding: 12px 15px;
                 border-radius: 4px;
-                border-left: 3px solid #007fe1;
-                line-height: 0;
+                border-left: 4px solid #e5561e;
             }   
-            .ultp-free-notice.wc-install img {
-                margin-right: 0; 
-                max-width: 100%;
+            .wc-install img {
+                margin-right: 10px; 
             }
-            .ultp-free-notice .wc-install-body {
+            .wc-install-body {
                 -ms-flex: 1;
                 flex: 1;
-                position: relative;
-                padding: 10px;
             }
-            .ultp-free-notice .wc-install-body.ultp-image-banner{
-                padding: 0px;
+            .wc-install-body > div {
+                max-width: 450px;
+                margin-bottom: 20px;
             }
-            .ultp-free-notice .wc-install-body h3 {
+            .wc-install-body h3 {
                 margin-top: 0;
                 font-size: 24px;
                 margin-bottom: 15px;
@@ -138,42 +62,50 @@ class Notice {
                 margin-top: 15px;
                 display: inline-block;
             }
-			.ultp-free-notice .wc-install .dashicons{
+			.wc-install .dashicons{
 				display: none;
 				animation: dashicons-spin 1s infinite;
 				animation-timing-function: linear;
 			}
-			.ultp-free-notice.wc-install.loading .dashicons {
+			.wc-install.loading .dashicons {
 				display: inline-block;
 				margin-top: 12px;
 				margin-right: 5px;
 			}
-            .ultp-free-notice .wc-install-body h3 {
+            .ultp-pro-notice {
+                border-radius: 0;
+            }
+            .ultp-pro-notice img {
+                margin-right: 20px;
+            }
+            .ultp-pro-notice .wc-install-body h3 {
                 font-size: 20px;
                 margin-bottom: 5px;
             }
-            .ultp-free-notice .wc-install-body > div {
-                max-width: 100%;
+            .ultp-pro-notice .wc-install-body > div {
+                max-width: 800px;
                 margin-bottom: 10px;
             }
-            .ultp-free-notice .button-hero {
+            .ultp-pro-notice .button-hero {
                 padding: 8px 14px !important;
                 min-height: inherit !important;
                 line-height: 1 !important;
+                /* background: #46b450; */
                 box-shadow: none;
                 border: none;
                 transition: 400ms;
             }
-            .ultp-free-notice .ultp-btn-notice-pro {
-                background: #2271b1;
+            .ultp-pro-notice .ultp-btn-notice-pro {
+                background: #e5561e;
                 color: #fff;
             }
-            .ultp-free-notice .ultp-btn-notice-pro:hover,
-            .ultp-free-notice .ultp-btn-notice-pro:focus {
-                background: #185a8f;
+            .ultp-pro-notice .ultp-btn-notice-pro:hover,
+            .ultp-pro-notice .ultp-btn-notice-pro:focus {
+                background: #ce4b18;
             }
-            .ultp-free-notice .button-hero:hover,
-            .ultp-free-notice .button-hero:focus {
+            .ultp-pro-notice .button-hero:hover,
+            .ultp-pro-notice .button-hero:focus {
+                /* background: #349a3d; */
                 border: none;
                 box-shadow: none;
             }
@@ -185,75 +117,51 @@ class Notice {
 					transform: rotate( 360deg );
 				}
 			}
-			.ultp-free-notice .wc-dismiss-notice {
-                color: #fff;
-                background-color: #000000;
-                padding-top: 0px;
-                position: absolute;
+			.wc-dismiss-notice {
+				position: relative;
+				text-decoration: none;
+				float: right;
                 right: 0;
-                top: 0px;
-                padding: 10px 10px 14px;
-                border-radius: 0 0 0 4px;
-                display: inline-block;
+                color: #72777c;
                 transition: 400ms;
             }
-            .ultp-free-notice .wc-dismiss-notice:hover {
-                color:red;
+            .wc-dismiss-notice:hover {
+                color: #c00;
             }
-			.ultp-free-notice .wc-dismiss-notice .dashicons{
-                display: inline-block;
-                text-decoration: none;
+			.wc-dismiss-notice .dashicons{
+				display: inline-block;
+    			text-decoration: none;
                 animation: none;
                 font-size: 16px;
 			}
-            /* ===== Eid Banner Css ===== */
-            .ultp-free-notice .wc-install-body {
-                background: linear-gradient(90deg,rgb(0,110,188) 0%,rgb(2,17,196) 100%);
-            }
-            .ultp-free-notice p{
-                color: #fff;
-                margin: 5px 0px;
-                font-size: 16px;
-                font-weight: 300;
-                letter-spacing: 1px;
-            }
-            .ultp-free-notice p.ultp-enjoy-offer {
-                display: inline;
-                font-weight: bold;
-                
-            }
-            .ultp-free-notice .ultp-get-now {
-                font-size: 14px;
-                color: #fff;
-                background: #14a8ff;
-                padding: 8px 12px;
-                border-radius: 4px;
-                text-decoration: none;
-                margin-left: 10px;
-                position: relative;
-                top: -4px;
-                transition: 400ms;
-            }
-            .ultp-free-notice .ultp-get-now:hover{
-                background: #068fe0;
-            }
-            .ultp-free-notice .ultp-dismiss {
-                color: #fff;
-                background-color: #000964;
-                padding-top: 0px;
-                position: absolute;
-                right: 0;
-                top: 0px;
-                padding: 10px 8px 12px;
-                border-radius: 0 0 0 4px;
-                display: inline-block;
-                transition: 400ms;
-            }
-            .ultp-free-notice .ultp-dismiss:hover {
-                color: #d2d2d2;
-            }
 		</style>
 		<?php
     }
-
+	public function ultp_notice_js() { ?>
+		<script type="text/javascript">
+			jQuery(document).ready(function($){
+				'use strict';
+				// Dismiss notice
+				$(document).on('click', '.wc-dismiss-notice', function(e){
+					e.preventDefault();
+					const that = $(this);
+					$.ajax({
+						url: that.data('ajax'),
+						type: 'POST',
+						data: { 
+							action: 'ultp_get_pro_notice', 
+							wpnonce: that.data('security')
+						},
+						success: function (data) {
+							that.parents('.wc-install').hide("slow", function() { that.parents('.wc-install').remove(); });
+						},
+						error: function(xhr) {
+							console.log('Error occured. Please try again' + xhr.statusText + xhr.responseText );
+						},
+					});
+				});
+			});
+		</script>
+		<?php
+	}
 }

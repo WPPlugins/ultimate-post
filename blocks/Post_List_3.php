@@ -9,369 +9,2484 @@ class Post_List_3{
         add_action('init', array($this, 'register'));
     }
 
-    public function get_attributes() {
+    public function get_attributes($default = false){
 
-        return array(
-            'blockId' =>  '',
-            'previewImg' =>  '',
+        $attributes = array(
+            'blockId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+
             //--------------------------
             //      Layout
             //--------------------------
-            'layout' =>  'layout1',
+            'layout' => [
+                'type' => 'string',
+                'default' => 'layout1',
+            ],
 
             //--------------------------
             //      Query Setting
             //--------------------------
-            'queryQuick' =>  '',
-            'queryNumPosts' =>  (object)['lg'=>5],
-            'queryNumber' =>  5,
-            'queryType' =>  'post',
-            'queryTax' =>  'category',
-            'queryTaxValue' =>  '[]',
-            'queryRelation' =>  'OR',
-            'queryOrderBy' =>  'date',
-            'metaKey' =>  'custom_meta_key',
-            'queryOrder' =>  'desc',
-            // Include Remove from Version 2.5.4
-            'queryInclude' =>  '',
-            'queryExclude' =>  '[]',
-            'queryAuthor' =>  '[]',
-            'queryOffset' =>  '0',
-            'queryExcludeTerm' =>  '[]',
-            'queryExcludeAuthor' =>  '[]',
-            'querySticky' =>  true,
-            'queryUnique' =>  '',
-            'queryPosts' =>  '[]',
-            'queryCustomPosts' =>  '[]',
+            'queryQuick' => [
+                'type' => 'string',
+                'default' =>'',
+            ],
+            'queryNumber' => [
+                'type' => 'string',
+                'default' => 5,
+            ],
+            'queryType' => [
+                'type' => 'string',
+                'default' => 'post'
+            ],
+            'queryTax' => [
+                'type' => 'string',
+                'default' => 'category'
+            ],
+            'queryCat' => [
+                'type' => 'string',
+                'default' => '[]',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'category']]
+                    ],
+                ],
+            ],
+            'queryTag' => [
+                'type' => 'string',
+                'default' => '[]',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'post_tag']]
+                    ],
+                ],
+            ],
+            'queryOrderBy' => [
+                'type' => 'string',
+                'default' => 'date',
+            ],
+            'metaKey' => [
+                'type' => 'string',
+                'default' => 'custom_meta_key',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'queryOrderBy','condition' => '==','value' => 'meta_value_num']]
+                    ],
+                ],
+            ],
+            'queryOrder' => [
+                'type' => 'string',
+                'default' => 'desc',
+            ],
+            'queryInclude' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'queryExclude' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'queryOffset' => [
+                'type' => 'string',
+                'default' => '0',
+            ],
+
             //--------------------------
             //      General Setting
             //--------------------------
-            'columns' =>  (object)['lg' =>'1'],
-            'columnGridGap' =>  (object)['lg' =>'30', 'unit' =>'px'],
-            'rowSpace' =>  (object)['lg'=>'30'],
-            'titleShow' =>  true,
-            'titleStyle' =>  'none',
-            'titleAnimColor' =>  'black',
-            'headingShow' =>  true,
-            'excerptShow' =>  true,
-            'catShow' =>  true,
-            'metaShow' =>  true,
-            'showImage' =>  true,
-            'filterShow' =>  false,
-            'paginationShow' =>  true,
-            'readMore' =>  true,
-            'contentTag' =>  'div',
-            'openInTab' =>  false,
-            'notFoundMessage' =>  'No Post Found',
+            'titleShow' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'headingShow' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'excerptShow' => [
+                'type' => 'boolean',
+                'default' => true
+            ],
+            'catShow' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'metaShow' => [
+               'type' => 'boolean',
+                'default' => true,
+            ],
+            'showImage' => [
+               'type' => 'boolean',
+                'default' => true,
+            ],
+            'filterShow' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'paginationShow' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'readMore' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'openInTab' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+
 
             //--------------------------
             //      Heading Setting/Style
             //--------------------------
-            'headingText' =>  'Post List #3',
-            'headingURL' =>  '',
-            'headingBtnText' =>   'View More',
-            'headingStyle' =>  'style9',
-            'headingTag' =>  'h2',
-            'headingAlign' =>   'left',
-            'headingTypo' =>   (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>'700'],
-            'headingColor' =>   '#0e1523',
-            'headingBorderBottomColor' =>   '#0e1523',
-            'headingBorderBottomColor2' =>   '#e5e5e5',
-            'headingBg' =>   '#037fff',
-            'headingBg2' =>   '#e5e5e5',
-            'headingBtnTypo' =>   (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
-            'headingBtnColor' =>   '#037fff',
-            'headingBtnHoverColor' =>   '#0a31da',
-            'headingBorder' =>  '3',
-            'headingSpacing' =>  (object)['lg'=>20, 'unit'=>'px'],
-            'headingRadius' =>  (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
-            'headingPadding' =>  (object)['lg' =>(object)['unit' =>'px']],
-            'subHeadingShow' =>  false,
-            'subHeadingText' =>  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ut sem augue. Sed at felis ut enim dignissim sodales.',
-            'subHeadingTypo' =>  (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>'500'],
-            'subHeadingColor' =>   '#989898',
-            'subHeadingSpacing' =>  (object)['lg' =>(object)['top' => '8', 'unit' =>'px']],
+            'headingText' => [
+                'type' => 'string',
+                'default' => 'Post List #3',
+            ],
+            'headingURL' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+            'headingBtnText' => [
+                'type' => 'string',
+                'default' =>  'View More',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style11'],
+                        ],
+                    ],
+                ],
+            ],
+            'headingStyle' => [
+                'type' => 'string',
+                'default' => 'style9',
+            ],
+            'headingTag' => [
+                'type' => 'string',
+                'default' => 'h2',
+            ],
+            'headingAlign' => [
+                'type' => 'string',
+                'default' =>  'left',
+                'style' => [(object)['selector' => '{{ULTP}} .ultp-heading-inner, {{ULTP}} .ultp-sub-heading-inner { text-align:{{headingAlign}}; }']]
+            ],
+            'headingTypo' => [
+                'type' => 'object',
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
+                'style' => [(object)['selector' => '{{ULTP}} .ultp-heading-wrap .ultp-heading-inner']]
+            ],
+            'headingColor' => [
+                'type' => 'string',
+                'default' =>  '#0e1523',
+                'style' => [(object)['selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { color:{{headingColor}}; }']],
+            ],
+            'headingBorderBottomColor' => [
+                'type' => 'string',
+                'default' =>  '#0e1523',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-bottom-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style6'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { background-color: {{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style7'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { background-color: {{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style8'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style9'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style10'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style14'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style15'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style16'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style17'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { background-color:{{headingBorderBottomColor}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style19'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { border-color:{{headingBorderBottomColor}}; }'
+                    ],
+                ],
+            ],
+            'headingBorderBottomColor2' => [
+                'type' => 'string',
+                'default' =>  '#e5e5e5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style8'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { background-color:{{headingBorderBottomColor2}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style10'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { background-color:{{headingBorderBottomColor2}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style14'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { background-color:{{headingBorderBottomColor2}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style19'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { background-color:{{headingBorderBottomColor2}}; }'
+                    ],
+                ],
+            ],
+            'headingBg' => [
+                'type' => 'string',
+                'default' =>  '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style5'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-style5 .ultp-heading-inner span:before { border-color:{{headingBg}} transparent transparent; } {{ULTP}} .ultp-heading-inner span { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style2'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { background-color:{{headingBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style20'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { border-color:{{headingBg}} transparent transparent; } {{ULTP}} .ultp-heading-inner { background-color:{{headingBg}}; }'
+                    ],
+                ],
+            ],
+            'headingBg2' => [
+                'type' => 'string',
+                'default' =>  '#e5e5e5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { background-color:{{headingBg2}}; }'
+                    ],
+                ],
+            ],
+            'headingBtnTypo' => [
+                'type' => 'object',
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style11'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-btn'
+                    ],
+                ],
+            ],
+            'headingBtnColor' => [
+                'type' => 'string',
+                'default' =>  '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style11'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-btn { color:{{headingBtnColor}}; } {{ULTP}} .ultp-heading-wrap .ultp-heading-btn svg { fill:{{headingBtnColor}}; }'
+                    ],
+                ],
+            ],
+            'headingBtnHoverColor' => [
+                'type' => 'string',
+                'default' =>  '#0a31da',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style11'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-btn:hover { color:{{headingBtnHoverColor}}; } {{ULTP}} .ultp-heading-wrap .ultp-heading-btn:hover svg { fill:{{headingBtnHoverColor}}; }'
+                    ],
+                ],
+            ],
+            
+            'headingBorder' => [
+                'type' => 'string',
+                'default' => '3',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-bottom-width:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-width:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style6'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { width:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style7'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style8'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before, {{ULTP}} .ultp-heading-inner:after { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style9'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style10'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before, {{ULTP}} .ultp-heading-inner:after { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner { border-width:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style14'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before, {{ULTP}} .ultp-heading-inner:after { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style15'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style16'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner span:before { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style17'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:before { height:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style19'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { width:{{headingBorder}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-inner:after { width:{{headingBorder}}px; }'
+                    ],
+                ],
+            ],
+            'headingSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>30, 'unit'=>'px'],
+                'style' => [(object)['selector'=>'{{ULTP}} .ultp-heading-wrap {margin-top:0; margin-bottom:{{headingSpacing}}; }']]
+            ],
+
+            'headingRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style2'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style5'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style20'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
+                    ],
+                ]
+            ],
+
+
+            'headingPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'', 'unit'=>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style2'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style5'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style6'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style19'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'headingStyle','condition'=>'==','value'=>'style20'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
+                    ],
+                ]
+            ],
+            'subHeadingShow' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'subHeadingText' => [
+                'type' => 'string',
+                'default' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ut sem augue. Sed at felis ut enim dignissim sodales.',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'subHeadingShow','condition'=>'==','value'=>true],
+                        ],
+                    ],
+                ],
+            ],
+            'subHeadingTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'subHeadingShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-sub-heading div'
+                    ],
+                ],
+            ],
+            'subHeadingColor' => [
+                'type' => 'string',
+                'default' =>  '#989898',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'subHeadingShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-sub-heading div{ color:{{subHeadingColor}}; }'
+                    ],
+                ],
+            ],
+            'subHeadingSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'subHeadingShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} div.ultp-sub-heading-inner{ margin:{{subHeadingSpacing}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             //      Title Setting/Style
             //--------------------------
-            'titleTag' =>  'h3',
-            'titlePosition' =>  true,
-            'titleColor' =>  '#141414',
-            'titleHoverColor' =>  '#828282',
-            'titleTypo' =>  (object)['openTypography'=>1,'size'=>(object)['lg'=>'24', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'30', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>'500'],
-            'titlePadding' =>  (object)['lg'=>(object)['top'=> 0,'bottom'=> 0, 'unit'=>'px']],
-            'titleLength' =>  0,
+            'titleTag' => [
+                'type' => 'string',
+                'default' => 'h3',
+            ],
+            'titlePosition' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'titleColor' => [
+                'type' => 'string',
+                'default' => '#0e1523',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content .ultp-block-title a { color:{{titleColor}}; }'
+                    ],
+                ],
+            ],
+            'titleHoverColor' => [
+                'type' => 'string',
+                'default' => '#828282',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content .ultp-block-title a:hover { color:{{titleHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'titleTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'20', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-title, {{ULTP}} .ultp-block-item .ultp-block-title a'
+                    ],
+                ],
+            ],
+            'titlePadding' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>(object)['top'=>10,'bottom'=>5, 'unit'=>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content .ultp-block-title { padding:{{titlePadding}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Content Setting/Style
             //--------------------------
-            'varticalAlign' =>  'middle',
-            'showSeoMeta' => false,
-            'showFullExcerpt' =>  false,
-            'excerptLimit' =>  40,
-            'excerptColor' =>  '#4a4a4a',
-            'excerptTypo' =>  (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' => 21, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
-            'excerptPadding' =>  (object)['lg' =>(object)['top' => 0,'bottom' => '', 'unit' =>'px']],
+            'varticalAlign' => [
+                'type' => 'string',
+                'default' => 'middle',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'varticalAlign','condition'=>'==','value'=>'top'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-top .ultp-block-content { -ms-flex-item-align: flex-start;-ms-grid-row-align: flex-start;align-self: flex-start; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'varticalAlign','condition'=>'==','value'=>'middle'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-middle .ultp-block-content { -ms-flex-item-align: center;-ms-grid-row-align: center;align-self: center; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'varticalAlign','condition'=>'==','value'=>'bottom'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-bottom .ultp-block-content { -ms-flex-item-align: flex-end;-ms-grid-row-align: flex-end;align-self: flex-end; }'
+                    ],
+                ],
+            ],
+
+            'showFullExcerpt' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'excerptLimit' => [
+                'type' => 'string',
+                'default' => 30,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showFullExcerpt','condition'=>'==','value'=>false],
+                        ],
+                    ],
+                ],
+            ],
+            'excerptColor' => [
+                'type' => 'string',
+                'default' => '#777',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'excerptShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-excerpt { color:{{excerptColor}}; }'
+                    ],
+                ],
+            ],
+            'excerptTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'excerptShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-excerpt'
+                    ],
+                ],
+            ],
+            'excerptPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => 10,'bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'excerptShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-excerpt{ padding: {{excerptPadding}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Category Setting/Style
             //--------------------------
-            'maxTaxonomy'=>  '30',
-            'taxonomy' =>  'category',
-            'catStyle' =>  'classic',
-            'catPosition' =>  'aboveTitle',
-            'customCatColor' =>  false,
-            'seperatorLink' =>  admin_url( 'edit-tags.php?taxonomy=category' ),
-            'onlyCatColor' =>  false,
-            'catLineWidth' =>  (object)['lg'=>'20'],
-            'catLineSpacing' =>  (object)['lg'=>'30'],
-            'catLineColor' =>  '#828282',
-            'catLineHoverColor' =>  '#037fff',
-            'catTypo' =>  (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' => 25, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => '', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
-            'catColor' =>  '#037fff',
-            'catBgColor' =>  (object)['openColor' => 1,'type' => 'color', 'color' => ''],
-            'catBorder' =>  (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'catRadius' =>  (object)['lg' =>'0', 'unit' =>'px'],
-            'catHoverColor' =>  '#828282',
-            'catBgHoverColor' =>  (object)['openColor' => 1, 'type' => 'color', 'color' => ''],
-            'catHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'catSacing' => (object)['lg' =>(object)['top' => 0, 'bottom' => 10,'left' => 0,'right' => 0, 'unit' =>'px'], 'xs' =>(object)['top' => 15, 'bottom' => 0, 'unit' =>'px']],
-            'catPadding' =>  (object)['lg' =>(object)['top' => "0",'bottom' => "0",'left' => "0",'right' => "0", 'unit' =>'px']],
+            'catStyle' => [
+                'type' => 'string',
+                'default' => 'classic',
+            ],
+            'catPosition' => [
+                'type' => 'string',
+                'default' => 'aboveTitle',
+            ],
+            'customCatColor' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'seperatorLink' => [
+                'type' => 'string',
+                'default' => admin_url( 'edit-tags.php?taxonomy=category' ),
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
+            'onlyCatColor' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
+            'catLineWidth' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'20'],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
+                        ],
+                        'selector' => '{{ULTP}} .ultp-category-borderRight .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:after, {{ULTP}} .ultp-category-borderLeft .ultp-category-in:before  { width:{{catLineWidth}}px; }'
+                    ],
+                ]
+            ],
+            'catLineSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'30'],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
+                        ],
+                        'selector' => '{{ULTP}} .ultp-category-borderBoth .ultp-category-in { padding-left: {{catLineSpacing}}px; padding-right: {{catLineSpacing}}px; }
+                        {{ULTP}} .ultp-category-borderLeft .ultp-category-in { padding-left: {{catLineSpacing}}px; }
+                        {{ULTP}} .ultp-category-borderRight .ultp-category-in { padding-right:{{catLineSpacing}}px; }'
+                    ],
+                ]
+            ],
+            'catLineColor' => [
+                'type' => 'string',
+                'default' => '#828282',
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
+                        ],
+                        'selector' => '{{ULTP}} .ultp-category-borderRight .ultp-category-in:before, {{ULTP}} .ultp-category-borderLeft .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:after, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:before { background:{{catLineColor}}; }'
+                    ],
+                ]
+            ],
+            'catLineHoverColor' => [
+                'type' => 'string',
+                'default' => '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
+                        ],
+                        'selector' => '{{ULTP}} .ultp-category-borderBoth:hover .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth:hover .ultp-category-in:after, {{ULTP}} .ultp-category-borderLeft:hover .ultp-category-in:before, {{ULTP}} .ultp-category-borderRight:hover .ultp-category-in:before { background:{{catLineHoverColor}}; }'
+                    ],
+                ]
+            ],
+            'catTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' =>20, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => 'capitalize', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-category-grid a'
+                    ],
+                ],
+            ],
+            'catColor' => [
+                'type' => 'string',
+                'default' => '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a { color:{{catColor}}; }'
+                    ],
+                ],
+            ],
+            'catBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => ''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a'
+                    ],
+                ],
+            ],
+            'catBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a'
+                    ],
+                ],
+            ],
+            'catRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'0', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a { border-radius:{{catRadius}}; }'
+                    ],
+                ],
+            ],
+            'catHoverColor' => [
+                'type' => 'string',
+                'default' => '#828282',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a:hover { color:{{catHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'catBgHoverColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => ''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a:hover'
+                    ],
+                ],
+            ],
+            'catHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a:hover'
+                    ],
+                ],
+            ],
+            'catSacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => 10,'bottom' => 5,'left' => 0,'right' => 0, 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid { margin:{{catSacing}}; }'
+                    ],
+                ],
+            ],
+            'catPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => "0",'bottom' => "0",'left' => "0",'right' => "0", 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'onlyCatColor','condition'=>'!=','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-category-grid a { padding:{{catPadding}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Read more Setting/Style
             //--------------------------
-            'readMoreText' =>  '',
-            'readMoreIcon' =>  '',
-            'readMoreTypo' =>  (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' => '', 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '500', 'decoration' => 'underline','family'=>'' ],
-            'readMoreIconSize' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'readMoreColor' =>  '#141414',
-            'readMoreBgColor' =>  (object)['openColor' => 0,'type' => 'color', 'color' => '#000'],
-            'readMoreBorder' =>  (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'readMoreRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'readMoreHoverColor' =>  '#037fff',
-            'readMoreBgHoverColor' =>  (object)['openColor' => 0, 'type' => 'color', 'color' => '#0c32d8'],
-            'readMoreHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'readMoreHoverRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'readMoreSacing' =>  (object)['lg' =>(object)['top' => 20,'bottom' => '','left' => '','right' => '', 'unit' =>'px'], 'xs' =>(object)['top' => 15,'bottom' => '','left' => '','right' => '', 'unit' =>'px']],
-            'readMorePadding' =>  (object)['lg' =>(object)['top' => '','bottom' => '','left' => '','right' => '', 'unit' =>'px']],
+            'readMoreText' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'readMoreIcon' => [
+                'type' => 'string',
+                'default' => 'rightArrowLg',
+            ],
+            'readMoreTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>12, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>1, 'unit' =>'px'], 'transform' => 'uppercase', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-readmore a'
+                    ],
+                ],
+            ],
+            'readMoreIconSize' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector' => '{{ULTP}} .ultp-block-readmore svg{ width:{{readMoreIconSize}}; }'
+                    ],
+                ]
+            ],
+            'readMoreColor' => [
+                'type' => 'string',
+                'default' => '#0d1523',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a { color:{{readMoreColor}}; } {{ULTP}} .ultp-block-readmore a svg { fill:{{readMoreColor}}; }'
+                    ],
+                ],
+            ],
+            'readMoreBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0,'type' => 'color', 'color' => '#000'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a'
+                    ],
+                ],
+            ],
+            'readMoreBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a'
+                    ],
+                ],
+            ],
+            'readMoreRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a { border-radius:{{readMoreRadius}}; }'
+                    ],
+                ],
+            ],
+            'readMoreHoverColor' => [
+                'type' => 'string',
+                'default' => '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a:hover { color:{{readMoreHoverColor}}; } {{ULTP}} .ultp-block-readmore a:hover svg { fill:{{readMoreHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'readMoreBgHoverColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#0c32d8'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a:hover'
+                    ],
+                ],
+            ],
+            'readMoreHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a:hover'
+                    ],
+                ],
+            ],
+            'readMoreHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a:hover { border-radius:{{readMoreHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'readMoreSacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => 25,'bottom' => '','left' => '','right' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore { margin:{{readMoreSacing}}; }'
+                    ],
+                ],
+            ],
+            'readMorePadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '','right' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-readmore a { padding:{{readMorePadding}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Meta Setting/Style
             //--------------------------
-            'metaPosition' =>  'top',
-            'metaStyle' =>  'icon',
-            'authorLink' =>  true,
-            'metaSeparator' =>  '',
-            'metaList' =>  '["metaAuthor","metaDate","metaRead"]',
-            'metaMinText' =>  'min read',
-            'metaAuthorPrefix' =>  'By',
-            'metaDateFormat' =>  'M j, Y',
-            'metaTypo' =>  (object)['openTypography' => 1,'size' => (object)['lg' =>12, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'transform' => 'capitalize', 'decoration' => 'none','family'=>''],
-            'metaColor' =>  '#919191',
-            'metaHoverColor' =>  '#000',
-            'metaSpacing' =>  (object)['lg' =>'10', 'unit' =>'px'],
-            'metaMargin' =>  (object)['lg' =>(object)['top' => '15','bottom' => '15', 'left'=>'','right'=>'', 'unit' =>'px'], 'xs' =>(object)['top' => '10','bottom' => '10', 'left'=>'','right'=>'', 'unit' =>'px']],
-            'metaPadding' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=>'','right'=>'', 'unit' =>'px']],
-            'metaBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => '0', 'bottom' => '0', 'left' => '0'],'color' => '#009fd4','type' => 'solid'],
-            'metaBg' =>  '',
+            'metaPosition' => [
+                'type' => 'string',
+                'default' => 'top',
+            ],
+            'metaStyle' => [
+                'type' => 'string',
+                'default' => 'icon',
+            ],
+            'metaSeparator' => [
+                'type' => 'string',
+                'default' => 'dot',
+            ],
+            'metaList' => [
+                'type' => 'string',
+                'default' => '["metaAuthor","metaDate","metaRead"]',
+            ],
+            'metaTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>12, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'transform' => 'capitalize', 'decoration' => 'none','family'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta span, {{ULTP}} .ultp-block-item .ultp-block-meta span a'
+                    ],
+                ],
+            ],
+            'metaColor' => [
+                'type' => 'string',
+                'default' => '#989898',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta span { color: {{metaColor}}; } {{ULTP}} .ultp-block-meta span svg { fill: {{metaColor}}; } {{ULTP}} .ultp-block-meta span a { color: {{metaColor}}; }{{ULTP}} .ultp-block-meta-dot span:after { background:{{metaColor}}; }  {{ULTP}} .ultp-block-meta span:after { color:{{metaColor}}; }'
+                    ],
+                ],
+            ],
+            'metaHoverColor' => [
+                'type' => 'string',
+                'default' => '#000',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta span a:hover { color: {{metaHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'metaSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'15', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta span { margin-right:{{metaSpacing}}; } {{ULTP}} .ultp-block-meta span { padding-left: {{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span {margin-right:0; margin-left:{{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span { padding-left:0; padding-right: {{metaSpacing}}; }'
+                    ],
+                ],
+            ],
+            'metaMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '5','bottom' => '10', 'left'=>'','right'=>'', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta { margin:{{metaMargin}}; }'
+                    ],
+                ],
+            ],
+            'metaPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '5','bottom' => '5', 'left'=>'','right'=>'', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta { padding:{{metaPadding}}; }'
+                    ],
+                ],
+            ],
+            'metaBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => '0', 'bottom' => '0', 'left' => '0'],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta'
+                    ],
+                ],
+            ],
+            'metaBg' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-meta { background:{{metaBg}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Count Style Setting/Style
             //--------------------------
-            'counterTypo' =>  (object)['openTypography' => 1, 'size' => (object)['lg' => 18, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => '', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
-            'counterColor' =>  '#fff',
-            'counterBgColor' =>  (object)['openColor' => 1,'type' => 'color', 'color' => ''],
-            'counterWidth' =>  '',
-            'counterHeight' =>  '',
-            'counterBorder' =>  (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'counterRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
+            'counterTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => 'capitalize', 'weight' => '400', 'decoration' => 'none','family'=>'' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before'
+                    ],
+                ],
+            ],
+            'counterColor' => [
+                'type' => 'string',
+                'default' => '#828282',
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector' => '{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before { color:{{counterColor}}; }'
+                    ],
+                ]
+            ],
+            'counterBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => ''],
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before'
+                    ],
+                ],
+            ],
+            'counterWidth' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector' => '{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before { width:{{counterWidth}}px; }'
+                    ],
+                ]
+            ],
+            'counterHeight' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector' => '{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before { height:{{counterHeight}}px; }'
+                    ],
+                ]
+            ],
+            'counterBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before'
+                    ],
+                ],
+            ],
+            'counterRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        // 'depends' => [
+                        //     (object)['key'=>'catShow','condition'=>'==','value'=>true],
+                        // ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout2 .ultp-block-item::before { border-radius:{{counterRadius}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Inner Content Setting/Style
             //--------------------------
-            'contentAlign' =>  "left",
-            'contentWrapBg' =>  '',
-            'contentWrapHoverBg' => '',
-            'contentWrapBorder' =>  (object)['openBorder'=> 0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'contentWrapHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
-            'contentWrapRadius' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
-            'contentWrapHoverRadius' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
-            'contentWrapShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'contentWrapHoverShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'contentWrapInnerPadding' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=> '', 'right'=> '', 'unit' =>'px']],
-            'contentWrapPadding' =>  (object)['lg' =>'0', 'ulg' =>'px'],
+            'contentAlign' => [
+                'type' => 'string',
+                'default' => "left",
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'left'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-start;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'center'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: center;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;}'
+                    ],
+                ],
+            ],
+            'contentWrapBg' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { background:{{contentWrapBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-image+.ultp-block-content { background:{{contentWrapBg}}; }'
+                    ]
+                ],
+            ],
+            'contentWrapHoverBg' => [
+                'type' => 'string',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover { background:{{contentWrapHoverBg}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-content-wrap:hover .ultp-block-image+.ultp-block-content { background:{{contentWrapHoverBg}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-image+.ultp-block-content'
+                    ]
+                ],
+            ],
+            'contentWrapHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-content-wrap:hover .ultp-block-image+.ultp-block-content'
+                    ],
+                ],
+            ],
+            'contentWrapRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { border-radius: {{contentWrapRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-image+.ultp-block-content { border-radius: {{contentWrapRadius}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover { border-radius: {{contentWrapHoverRadius}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-content-wrap:hover .ultp-block-image+.ultp-block-content{ border-radius: {{contentWrapHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'contentWrapShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-image+.ultp-block-content'
+                    ],
+                ],
+            ],
+            'contentWrapHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap:hover'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-content-wrap:hover .ultp-block-image+.ultp-block-content'
+                    ],
+                ],
+            ],
+
+            'contentWrapInnerPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-content { padding: {{contentWrapInnerPadding}}; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'==','value'=>'layout3']
+                        ],
+                        'selector'=>'{{ULTP}}.wp-block-ultimate-post-post-list-3 .ultp-layout3 .ultp-block-image+.ultp-block-content { padding: {{contentWrapInnerPadding}}; }'
+                    ],
+
+                ],
+            ],
+            'contentWrapPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { padding: {{contentWrapPadding}}; }'
+                    ],
+                ],
+            ],
             
 
             //--------------------------
-            // Image Style
+            // Image Setting/Style
             //--------------------------
-            'imgFlip' =>  false,
-            'imgCrop' =>  (ultimate_post()->get_setting('disable_image_size') == 'yes' ? 'full' : 'ultp_layout_square'),
-            'imgWidth' =>  (object)['lg' =>'50', 'ulg' =>'%'],
-            'imgHeight' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'imageScale' =>  'cover',
-            'imgAnimation' =>  'opacity',
-            'imgGrayScale' =>  (object)['lg' =>'0', 'ulg' =>'%', 'unit' =>'%'],
-            'imgHoverGrayScale' =>  (object)['lg' =>'0', 'unit' =>'%'],
-            'imgRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'imgHoverRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'imgShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'imgHoverShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'imgSpacing' =>  (object)['lg'=>'40'],
-            'mobileImageTop' =>  true,
-            'imgOverlay' =>  false,
-            'imgOverlayType' =>  'default',
-            'overlayColor' =>  (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
-            'imgOpacity' =>  .7,
-            'fallbackEnable' =>  true,
-            'fallbackImg' =>  '',
-            'imgSrcset' =>  false,
-            'imgLazy' =>  false,
+            'imgFlip' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-content-true .ultp-block-media, {{ULTP}} .ultp-block-content-1 .ultp-block-media { flex-direction: row-reverse; }'
+                    ]
+                ],
+            ],
+            'imgCrop' => [
+                'type' => 'string',
+                'default' => 'ultp_layout_square',
+                'depends' => [(object)['key' => 'showImage','condition' => '==','value' => 'true']]
+            ],
+            'imgWidth' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'50', 'sm' =>'100', 'xs' =>'100', 'unit' =>'%' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image { max-width: {{imgWidth}}; }'
+                    ],
+                ],
+            ],
+            'imgHeight' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image img {object-fit: cover; height: {{imgHeight}}; }'
+                    ],
+                ],
+            ],
+            'imgAnimation' => [
+                'type' => 'string',
+                'default' => 'opacity',
+            ],
+            'imgGrayScale' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'0', 'unit' =>'%'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-image { filter: grayscale({{imgGrayScale}}); }'
+                    ],
+                ],
+            ],
+            'imgHoverGrayScale' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'0', 'unit' =>'%'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image { filter: grayscale({{imgHoverGrayScale}}); }'
+                    ],
+                ],
+            ],
+            'imgRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-image { border-radius:{{imgRadius}}; }'
+                    ],
+                ],
+            ],
+            'imgHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image { border-radius:{{imgHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'imgShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-image'
+                    ],
+                ],
+            ],
+            'imgHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:hover .ultp-block-image'
+                    ],
+                ],
+            ],
+            'imgSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'20'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                            (object)['key'=>'imgFlip','condition'=>'==','value'=>false],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image { margin-right: {{imgSpacing}}px; } .rtl {{ULTP}} .ultp-block-item .ultp-block-image { margin-right: 0; margin-left: {{imgSpacing}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                            (object)['key'=>'imgFlip','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image { margin-left: {{imgSpacing}}px; } .rtl {{ULTP}} .ultp-block-item .ultp-block-image { margin-left: 0; margin-right: {{imgSpacing}}px; }'
+                    ],
+                ],
+            ],
 
-            //--------------------------
-            // Video Setting/Style
-            //--------------------------
-            'vidIconEnable' =>  true,
-            'popupAutoPlay' =>  true,
-            'vidIconPosition' =>  'center',
-            'popupIconColor' =>   '#fff',
-            'popupHovColor' =>   '#d2d2d2',
-            'iconSize' =>  (object)['lg'=>'80', 'sm'=> '50', 'xs'=> '50', 'unit' => 'px'],
-            // by default should be off
-            'enablePopup' =>  false,
-            'popupWidth' =>  (object)['lg'=>'70'],
-            'enablePopupTitle' =>  true,
-            'popupTitleColor' =>   '#fff',
-            'closeIconSep' =>   '#fff',
-            'closeIconColor' =>   '#fff',
-            'closeHovColor' =>   '#8f8f8f',
-            'closeSize' =>  (object)['lg'=>'70', 'unit' => 'px'],
+            'imgOverlay' => [
+               'type' => 'boolean',
+                'default' => false,
+            ],
+            'imgOverlayType' => [
+                'type' => 'string',
+                'default' => 'default',
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'imgOverlay','condition'=>'==','value'=>true],
+                        ]
+                    ],
+                ]         
+            ],
+            'overlayColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'imgOverlayType','condition'=>'==','value'=>'custom'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-image-custom > a::before'
+                    ],
+                ],
+
+            ],
+            'imgOpacity' => [
+                'type' => 'string',
+                'default' => .7,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'imgOverlayType','condition'=>'==','value'=>'custom'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-image-custom > a::before { opacity: {{imgOpacity}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Separator
             //--------------------------
-            'separatorShow' =>  true,
-            'septColor' =>  '#c7c7c7',
-            'septStyle' =>  'dashed',
-            'septSize' =>  (object)['lg'=>'1'],
-            //--------------------------
+            'separatorShow' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'septColor' => [
+                'type' => 'string',
+                'default' => '#e5e5e5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-color:{{septColor}}; }'
+                    ],
+                ],
+            ],
+            'septStyle' => [
+                'type' => 'string',
+                'default' => 'dashed',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-style:{{septStyle}}; }'
+                    ],
+                ],
+            ],
+            'septSize' => [
+                'type' => 'string',
+                'default' => (object)['lg'=>'1'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'separatorShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { border-bottom-width: {{septSize}}px; }'
+                    ],
+                ],
+            ],
+            'septSpace' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'30'],
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-item:not(:last-of-type) { padding-bottom: {{septSpace}}px; } {{ULTP}} .ultp-block-item:not(:last-of-type) { margin-bottom: {{septSpace}}px; }'
+                    ],
+                ],
+            ],
+
+                        //--------------------------
             // Filter Setting/Style
             //--------------------------
-            'filterBelowTitle' =>  false,
-            'filterAlign' =>  (object)['lg' =>''],
-            'filterType' =>  'category',
-            'filterText' =>  'all',
-            'filterValue' =>  '[]',
-            'fliterTypo' =>  (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>22, 'unit' =>'px'], 'decoration' => 'none','family'=>'','weight'=>500],
-            'filterColor' =>  '#0e1523',
-            'filterHoverColor' =>   '#828282',
-            'filterBgColor' => '',
-            'filterHoverBgColor' => '',
-            'filterBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'filterHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'filterRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'fliterSpacing' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'right' => '', 'left' => '20', 'unit' =>'px']],
-            'fliterPadding' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
-            'filterDropdownColor' =>   '#0e1523',
-            'filterDropdownHoverColor' =>   '#037fff',
-            'filterDropdownBg' =>   '#fff',
-            'filterDropdownRadius' =>  (object)['lg'=>'0'],
-            'filterDropdownPadding' =>  (object)['lg' =>(object)['top' => '15','bottom' => '15','left' => '20','right' => '20', 'unit' =>'px']],
-            'filterMobile' =>   true,
-            'filterMobileText' =>  'More',
+            'filterType' => [
+                'type' => 'string',
+                'default' => 'category'
+            ],
+            'filterText' => [
+                'type' => 'string',
+                'default' => 'all'
+            ],
+            'filterCat' => [
+                'type' => 'string',
+                'default' => '[]',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'category']]
+                    ],
+                ],
+            ],
+            'filterTag' => [
+                'type' => 'string',
+                'default' => '[]',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'post_tag']]
+                    ],
+                ],
+            ],
+            'fliterTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'','weight'=>500],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-navigation .ultp-filter-wrap ul li a'
+                    ],
+                ],
+            ],
+            'filterColor' => [
+                'type' => 'string',
+                'default' => '#0e1523',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li a { color:{{filterColor}}; }'
+                    ],
+                ],
+            ],
+            'filterHoverColor' => [
+                'type' => 'string',
+                'default' =>  '#828282',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li a:hover, {{ULTP}} .ultp-filter-wrap ul li a.filter-active { color:{{filterHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'filterBgColor' => [
+                'type' => 'string',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a { background:{{filterBgColor}}; }'
+                    ],
+                ],
+            ],
+            'filterHoverBgColor' => [
+                'type' => 'string',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a:hover, {{ULTP}} .ultp-filter-wrap ul li.filter-item > a.filter-active { background:{{filterHoverBgColor}}; }'
+                    ],
+                ],
+            ],
+            'filterBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a'
+                    ],
+                ],
+            ],
+            'filterHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a:hover'
+                    ],
+                ],
+            ],
+            'filterRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a { border-radius:{{filterRadius}}; }'
+                    ],
+                ],
+            ],
+            'fliterSpacing' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'right' => '', 'left' => '20', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li { margin:{{fliterSpacing}}; }'
+                    ],
+                ],
+            ],
+            'fliterPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.filter-item > a { padding:{{fliterPadding}}; }'
+                    ],
+                ],
+            ],
+            'filterDropdownColor' => [
+                'type' => 'string',
+                'default' =>  '#0e1523',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.flexMenu-viewMore .flexMenu-popup li a { color:{{filterDropdownColor}}; }'
+                    ],
+                ],
+            ],
+            'filterDropdownHoverColor' => [
+                'type' => 'string',
+                'default' =>  '#1740f5',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li.flexMenu-viewMore .flexMenu-popup li a:hover { color:{{filterDropdownHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'filterDropdownBg' => [
+                'type' => 'string',
+                'default' =>  '#fff',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}}  .ultp-filter-wrap ul li.flexMenu-viewMore .flexMenu-popup { background:{{filterDropdownBg}}; }'
+                    ],
+                ],
+            ],
+            'filterDropdownRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'0'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}}  .ultp-filter-wrap ul li.flexMenu-viewMore .flexMenu-popup { border-radius:{{filterDropdownRadius}}; }'
+                    ],
+                ],
+            ],
+            'filterDropdownPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '15','bottom' => '15','left' => '20','right' => '20', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}}  .ultp-filter-wrap ul li.flexMenu-viewMore .flexMenu-popup { padding:{{filterDropdownPadding}}; }'
+                    ],
+                ],
+            ],
 
             //--------------------------
             // Pagination Setting/Style
             //--------------------------
-            'paginationType' =>  'pagination',
-            'loadMoreText' =>  'Load More',
-            'paginationText' =>  'Previous|Next',
-            'paginationNav' =>  'textArrow',
-            'paginationAjax' =>  true,
-            'navPosition' =>  'topRight',
-            'pagiAlign' =>   (object)['lg' =>'left'],
-            'pagiTypo' =>  (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
-            'pagiArrowSize' =>  (object)['lg'=>'14'],
-            'pagiColor' =>  '#fff',
-            'pagiBgColor' =>  (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
-            'pagiBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'pagiShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'pagiRadius' =>  (object)['lg' =>(object)['top' => '2','bottom' => '2','left' => '2','right' => '2', 'unit' =>'px']],
-            'pagiHoverColor' =>  '#fff',
-            'pagiHoverbg' =>  (object)['openColor' => 1, 'type' => 'color', 'color' => '#037fff','replace'=>1],
-            'pagiHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'pagiHoverShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'pagiHoverRadius' =>  (object)['lg' =>(object)['top' => '2','bottom' => '2','left' => '2','right' => '2', 'unit' =>'px']],
-            'pagiPadding' =>  (object)['lg' =>(object)['top' => '8','bottom' => '8','left' => '14','right' => '14', 'unit' =>'px']],
-            'navMargin' =>  (object)['lg' =>(object)['top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' =>'px']],
-            'pagiMargin' =>  (object)['lg' =>(object)['top' => '40', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' =>'px']],
+            'paginationType' => [
+                'type' => 'string',
+                'default' => 'pagination',
+            ],
+            'loadMoreText' => [
+                'type' => 'string',
+                'default' => 'Load More',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'loadMore'],
+                        ],
+                    ],
+                ],
+            ],
+            'paginationNav' => [
+                'type' => 'string',
+                'default' => 'textArrow',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'pagination'],
+                        ],
+                    ],
+                ],
+            ],
+            'paginationAjax' => [
+                'type' => 'boolean',
+                'default' => true,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'pagination'],
+                        ],
+                    ],
+                ],
+             ],
+            'navPosition' => [
+                'type' => 'string',
+                'default' => 'topRight',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'navigation'],
+                        ],
+                    ],
+                ],
+            ],
+            'pagiAlign' => [
+                'type' => 'object',
+                'default' =>  (object)['lg' =>'left'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-loadmore, {{ULTP}} .ultp-next-prev-wrap ul, {{ULTP}} .ultp-pagination { text-align:{{pagiAlign}}; }'
+                    ],
+                ],
+            ],
+            'pagiTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination-wrap .ultp-pagination li a, {{ULTP}} .ultp-loadmore .ultp-loadmore-action'
+                    ],
+                ],
+
+            ],
+            'pagiArrowSize' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>'14'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'navigation'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-next-prev-wrap ul li a svg { width:{{pagiArrowSize}}px; }'
+                    ],
+                ],
+
+            ],
+            'pagiColor' => [
+                'type' => 'string',
+                'default' => '#fff',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore .ultp-loadmore-action { color:{{pagiColor}}; } {{ULTP}} .ultp-next-prev-wrap ul li a svg, {{ULTP}} .ultp-loadmore .ultp-loadmore-action svg { fill:{{pagiColor}}; } {{ULTP}} .ultp-pagination li a svg { fill:{{pagiColor}}; }'
+                    ],
+                ],
+            ],
+            'pagiBgColor' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#0e1523'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore .ultp-loadmore-action'
+                    ],
+                ],
+            ],
+            'pagiBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action'
+                    ],
+                ],
+            ],
+            'pagiShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action'
+                    ],
+                ],
+            ],
+            'pagiRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '2','bottom' => '2','left' => '2','right' => '2', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action { border-radius:{{pagiRadius}}; }'
+                    ],
+                ],
+            ],
+            'pagiHoverColor' => [
+                'type' => 'string',
+                'default' => '#fff',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore .ultp-loadmore-action:hover { color:{{pagiHoverColor}}; } {{ULTP}} .ultp-pagination li a:hover svg, {{ULTP}} .ultp-loadmore .ultp-loadmore-action:hover svg { fill:{{pagiHoverColor}}; } {{ULTP}} .ultp-next-prev-wrap ul li a:hover svg { fill:{{pagiHoverColor}}; } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { color:{{pagiHoverColor}};}}'
+                    ],
+                ],
+            ],
+            'pagiHoverbg' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5','replace'=>1],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true, 'replace'=>1],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore .ultp-loadmore-action:hover { {{pagiHoverbg}} } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { {{pagiHoverbg}} }}'
+                    ],
+                ],
+            ],
+            'pagiHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a:hover, {{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover'
+                    ],
+                ],
+            ],
+            'pagiHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a:hover, {{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover'
+                    ],
+                ],
+            ],
+            'pagiHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '2','bottom' => '2','left' => '2','right' => '2', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a:hover, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover { border-radius:{{pagiHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'pagiPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '8','bottom' => '8','left' => '14','right' => '14', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination li a, {{ULTP}} .ultp-next-prev-wrap ul li a, {{ULTP}} .ultp-loadmore-action { padding:{{pagiPadding}}; }'
+                    ],
+                ],
+            ],
+            'navMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'navigation'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-next-prev-wrap ul { margin:{{navMargin}}; }'
+                    ],
+                ],
+            ],
+            'pagiMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '40', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'!=','value'=>'navigation'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-pagination, {{ULTP}} .ultp-loadmore { margin:{{pagiMargin}}; }'
+                    ],
+                ],
+            ],
 
 
             //--------------------------
             //  Wrapper Style
             //--------------------------
-            'loadingColor' =>  '#000',
-            'wrapAlign' =>  (object)['lg' =>'left'],
-            'wrapBg' =>  (object)['openColor' => 0, 'type' => 'color', 'color' => '#e5e5e5'],
-            'wrapBorder' =>  (object)['openBorder'=>0, 'width' =>(object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'wrapShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'wrapRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'wrapHoverBackground' =>  (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
-            'wrapHoverBorder' =>  (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
-            'wrapHoverRadius' =>  (object)['lg' =>'', 'unit' =>'px'],
-            'wrapHoverShadow' =>  (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
-            'wrapMargin' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
-            'wrapOuterPadding' =>  (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=>'','right'=>'', 'unit' =>'px']],
-            'wrapInnerPadding' =>  (object)['lg' =>(object)['unit' =>'px']],
-            'advanceId' =>  '',
-            'advanceZindex' =>  '',
-            'hideExtraLarge' =>  false,
-            'hideTablet' =>  false,
-            'hideMobile' =>  false,
-            'advanceCss' =>  '',
+            'loadingColor' => [
+                'type' => 'string',
+                'default' => '#000',
+                'style' => [
+                    (object)[
+                        'selector'=>'{{ULTP}} .ultp-loading .ultp-loading-blocks div { --loading-block-color: {{loadingColor}}; }'
+                    ],
+                ],
+            ],
+            'wrapAlign' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'left'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper .ultp-block-item { text-align:{{wrapAlign}}; }'
+                    ],
+                ],
+            ],
+            'wrapBg' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#e5e5e5'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' =>(object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper'
+                    ],
+                ],
+            ],
+            'wrapRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { border-radius:{{wrapRadius}}; }'
+                    ],
+                ],
+            ],
+            'wrapHoverBackground' => [
+                'type' => 'object',
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover { border-radius:{{wrapHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'wrapHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'
+                    ],
+                ],
+            ],
+            'wrapMargin' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'unit' =>'px']],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { margin:{{wrapMargin}}; }'
+                    ],
+                ],
+            ],
+            'wrapOuterPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '', 'left'=>'','right'=>'', 'unit' =>'px']],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { padding:{{wrapOuterPadding}}; }'
+                    ],
+                ],
+            ],
+            'wrapInnerPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['unit' =>'px']],
+                'style' => [
+                     (object)[
+                        'selector'=>'{{ULTP}} .ultp-block-wrapper { padding:{{wrapInnerPadding}}; }'
+                    ],
+                ],
+            ],
+            'advanceId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
+            'advanceZindex' => [
+                'type' => 'number',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {z-index:{{advanceZindex}};}'
+                    ],
+                ],
+            ],
+            'hideExtraLarge' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideDesktop' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideTablet' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideMobile' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{ULTP}} {display:none;}'
+                    ],
+                ],
+            ],
+            'advanceCss' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [(object)['selector' => '']],
+            ]
         );
+        
+        if( $default ){
+            $temp = array();
+            foreach ($attributes as $key => $value) {
+                if( isset($value['default']) ){
+                    $temp[$key] = $value['default'];
+                }
+            }
+            return $temp;
+        }else{
+            return $attributes;
+        }
     }
 
     public function register() {
         register_block_type( 'ultimate-post/post-list-3',
             array(
-                'editor_script' => 'ultp-blocks-editor-script',
-                'editor_style'  => 'ultp-blocks-editor-css',
+                'attributes' => $this->get_attributes(),
+                'description' => __( 'Listing your post with left side image.' ),
+                'keywords' => [__( 'grid' ), __( 'post' ), __( 'article' ), __('listing')],
                 'render_callback' =>  array($this, 'content')
-            )
-        );
+            ));
     }
 
     public function content($attr, $noAjax) {
-        $attr = wp_parse_args($attr, $this->get_attributes());
-        global $unique_ID;
 
-        if (!$noAjax) {
-            $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
-            $attr['paged'] = $paged ? $paged : 1;
-        }
-        if($attr['queryUnique'] && isset($attr['savedQueryUnique'])) {
-            $unique_ID = $attr['savedQueryUnique'];
+        if(!$noAjax){
+            $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
+            $attr['paged'] = $paged;
         }
 
         $block_name = 'post-list-3';
-        $page_post_id = ultimate_post()->get_ID();
+        $page_post_id = get_the_ID();
         $wraper_before = $wraper_after = $post_loop = '';
-        $attr['queryNumber'] = ultimate_post()->get_post_number(5, $attr['queryNumber'], $attr['queryNumPosts']);
         $recent_posts = new \WP_Query( ultimate_post()->get_query( $attr ) );
         $pageNum = ultimate_post()->get_page_number($attr, $recent_posts->found_posts);
-        // Dummy Img Url
-        $dummy_url = ULTP_URL.'assets/img/ultp-fallback-img.png';
-
-        // Loadmore and Unique content 
-        if($attr['queryUnique'] && isset($attr['loadMoreQueryUnique']) && $attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {
-            $unique_ID = $attr['loadMoreQueryUnique'];
-            $current_unique_posts = $attr['ultp_current_unique_posts'];
-        }
-
-        if ($recent_posts->have_posts() ) {
+    
+        if ( $recent_posts->have_posts() ) {
+            
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-ultimate-post-'.$block_name.' ultp-block-'.$attr["blockId"].''.(isset($attr["align"])? ' align' .$attr["align"]:'').''.(isset($attr["className"])?' '.$attr["className"]:'').'">';
                 $wraper_before .= '<div class="ultp-block-wrapper">';
 
@@ -389,12 +2504,12 @@ class Post_List_3{
                                     $wraper_before .= '<div class="ultp-filter-navigation">';
 
                                         // Filter
-                                        if( $attr['filterShow'] && $attr['queryType'] != 'posts' && $attr['queryType'] != 'customPosts' ) {
+                                        if( $attr['filterShow'] ) {
                                             include ULTP_PATH.'blocks/template/filter.php';
                                         }
 
                                         // Navigation
-                                        if ($attr['paginationShow'] && ($attr['paginationType'] == 'navigation') && ($attr['navPosition'] == 'topRight')) {
+                                        if($attr['paginationShow'] && ($attr['paginationType'] == 'navigation') && ($attr['navPosition'] == 'topRight')) {
                                             include ULTP_PATH.'blocks/template/navigation-before.php';
                                         }
                                     $wraper_before .= '</div>';
@@ -404,89 +2519,73 @@ class Post_List_3{
                         $wraper_before .= '</div>';
                     }
                     
-                    $wraper_before .= '<div class="ultp-block-items-wrap ultp-block-row ultp-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].' ultp-block-content-'.$attr['varticalAlign'].($attr['imgFlip'] ? ' ultp-block-content-true' : '').' ultp-'.$attr['layout'].'">';
+                    $wraper_before .= '<div class="ultp-block-items-wrap ultp-block-content-'.$attr['varticalAlign'].($attr['imgFlip'] ? ' ultp-block-content-true' : '').' ultp-'.$attr['layout'].'">';
                         $idx = $noAjax ? 1 : 0;
                         while ( $recent_posts->have_posts() ): $recent_posts->the_post();
                             
                             include ULTP_PATH.'blocks/template/data.php';
                             
                             include ULTP_PATH.'blocks/template/category.php';
-
-                            if ($attr['queryUnique']) {
-                                $unique_ID[$attr['queryUnique']][] = $post_id;
-                                $current_unique_posts[] = $post_id;
-                            }
-
-                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item ultp-block-media post-id-'.$post_id.'">';
+                            
+                            $post_loop .= '<div class="ultp-block-item ultp-block-media post-id-'.$post_id.'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
-                                if(($post_thumb_id || $attr['fallbackEnable'])  && $attr['showImage']) {
-
+                                    if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
-                                            $post_loop .= '<a href="'.$titlelink.'" '.($attr['openInTab'] ? 'target="_blank"' : '').'>';
-                                            // Post Image Id
-                                            $block_img_id = $post_thumb_id ? $post_thumb_id : ($attr['fallbackEnable'] && isset($attr['fallbackImg']['id']) ? $attr['fallbackImg']['id'] : '');
-                                            // Post Image 
-                                            if($post_thumb_id || ($attr['fallbackEnable'] && $block_img_id)) {
-                                                $post_loop .= ultimate_post()->get_image($block_img_id, $attr['imgCrop'], '', $title, $attr['imgSrcset'], $attr['imgLazy']);
-                                            } else {
-                                                $post_loop .= '<img  src="'.$dummy_url.'" alt="dummy-img" />';
-                                            }
-                                            $post_loop .= '</a>';
-                                            if($post_video){
-                                                $post_loop .= '<div enableAutoPlay="'.$attr['popupAutoPlay'].'" class="ultp-video-icon">'.ultimate_post()->svg_icon('play_line').'</div>';
-                                            }
-                                            if (($attr['catPosition'] != 'aboveTitle') && $attr['catShow'] ) {
+                                            $post_loop .= '<a href="'.$titlelink.'" '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.ultimate_post()->get_image($post_thumb_id, $attr['imgCrop'], '', $title).'</a>';
+
+                                            
+
+                                            if( ($attr['catPosition'] != 'aboveTitle') && $attr['catShow'] ) {
                                                 $post_loop .= '<div class="ultp-category-img-grid">'.$category.'</div>';
                                             }
                                         $post_loop .= '</div>';
                                     }
                                     $post_loop .= '<div class="ultp-block-content">';
                                         // Category
-                                        if (($attr['catPosition'] == 'aboveTitle') && $attr['catShow'] ) {
+                                        if( ($attr['catPosition'] == 'aboveTitle') && $attr['catShow'] ) {
                                             $post_loop .= $category;
                                         }
 
                                         // Title
-                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 1) {
+                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 1){
                                             include ULTP_PATH.'blocks/template/title.php';
                                         }
 
                                         // Meta
-                                        if ($attr['metaPosition'] =='top' ) {
+                                        if( $attr['metaPosition'] =='top' ) {
                                             include ULTP_PATH.'blocks/template/meta.php';
                                         }
 
                                         // Title
-                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0) {
+                                        if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0 ){
                                             include ULTP_PATH.'blocks/template/title.php';
                                         }
 
                                         // Excerpt
-                                        if ($attr['excerptShow']) {
-                                            $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->get_excerpt($post_id, $attr['showSeoMeta'], $attr['showFullExcerpt'], $attr['excerptLimit']).'</div>';
+                                        if( $attr['excerptShow'] ) { 
+                                            if ( $attr['showFullExcerpt']== 0 )  {
+                                                $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
+                                            } else {
+                                                $post_loop .= '<div class="ultp-block-excerpt">'.get_the_excerpt().'</div>';
+                                            }
                                         }
 
                                         // Read More
                                         if ($attr['readMore']) {
-                                            $post_loop .= '<div class="ultp-block-readmore"><a aria-label="'.$title.'" href="'.$titlelink.'" '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.($attr['readMoreText'] ? $attr['readMoreText'] : esc_html__( "Read More", "ultimate-post" )).ultimate_post()->svg_icon($attr['readMoreIcon']).'</a></div>';
+                                            $post_loop .= '<div class="ultp-block-readmore"><a href="'.$titlelink.'" '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.($attr['readMoreText'] ? $attr['readMoreText'] : __( "Read More", "ultimate-post" )).ultimate_post()->svg_icon($attr['readMoreIcon']).'</a></div>';
                                         }
 
                                         // Meta
-                                        if ($attr['metaPosition'] =='bottom' ) {
+                                        if( $attr['metaPosition'] =='bottom' ) {
                                             include ULTP_PATH.'blocks/template/meta.php';
                                         }
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                                if($post_video && $attr['enablePopup']) {
-                                    include ULTP_PATH.'blocks/template/video_popup.php';
-                                }
-                            $post_loop .= '</'.$attr['contentTag'].'>';
+                            $post_loop .= '</div>';
                             $idx ++;
                         endwhile;
-                        if($attr['queryUnique']) {
-                            $post_loop .= "<span style='display: none;' class='ultp-current-unique-posts' data-ultp-unique-ids= ".json_encode($unique_ID)." data-current-unique-posts= ".json_encode($current_unique_posts)."> </span>";
-                        }
-                        if ($attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {
+
+                        if($attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {
                             $wraper_after .= '<span class="ultp-loadmore-insert-before"></span>';
                         }
 
@@ -511,8 +2610,6 @@ class Post_List_3{
             $wraper_after .= '</div>';
 
             wp_reset_query();
-        }else {
-            $wraper_before .= ultimate_post()->get_no_result_found_html( $attr['notFoundMessage'] );
         }
 
         return $noAjax ? $post_loop : $wraper_before.$post_loop.$wraper_after;
