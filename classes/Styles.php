@@ -156,10 +156,7 @@ class Styles {
 
 	// Require CSS 
 	public function require_block_css(){
-		$option_data = get_option( 'ultp_options' );
-		if(!$option_data){
-			$option_data = ultimate_post()->init_set_data();	
-		}
+		$option_data = ultimate_post()->get_setting();
 		if( isset($option_data['css_save_as']) ){
 			$save_as = $option_data['css_save_as'];
 			if ($save_as === 'filesystem') {

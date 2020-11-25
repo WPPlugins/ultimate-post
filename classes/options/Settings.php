@@ -139,10 +139,7 @@ class Options_Settings{
      */
     public static function get_settings_data() {
         $html = '';
-        $option_data = get_option( 'ultp_options' );
-        if(!$option_data){
-			$option_data = ultimate_post()->init_set_data();	
-		}
+        $option_data = ultimate_post()->get_setting();
         $data = self::get_option_settings();
         $html .= '<div class="ultp-settings">';
             $html .= '<input type="hidden" name="option_page" value="ultp_options" />';

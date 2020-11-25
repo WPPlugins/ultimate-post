@@ -2,9 +2,9 @@
 Contributors: wpxpo
 Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
-Tested up to: 5.5.1
+Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post 
 
 == Description ==
 
-[Gutenberg Post Blocks](https://www.wpxpo.com/gutenberg-post-blocks/) is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, post slider blocks and post carousel blocks within a few seconds. It comes with default shortcode support so that you can easily integrate Gutenberg blocks within any existing page builder.
+[Gutenberg Post Blocks](https://www.wpxpo.com/gutenberg-post-blocks/) is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, dynamic post slider blocks and post carousel blocks within a few seconds. It comes with default shortcode support so that you can easily integrate Gutenberg blocks within any existing page builder.
 
 [🔥 Plugin Details](https://www.wpxpo.com/gutenberg-post-blocks/) || [💥 Starter Packs](https://ultp.wpxpo.com/starter-packs/) || [😱 Upgrade Pro](https://www.wpxpo.com/gutenberg-post-blocks/pricing/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4)
 
@@ -27,7 +27,7 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 * Personal Blog
 * Blog Post Grid
 * Blog Post Listing
-* Post Slider
+* Dynamic Post Slider
 * Post Carosel
 * Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Taxonomy Filter and much more.
 
@@ -37,16 +37,17 @@ These Gutenberg post blocks come with a lot of key features.
 
 * Category and Tag Filter in Blocks
 * Get Category Specific Color Options [PRO]
-* 9 beautifully Crafted Gutenberg Post Blocks
+* 17 beautifully Crafted Gutenberg Post Blocks
 * 1 Gutenberg Post Slider Blocks
-* 40+ Premade Sections
-* 5+ Premade Layouts 
+* 64+ Readymade Block Design
+* 6+ Starter Packs
 * Blog Listing with ultimate controls
 * Post Grid with ultimate controls
-* Post Slider with Animation
+* Dynamic Post Slider with Animation
 * Google Font Support in Blocks
 * Advanced Post Query Builder in Blocks
 * Advanced Quick Query Options [PRO]
+* Popular Posts Quick Query Options [PRO]
 * SVG custom icon in Blocks
 * Load More with AJAX Powered Blocks
 * Navigation with AJAX Powered Blocks
@@ -65,7 +66,7 @@ Now you can convert any blocks into a shortcode. So you can use any blocks insid
 Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.  
 
 ### 🏆 Post Slider Blocks
-Dynamic slider using posts is now easier to make using Gutenberg post blocks. Slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
+Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
 
 ### 🏆 Premade Design Library
 Build your News, Magazine, and Blog website within a few minutes using our premade Starter packs and Blocks design.
@@ -83,7 +84,7 @@ Pagination, Load More and Next Previous are common elements for the blocks. Gute
 [youtube https://www.youtube.com/watch?v=gqaXZ9nQEV8]
 
 ### 🏆 AJAX Filter
-Category filter is the best element to show many contents in a small place. By clicking category filter users can easily read their interesting content without reloading any page.
+Category filter is the best element to show many contents in a small place. By clicking category filter users can easily read their interesting content view without reloading any page.
 
 ### Gutenberg Block List:
 <ul>
@@ -170,6 +171,20 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
+= 2.1.1 - 25 November 2020 =
+* New: Plugins Speed Optimize
+* New: New Layout Packs News3
+* New: Modified Date Added Inside Meta
+* New: Default Font Weight 600,800,900 Added
+* Fix: Unit on Responsive Devices Issue
+* Fix: Broken Link Issue
+* Fix: Wrapper Addons Hide Device Issue
+* Fix: Filter Dropdown Responsive Issue
+* Fix: Text Spelling Issue
+* Fix: Post Grid 6 Responsive Issue
+* Fix: Backend Editor Error Issue
+* Fix: License Field Type Changed to Password
+
 = 2.1.0 - 27 October 2020 =
 * New: Equal Height Option in Post Grid #1 Added
 * New: Post Link Open in New Tab Option Added
@@ -242,8 +257,8 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * New: Cache enable for blocks library
 * New: Image Lazy Load Added
 * Update: Settings Panel Improved
-* Update: Directory Content Improved
-* Fix: Slider Image Size Issue
+* Update: Directory Content View Improved
+* Fix: Dynamic Post Slider Image Size Issue
 * Fix: All known Issue Fixed
 
 = 1.2.6 - 16 August 2020 =
@@ -259,7 +274,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: CSS added via file system Issue Fixed
 * Fix: Hide Button Issue Fixed
 * Fix: Post List 2  Blocks Meta Position Issue Fixed
-* Fix: Post Slider 1 Blocks Meta Position Issue Fixed
+* Fix: Dynamic Post Slider 1 Blocks Meta Position Issue Fixed
 * Fix: Post Grid 3 Blocks Meta Position Issue Fixed
 * Fix: Post Grid 4 Blocks Meta Position Issue Fixed
 
@@ -286,7 +301,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: Excerpt Duplicate Issue in Product Grid 2
 * Fix: Change name "Ultimate-post" to "Gutenberg Post Blocks"
 * Fix: Pagination Not Working for some Criteria
-* Fix: CSS links HTTPS mixed content issue fixed
+* Fix: CSS links HTTPS mixed content view issue fixed
 * Fix: Post Filter Not working for the specific condition
 * Update: Add span and p in the title tag lists
 * Update: Option Panel Text has been Updated
@@ -303,7 +318,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * New: Layout Click is now not Query Reset
 * New: Show Full Excerpt Added in Every Blocks
 * Fix: Post List #1 Bug Fix and it is Now Live
-* Fix: Post Filter is now not Showing Draft Posts
+* Fix: Post Filter is now not Showing Draft Popular Posts
 * Fix: Post Filter Design Improved
 * Fix: Blank Image Problem Solved
 
@@ -325,8 +340,8 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 = 1.1.2 - 4 Mar 2020 =
 * New: Wrapper Addons
 * New: Custom Post Type Added in Query
-* New: Post List 2 Inner Content Style Added
-* New: Post List 3 inner Content Style Added
+* New: Post List 2 Inner Content View Style Added
+* New: Post List 3 inner Content View Style Added
 * Fix: Pagination Hover on Mobile Device Issue Fixed 
 * Fix: Post List 3 Number of Post in Query Save Issue Fixed
 * Fix: Slick Theme CSS issue Fixed
@@ -350,7 +365,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 * New: Blocksy Theme Support Added
 * Update: Setting Panel Redesign
-* Fix: Fixed Slider Height Issue
+* Fix: Fixed Dynamic Post Slider Height Issue
 * Fix: Fixed Pagination Issue
 * Fix: Fixed Post Grid 2 click Issue
 * Fix: Fixed Load More Issue 

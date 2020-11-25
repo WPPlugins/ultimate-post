@@ -645,7 +645,7 @@ class Post_Grid_2{
 
             'headingPadding' => [
                 'type' => 'object',
-                'default' => (object)['lg'=>'', 'unit'=>'px'],
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
                 'style' => [
                     (object)[
                         'depends' => [ 

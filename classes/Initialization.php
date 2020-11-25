@@ -8,6 +8,7 @@ class Initialization{
     private $all_blocks;
 
     public function __construct(){
+        $this->compatibility_check();
         $this->requires(); // Include Necessary Files
         $this->blocks(); // Include Blocks
         $this->include_addons(); // Include Addons
@@ -29,6 +30,11 @@ class Initialization{
         add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
         add_action('wp_ajax_nopriv_ultp_pagination',array($this, 'ultp_pagination_callback')); // Page Number AJAX Call Logout User
         add_action('wp_ajax_ultp_addon',           array($this, 'ultp_addon_callback')); // Next Previous AJAX Call
+    }
+
+    public function compatibility_check(){
+        require_once ULTP_PATH.'classes/Compatibility.php';
+        new \ULTP\Compatibility();
     }
 
     public function register_scripts_option_panel_callback(){
@@ -76,10 +82,8 @@ class Initialization{
         }
         
         $import = '';
-        $options = get_option('ultp_options');
-        if(!$options){
-			$options = ultimate_post()->init_set_data();	
-		}
+        $options = ultimate_post()->get_setting();
+        
         if (isset($options['hide_import_btn'])) {
             if ($options['hide_import_btn']=='yes') {
                 $import = 'yes';
@@ -101,7 +105,6 @@ class Initialization{
         if (!get_option('ultp_options')) {
             ultimate_post()->init_set_data();
         }
-        ultimate_post()->init_set_addon_data();
     }
 
     public function activation_redirect($plugin) {
@@ -148,7 +151,6 @@ class Initialization{
 
     // Require Categories
     public function requires() {
-        ultimate_post()->plugin_compatibility();
         require_once ULTP_PATH.'classes/Notice.php';
         require_once ULTP_PATH.'classes/Styles.php';
         require_once ULTP_PATH.'classes/Options.php';
@@ -211,9 +213,10 @@ class Initialization{
         $addon_name = sanitize_text_field($_POST['addon']);
         $addon_value = sanitize_text_field($_POST['value']);
         if ($addon_name) {
-            $addon_data = get_option('ultp_addons_option', array());
+            $addon_data = ultimate_post()->get_setting();
             $addon_data[$addon_name] = $addon_value;
-            update_option('ultp_addons_option', $addon_data);
+            $GLOBALS['wopb_settings'][$addon_name] = $addon_value;
+            update_option('ultp_options', $addon_data);
         }
     }
 

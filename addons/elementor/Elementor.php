@@ -13,9 +13,8 @@ final class Elementor_ULTP_Extension {
     }
 
     public function __construct() {
-        add_action( 'plugins_loaded', array($this, 'init') );
-
-        
+        //add_action( 'plugins_loaded', array($this, 'init') );
+        $this->init();
     }
 
     public function init() {
@@ -31,7 +30,7 @@ final class Elementor_ULTP_Extension {
     
 
     public function includes() {
-        require_once ULTP_PATH.'addons/templates/Elementor_Widget.php';
+        require_once ULTP_PATH.'addons/elementor/Elementor_Widget.php';
     }
 
     public function register_widgets() {

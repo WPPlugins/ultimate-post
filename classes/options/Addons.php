@@ -12,7 +12,7 @@ class Options_Addons{
         $all_addons = array(
             'ultp_category' => array(
                 'name' => __( 'Category', 'ultimate-post' ),
-                'desc' => __( 'Set your category specific color for block design.', 'ultimate-post' ),
+                'desc' => __( 'Set your category-specific color and image for your block design.', 'ultimate-post' ),
                 'img' => ULTP_URL.'/assets/img/addons/category-style.svg',
                 'is_pro' => true
             )
@@ -39,7 +39,7 @@ class Options_Addons{
                 <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('All Addons', 'ultimate-post'); ?></h2></div> 
                 <div class="ultp-addons-items">
                     <?php
-                        $option_value = get_option('ultp_addons_option', array());
+                        $option_value = ultimate_post()->get_setting();
                         $addons_data = self::all_addons();
                         foreach ($addons_data as $key => $val) {
                             echo '<div class="ultp-addons-item ultp-admin-card">';

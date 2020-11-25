@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 get_header();
-$width = get_option( 'ultp_options' );
+$width = ultimate_post()->get_setting();
 $width = isset($width['container_width']) ? $width['container_width'] : '1140';
 ?>
 <div class="ultp-template-container" style="margin:0 auto;max-width:<?php echo $width;?>px; padding: 0 15px">

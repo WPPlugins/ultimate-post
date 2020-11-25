@@ -5,6 +5,10 @@ defined('ABSPATH') || exit;
 
 class Functions{
 
+    public function __construct(){
+        $GLOBALS['ultp_settings'] = get_option('ultp_options');
+    }
+
     public function reusable_id($post_id){
         $reusable_id = array();
         if($post_id){
@@ -19,12 +23,6 @@ class Functions{
             }
         }
         return $reusable_id;
-    }
-
-    public function plugin_compatibility(){
-        if( version_compare( ULTP_VER, '2.0.3', '>=') ){
-            $this->init_set_addon_data();
-        }
     }
     
     public function set_css_style($post_id){
@@ -65,24 +63,28 @@ class Functions{
 		}
     }
 
-    public function get_setting($key){
-        $data = get_option( 'ultp_options' );
-        if(!$data){
-            $data = $this->init_set_data();
-        }
-        if(isset($data[$key])){
-            return $data[$key];
-        }else{
-            $data = $this->init_set_data();
-            return $data[$key];
+    public function get_setting($key = ''){
+        $data = $GLOBALS['ultp_settings'];
+        if ($key != '') {
+            return isset($data[$key]) ? $data[$key] : '';
+        } else {
+            return $data;
         }
     }
-    
+
+    public function set_setting($key = '', $val = '') {
+        if($key != ''){
+            $data = $GLOBALS['ultp_settings'];
+            $data[$key] = $val;
+            update_option('ultp_options', $data);
+            $GLOBALS['ultp_settings'] = $data;
+        }
+    }
 
     public function get_image_html($url = '', $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         if( function_exists('ultimate_post_pro') ){
-            $addon_enable = get_option('ultp_addons_option');
+            $addon_enable = ultimate_post()->get_setting();
             if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
                 return '<img loading="lazy" loading="lazy" '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.$url.'"/>';    
@@ -99,7 +101,7 @@ class Functions{
     public function get_image($attach_id, $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         if( function_exists('ultimate_post_pro') ){
-            $addon_enable = get_option('ultp_addons_option');
+            $addon_enable = ultimate_post()->get_setting();
             if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
                 return '<img loading="lazy" '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
@@ -115,23 +117,28 @@ class Functions{
 
     // Init data
     public function init_set_data(){
-        $option_data = array(
-            'css_save_as' => 'wp_head',
-            'preloader_style' => 'style1',
-            'preloader_color' => '#1740f5',
-            'container_width' => '1140',
-            'editor_container' => 'full_width',
-            'hide_import_btn' => ''
+        $data = get_option( 'ultp_options', array() );
+        $init_data = array(
+            'css_save_as'       => 'wp_head',
+            'preloader_style'   => 'style1',
+            'preloader_color'   => '#1740f5',
+            'container_width'   => '1140',
+            'editor_container'  => 'full_width',
+            'hide_import_btn'   => '',
+            'ultp_templates'    => 'true',
+            'ultp_elementor'    => 'true'
         );
-        update_option('ultp_options', $option_data);
-        return $option_data;
-    }
-
-    public function init_set_addon_data(){
-        $addon_data = get_option('ultp_addons_option');
-        if(!$addon_data || !isset($addon_data['ultp_templates'])){
-            $addon_data['ultp_templates'] = true;
-            update_option('ultp_addons_option', $addon_data);
+        if (empty($data)) {
+            update_option('ultp_options', $init_data);
+            $GLOBALS['wopb_settings'] = $init_data;
+        } else {
+            foreach ($init_data as $key => $single) {
+                if (!isset($data[$key])) {
+                    $data[$key] = $single;
+                }
+            }
+            update_option('ultp_options', $data);
+            $GLOBALS['wopb_settings'] = $data;
         }
     }
 
@@ -346,7 +353,7 @@ class Functions{
     public function loading(){
         $html = '';
         $style = 'style1';
-        $option_data = get_option('ultp_options');
+        $option_data = ultimate_post()->get_setting();
 		if( isset($option_data['preloader_style']) ){
 			$style = $option_data['preloader_style'];
         }

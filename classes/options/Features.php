@@ -26,7 +26,7 @@ class Options_Features{
                             </div>
                             <div class="ultp-feature-content">
                                 <h4><?php _e('Quick Query Builder', 'ultimate-post'); ?></h4> 
-                                <div><?php _e('Using only one click you can change your query, no coding skill required. Most Comments, Most Popular, Latest Posts and much more pre-defined query.', 'ultimate-post'); ?></div>
+                                <div><?php _e('With a single click, you can change your query, no coding skill is required whatsoever. Most Comments, Most Popular, Latest Posts, and many more pre-defined queries are available for your convenience.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
                         <div class="ultp-feature-item">
@@ -35,17 +35,17 @@ class Options_Features{
                             </div> 
                             <div class="ultp-feature-content">
                                 <h4><?php _e('Starter Packs', 'ultimate-post'); ?></h4> 
-                                <div><?php _e('Starter packs and design added many more pro starter packs and design. So you don’t need any design skill. Choose then click, import done.', 'ultimate-post'); ?></div>
+                                <div><?php _e('A large number of starter packs and pre-made designs are added to our starter pack library. So, you don’t need any designing skills on your part. Simply, choose, click, and import.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
 
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready Design"> 
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready-made Designs"> 
                             </div> 
                             <div class="ultp-feature-content">
-                                <h4><?php _e('Ready Design', 'ultimate-post'); ?></h4> 
-                                <div><?php _e('Starter packs and design added many more pro starter packs and design. So you don’t need any design skill. Choose then click, import done.', 'ultimate-post'); ?></div>
+                                <h4><?php _e('Ready-made Designs', 'ultimate-post'); ?></h4> 
+                                <div><?php _e('A large number of readymade designs and pre-made layouts are added to our starter pack library. You no longer need any designing skills on your part. Simply, choose, click, and import.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
                         
@@ -55,7 +55,7 @@ class Options_Features{
                             </div>
                             <div class="ultp-feature-content"> 
                                 <h4><?php _e('Image Loading', 'ultimate-post'); ?></h4> 
-                                <div><?php _e('Image loading issue causes bad user experience from user end. To improve this experience we added an image lazy loading feature.', 'ultimate-post'); ?></div>
+                                <div><?php _e('Image loading issues result in bad user experiences for your visitors and users. To improve the user experience, we have added an image lazy loading feature. Your users need not suffer any longer.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
                     </div>
@@ -109,10 +109,10 @@ class Options_Features{
                             <tr>
                                 <td colspan="2"><?php _e('Starter Packs', 'ultimate-post');?></td>
                                 <td colspan="2">3</td>
-                                <td colspan="2">5+</td>
+                                <td colspan="2">6+</td>
                             </tr>
                             <tr>
-                                <td colspan="2"><?php _e('Readymade Block Design', 'ultimate-post');?></td>
+                                <td colspan="2"><?php _e('Ready-made Block Design', 'ultimate-post');?></td>
                                 <td colspan="2">6</td>
                                 <td colspan="2">25+</td>
                             </tr>

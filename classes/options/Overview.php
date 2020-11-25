@@ -36,17 +36,17 @@ class Options_Overview{
                             </div>
                         </div><!--/overview-->
                         
-                        <div class="wopb-admin-sidebar">
+                        <div class="ultp-admin-sidebar">
                             <div class="ultp-sidebar ultp-admin-card">
                                 <h3><?php esc_html_e('Why Upgrade to Pro', 'ultimate-post'); ?></h3>
-                                <p><?php esc_html_e('You are using lite version of Gutenberg Post Blocks. To get more awesome features to upgrade to the Pro version', 'ultimate-post'); ?></p>
+                                <p><?php esc_html_e('You are using the lite version of Gutenberg Post Blocks. To get the most amazing features and the best version of Gutenberg Post Blocks upgrade to the Pro version.', 'ultimate-post'); ?></p>
                                 <ul class="ultp-sidebar-list">
-                                    <li><?php esc_html_e('Blocks Layouts Options', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Ready Start Packs', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Advanced Quick Query Options', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Get Category Specific Color Options', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Get All Blocks with Full Control', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Fast & Priority Support', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Block Layout Options.', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Ready-made Start Packs.', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Advanced Quick Query Feature.', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Get Category Specific Color and Image Feature.', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Get All Blocks with Complete Control.', 'ultimate-post'); ?></li>
+                                    <li><?php esc_html_e('Get Fast & Quick Support.', 'ultimate-post'); ?></li>
                                 </ul>
                                 <a href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium" target="_blank" class="ultp-btn ultp-btn-primary ultp-btn-pro"><?php esc_html_e('Upgrade Pro  ➤', 'ultimate-post'); ?></a>
                             </div>
@@ -57,19 +57,19 @@ class Options_Overview{
                 <div class="ultp-content-wrap">
                     <div class="ultp-promo-items">
                         <div class="ultp-promo-item ultp-admin-card">
-                            <h4><?php _e('Advacned <strong>Query</strong> Builder', 'ultimate-post'); ?></h4> 
+                            <h4><?php _e('Advanced <strong>Query</strong> Builder', 'ultimate-post'); ?></h4> 
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
-                            <h4><?php _e('<strong>Ajax</strong> Powered Post Filter', 'ultimate-post'); ?></h4> 
+                            <h4><?php _e('<strong>AJAX</strong> Powered Post Filter', 'ultimate-post'); ?></h4> 
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
                             <h4><?php _e('Quick <strong>Query</strong> Builder', 'ultimate-post'); ?></h4> 
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
-                            <h4><?php _e('Ready <strong>Starter</strong> Packs', 'ultimate-post'); ?></h4> 
+                            <h4><?php _e('Ready-made <strong>Starter</strong> Packs', 'ultimate-post'); ?></h4> 
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
-                            <h4><?php _e('Premade <strong>Block</strong> Design', 'ultimate-post'); ?></h4> 
+                            <h4><?php _e('Premade <strong>Block</strong> Designs', 'ultimate-post'); ?></h4> 
                         </div>
                     </div>
                 </div><!--/Promo-->
@@ -81,7 +81,7 @@ class Options_Overview{
                         </div>
                         <div class="ultp-featured-content">     
                             <h4><?php _e('Design Library', 'ultimate-post'); ?></h4> 
-                            <p><?php _e('Gutenberg Post Blocks comes with a rich and beautiful readymade starter pack and design library. It helps you to create a beautiful site without design knowledge.', 'ultimate-post'); ?></p>       
+                            <p><?php _e('Gutenberg Post Blocks comes with a rich and beautiful ready-made starter pack and design library. It helps you create a beautiful website without the knowledge of web design.', 'ultimate-post'); ?></p>       
                             <a class="ultp-btn ultp-btn-primary" target="_blank" href="https://ultp.wpxpo.com/starter-packs/"><?php _e('Explore Details', 'ultimate-post'); ?></a>
                         </div>
                     </div>
@@ -97,7 +97,7 @@ class Options_Overview{
                                 </div>
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('AJAX Powered Post Filter', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Category filter is the best element to show many contents in a small place. By clicking category users can easily read their interesting content.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('A category or tag filter is the best tool to show several contents in a small place. By clicking on category or tag users can easily read the content they are interested in.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>
                             <div class="ultp-feature-item"> 
@@ -106,7 +106,7 @@ class Options_Overview{
                                 </div>   
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Advacned Pagination Options', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Gutenberg Post Blocks comes with the AJAX powered Pagination system, that’s why content is loaded without a total page reload.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('Gutenberg Post Blocks comes with an AJAX-powered Pagination system, that’s why content is loaded without reloading the whole page.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>
                             <div class="ultp-feature-item">    
@@ -115,7 +115,7 @@ class Options_Overview{
                                 </div>
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Awesome Typography Control', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Typography is one of the major concerns for readability. Gutenberg Post Blocks merges all the Google free fonts in one place.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('Typography is one of the major concerns for readability. Gutenberg Post Blocks accumulates all the Google free fonts in one place for your convenience.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>
                             <div class="ultp-feature-item"> 
@@ -124,7 +124,7 @@ class Options_Overview{
                                 </div>   
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Dynamic Post Slider', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Post Slider is now easier to build using post slider blocks. It is fully dynamic and can apply any custom query to display the post.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('Post Sliders are now easier to build using our post slider blocks. It is fully dynamic and can be used with any custom query to display your posts.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>  
                         </div>
