@@ -11,10 +11,10 @@ class Notice {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-free-nonce')) {
 			return ;
         }
-        set_transient( 'ultp_get_pro_notice_v6', 'off', 2592000 ); // 30 days notice
+        set_transient( 'ultp_get_pro_notice_v7', 'off', 2592000 ); // 30 days notice
 	}
 	public function ultp_installation_notice_callback() {
-		if (get_transient('ultp_get_pro_notice_v6') != 'off' && (!defined('ULTP_PRO_VER'))) {
+		if (get_transient('ultp_get_pro_notice_v7') != 'off' && (!defined('ULTP_PRO_VER'))) {
 			$this->ultp_notice_css();
 			$this->ultp_notice_js();
 			?>

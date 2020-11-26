@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -170,6 +170,10 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 2.1.1 - 26 November 2020 =
+* Fix: Import Button Issue
+* Fix: String Translation Issue
 
 = 2.1.1 - 25 November 2020 =
 * New: Plugins Speed Optimize

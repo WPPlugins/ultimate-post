@@ -13,60 +13,60 @@ class Options_Features{
      */
     public static function create_admin_page() { ?>
         <div class="ultp-option-body">
-            
+
             <?php require_once ULTP_PATH . 'classes/options/Heading.php'; ?>
 
             <div class="ultp-content-wrap">
                 <div class="ultp-features ultp-admin-card">
-                    <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Pro Features', 'ultimate-post'); ?></h2></div> 
-                    <div class="ultp-feature-items"> 
+                    <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Pro Features', 'ultimate-post'); ?></h2></div>
+                    <div class="ultp-feature-items">
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f1.png'; ?>" alt="Filter Category">    
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f1.png'; ?>" alt="Filter Category">
                             </div>
                             <div class="ultp-feature-content">
-                                <h4><?php _e('Quick Query Builder', 'ultimate-post'); ?></h4> 
+                                <h4><?php _e('Quick Query Builder', 'ultimate-post'); ?></h4>
                                 <div><?php _e('With a single click, you can change your query, no coding skill is required whatsoever. Most Comments, Most Popular, Latest Posts, and many more pre-defined queries are available for your convenience.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f2.png'; ?>" alt="Starter Packs"> 
-                            </div> 
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f2.png'; ?>" alt="Starter Packs">
+                            </div>
                             <div class="ultp-feature-content">
-                                <h4><?php _e('Starter Packs', 'ultimate-post'); ?></h4> 
+                                <h4><?php _e('Starter Packs', 'ultimate-post'); ?></h4>
                                 <div><?php _e('A large number of starter packs and pre-made designs are added to our starter pack library. So, you don’t need any designing skills on your part. Simply, choose, click, and import.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
 
                         <div class="ultp-feature-item">
                             <div class="ultp-feature-image">
-                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready-made Designs"> 
-                            </div> 
+                                <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f3.png'; ?>" alt="Ready-made Designs">
+                            </div>
                             <div class="ultp-feature-content">
-                                <h4><?php _e('Ready-made Designs', 'ultimate-post'); ?></h4> 
+                                <h4><?php _e('Ready-made Designs', 'ultimate-post'); ?></h4>
                                 <div><?php _e('A large number of readymade designs and pre-made layouts are added to our starter pack library. You no longer need any designing skills on your part. Simply, choose, click, and import.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
-                        
-                        <div class="ultp-feature-item"> 
-                            <div class="ultp-feature-image"> 
+
+                        <div class="ultp-feature-item">
+                            <div class="ultp-feature-image">
                                 <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/admin/pro-f4.png'; ?>" alt="Filter Category">
                             </div>
-                            <div class="ultp-feature-content"> 
-                                <h4><?php _e('Image Loading', 'ultimate-post'); ?></h4> 
+                            <div class="ultp-feature-content">
+                                <h4><?php _e('Image Loading', 'ultimate-post'); ?></h4>
                                 <div><?php _e('Image loading issues result in bad user experiences for your visitors and users. To improve the user experience, we have added an image lazy loading feature. Your users need not suffer any longer.', 'ultimate-post'); ?></div>
                             </div>
                         </div>
                     </div>
                     <div class="ultp-text-center">
                         <a class="ultp-btn ultp-btn-primary" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/all-features/?utm_campaign=go_premium"><?php esc_html_e('More Features', 'ultimate-post'); ?></a>
-                    </div> 
+                    </div>
                 </div>
             </div><!--/features-->
 
             <div class="ultp-content-wrap ultp-testimonial">
-                <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Reviews & Testimonials', 'ultimate-post'); ?></h2></div> 
+                <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Reviews & Testimonials', 'ultimate-post'); ?></h2></div>
                 <div class="ultp-testimonial-items">
                     <div class="ultp-testimonial-item">
                         <div class="ultp-admin-card">
@@ -96,7 +96,7 @@ class Options_Features{
             </div><!--/testimonials-->
 
             <div class="ultp-content-wrap ultp-compare-table">
-                <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Free Vs Pro Comparison', 'ultimate-post'); ?></h2></div> 
+                <div class="ultp-text-center"><h2 class="ultp-admin-title"><?php _e('Free Vs Pro Comparison', 'ultimate-post'); ?></h2></div>
                 <div class="ultp-compare-table-content">
                     <table>
                         <tbody>
@@ -117,7 +117,7 @@ class Options_Features{
                                 <td colspan="2">25+</td>
                             </tr>
                             <tr>
-                                <td colspan="2"><?php _e('Advacned Quick Query', 'ultimate-post');?></td>
+                                <td colspan="2"><?php _e('Advanced Quick Query', 'ultimate-post');?></td>
                                 <td colspan="2"><i class="dashicons dashicons-no-alt"></i></td>
                                 <td colspan="2"><i class="dashicons dashicons-yes"></i></td>
                             </tr>

@@ -359,7 +359,7 @@ msgid "Readymade Block Design"
 msgstr ""
 
 #: classes/options/Features.php:120
-msgid "Advacned Quick Query"
+msgid "Advanced Quick Query"
 msgstr ""
 
 #: classes/options/Features.php:130
@@ -498,7 +498,7 @@ msgid "Upgrade Pro  ➤"
 msgstr ""
 
 #: classes/options/Overview.php:60
-msgid "Advacned <strong>Query</strong> Builder"
+msgid "Advanced <strong>Query</strong> Builder"
 msgstr ""
 
 #: classes/options/Overview.php:63
@@ -543,7 +543,7 @@ msgid ""
 msgstr ""
 
 #: classes/options/Overview.php:108
-msgid "Advacned Pagination Options"
+msgid "Advanced Pagination Options"
 msgstr ""
 
 #: classes/options/Overview.php:109

@@ -11,19 +11,19 @@
     });
 
     if($('body').hasClass('block-editor-page')){
-        $('body').addClass('ultp-editor-'+ultp_option.width);
+        $('body').addClass('ultp-editor-'+ultp_option_panel.width);
     }
 
     $(document).on('click', '.ultp-addons-enable', function(e){
         const that = this
         $.ajax({
-            url: ultp_option.ajax,
+            url: ultp_option_panel.ajax,
             type: 'POST',
             data: {
                 action: 'ultp_addon', 
                 addon: $(that).data('addon'),
                 value: this.checked,
-                wpnonce: ultp_option.security
+                wpnonce: ultp_option_panel.security
             },
             success: function(data) {
                 if( $(that).data('addon') == 'ultp_templates' ) {

@@ -54,7 +54,7 @@
         const post_ID = (parents.parents('.ultp-shortcode').length != 0) ? parents.parents('.ultp-shortcode').data('postid') : parents.data('postid');
 
 		$.ajax({
-			url: ultp_data.ajax,
+			url: ultp_data_frontend.ajax,
             type: 'POST',
             data: {
                 action: 'ultp_next_prev', 
@@ -62,7 +62,7 @@
                 blockId: parents.data('blockid'),
                 postId: post_ID,
                 blockName: parents.data('blockname'),
-                wpnonce: ultp_data.security
+                wpnonce: ultp_data_frontend.security
             },
             beforeSend: function(){
                 parents.closest('.ultp-block-wrapper').addClass('ultp-loading-active')
@@ -108,7 +108,7 @@
         const post_ID = (that.parents('.ultp-shortcode').length != 0) ? that.parents('.ultp-shortcode').data('postid') : that.data('postid');
 
         $.ajax({
-            url: ultp_data.ajax,
+            url: ultp_data_frontend.ajax,
             type: 'POST',
             data: {
                 action: 'ultp_next_prev', 
@@ -116,7 +116,7 @@
                 blockId: that.data('blockid'),
                 postId: post_ID,
                 blockName: that.data('blockname'),
-                wpnonce: ultp_data.security
+                wpnonce: ultp_data_frontend.security
             },
             beforeSend: function() {
                 parents.addClass('ultp-loading-active');
@@ -153,7 +153,7 @@
             const post_ID = (parents.parents('.ultp-shortcode').length != 0) ? parents.parents('.ultp-shortcode').data('postid') : parents.data('postid');
 
             $.ajax({
-                url: ultp_data.ajax,
+                url: ultp_data_frontend.ajax,
                 type: 'POST',
                 data: {
                     action: 'ultp_filter', 
@@ -162,7 +162,7 @@
                     blockId: parents.data('blockid'),
                     postId: post_ID,
                     blockName: parents.data('blockname'),
-                    wpnonce: ultp_data.security
+                    wpnonce: ultp_data_frontend.security
                 },
                 beforeSend: function() {
                     wrap.addClass('ultp-loading-active');
@@ -263,7 +263,7 @@
 
         if(pageNum){
             $.ajax({
-                url: ultp_data.ajax,
+                url: ultp_data_frontend.ajax,
                 type: 'POST',
                 data: {
                     action: 'ultp_pagination', 
@@ -271,7 +271,7 @@
                     blockId: parents.data('blockid'),
                     postId: post_ID,
                     blockName: parents.data('blockname'),
-                    wpnonce: ultp_data.security
+                    wpnonce: ultp_data_frontend.security
                 },
                 beforeSend: function() {
                     wrap.addClass('ultp-loading-active');

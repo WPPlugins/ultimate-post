@@ -42,7 +42,7 @@ class Initialization{
         wp_enqueue_script('wp-color-picker');
         wp_enqueue_script('ultp-option-script', ULTP_URL.'assets/js/ultp-option.js', array('jquery'), ULTP_VER, true);
         wp_enqueue_style('ultp-option-style', ULTP_URL.'assets/css/ultp-option.css', array(), ULTP_VER);
-        wp_localize_script('ultp-option-script', 'ultp_option', array(
+        wp_localize_script('ultp-option-script', 'ultp_option_panel', array(
             'width' => ultimate_post()->get_setting('editor_container'),
             'security' => wp_create_nonce('ultp-nonce'),
             'ajax' => admin_url('admin-ajax.php')
@@ -58,7 +58,7 @@ class Initialization{
         wp_enqueue_script('ultp-flexmenu-script', ULTP_URL.'assets/js/flexmenu.js', array('jquery'), ULTP_VER, true);
         wp_enqueue_script('ultp-slick-script', ULTP_URL.'assets/js/slick.min.js', array('jquery'), ULTP_VER, true);
         wp_enqueue_script('ultp-script', ULTP_URL.'assets/js/ultp.js', array('jquery','ultp-flexmenu-script'), ULTP_VER, true);
-        wp_localize_script('ultp-script', 'ultp_data', array(
+        wp_localize_script('ultp-script', 'ultp_data_frontend', array(
             'url' => ULTP_URL,
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('ultp-nonce')
