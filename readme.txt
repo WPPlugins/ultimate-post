@@ -1,10 +1,10 @@
 ===  Gutenberg Post Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
-Requires at least: 5.0    
+Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post 
 [youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
 ### 🔥 Live Editable Gutenberg Blocks
-Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
+Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs.
 
 ### What you can be made using this plugin?
 * News
@@ -33,7 +33,7 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 
 ### Gutenberg Post Blocks Key Feature
 
-These Gutenberg post blocks come with a lot of key features. 
+These Gutenberg post blocks come with a lot of key features.
 
 * Category and Tag Filter in Blocks
 * Get Category Specific Color Options [PRO]
@@ -56,17 +56,17 @@ These Gutenberg post blocks come with a lot of key features.
 * Advanced Typography Control in Blocks
 * Animation Support in Blocks
 * Custom CSS Option in Every Blocks
-* Section Title with a lot of preset design 
+* Section Title with a lot of preset design
 * Gutenberg Post Blocks Compatible Within Shortcode
 
 ### 🏆 Shortcode Support
 Now you can convert any blocks into a shortcode. So you can use any blocks inside a page builder like Divi Builder, Beaver Builder, Visual Composer, Elementor, Themify Builder, etc. via shortcode.
 
 ### 🏆 Gutenberg Post Blocks and Elementor Integration
-Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.  
+Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.
 
 ### 🏆 Post Slider Blocks
-Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
+Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design.
 
 ### 🏆 Premade Design Library
 Build your News, Magazine, and Blog website within a few minutes using our premade Starter packs and Blocks design.
@@ -74,7 +74,7 @@ Build your News, Magazine, and Blog website within a few minutes using our prema
 [youtube https://www.youtube.com/watch?v=S0kU_FSa2wc]
 
 ### 🏆 Advanced Query Builder
-Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code. 
+Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code.
 
 [youtube https://www.youtube.com/watch?v=lvRO359JuPw]
 
@@ -119,7 +119,7 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Block
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser.
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
 2. In the search field type Gutenberg Post Blocks” and press enter.
@@ -145,7 +145,7 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 
 = Is this a Gutenberg Blocks plugin? =
 
-Yes, but it is a Gutenberg Post Block plugin.  It displays the dynamic post on your page. 
+Yes, but it is a Gutenberg Post Block plugin.  It displays the dynamic post on your page.
 
 = Where can I request new features? =
 
@@ -171,7 +171,11 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
-= 2.1.1 - 26 November 2020 =
+= 2.1.3 - 05 December 2020 =
+* Update: Removed Banner From Dashboard
+* Fix: All Known Issue
+
+= 2.1.2 - 26 November 2020 =
 * Fix: Import Button Issue
 * Fix: String Translation Issue
 
@@ -338,7 +342,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * New: Added New Layout Named (Fashion)
 * Update: Update Import Layout Popup
 * Fix: Navigation Color Issue Fixed
-* Fix: Font Typography Default Issue Fixed 
+* Fix: Font Typography Default Issue Fixed
 * Fix: Pagination Color Issue Fixed
 
 = 1.1.2 - 4 Mar 2020 =
@@ -346,7 +350,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * New: Custom Post Type Added in Query
 * New: Post List 2 Inner Content View Style Added
 * New: Post List 3 inner Content View Style Added
-* Fix: Pagination Hover on Mobile Device Issue Fixed 
+* Fix: Pagination Hover on Mobile Device Issue Fixed
 * Fix: Post List 3 Number of Post in Query Save Issue Fixed
 * Fix: Slick Theme CSS issue Fixed
 
@@ -372,7 +376,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: Fixed Dynamic Post Slider Height Issue
 * Fix: Fixed Pagination Issue
 * Fix: Fixed Post Grid 2 click Issue
-* Fix: Fixed Load More Issue 
+* Fix: Fixed Load More Issue
 * Fix: Fixed Title Issue
 
 
@@ -380,7 +384,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 * New: Added Full Excerpt Setting in Post List 1
 * New: Added Full Excerpt Setting in Post List 2
-* New: Added Full Excerpt Setting in Post List 3 
+* New: Added Full Excerpt Setting in Post List 3
 * New: Added Full Excerpt Setting in Post List 4
 
 = 1.0.5 - 03 Jan 2020 =

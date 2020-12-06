@@ -77,13 +77,13 @@ class Initialization{
         $this->register_scripts_common();
         wp_enqueue_script('ultp-blocks-editor-script', ULTP_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), ULTP_VER, true);
         wp_enqueue_style('ultp-blocks-editor-css', ULTP_URL.'assets/css/blocks.editor.css', array(), ULTP_VER);
-        if(is_rtl()){ 
-            wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER); 
+        if(is_rtl()){
+            wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER);
         }
-        
+
         $import = '';
         $options = ultimate_post()->get_setting();
-        
+
         if (isset($options['hide_import_btn'])) {
             if ($options['hide_import_btn']=='yes') {
                 $import = 'yes';
@@ -166,11 +166,11 @@ class Initialization{
     public function register_category_callback( $categories, $post ) {
         return array_merge(
             array(
-                array( 
-                    'slug' => 'ultimate-post', 
-                    'title' => __( 'Gutenberg Post Blocks', 'ultimate-post' ) 
+                array(
+                    'slug' => 'ultimate-post',
+                    'title' => __( 'Gutenberg Post Blocks', 'ultimate-post' )
                 )
-            ), $categories 
+            ), $categories
         );
     }
 
@@ -232,7 +232,7 @@ class Initialization{
         $blockName  = str_replace('_','/', $blockRaw);
 
         if( $paged && $blockId && $postId && $blockName ) {
-            $post = get_post($postId); 
+            $post = get_post($postId);
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
                 $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
@@ -272,7 +272,7 @@ class Initialization{
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
             return ;
         }
-     
+
         $taxtype    = sanitize_text_field($_POST['taxtype']);
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
@@ -281,7 +281,7 @@ class Initialization{
         $blockName  = str_replace('_','/', $blockRaw);
 
         if( $taxtype ) {
-            $post = get_post($postId); 
+            $post = get_post($postId);
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
                 $this->filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
@@ -301,7 +301,7 @@ class Initialization{
         $blockName  = str_replace('_','/', $blockRaw);
 
         if($paged) {
-            $post = get_post($postId); 
+            $post = get_post($postId);
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
                 $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
