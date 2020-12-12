@@ -8,35 +8,35 @@ add_action( 'rest_api_init', 'ultp_register_route' );
 function ultp_register_route() {
     register_rest_route( 'ultp', 'posts', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('post_type', 'taxonomy', 'include', 'exclude', 'order', 'orderby', 'count', 'size', 'tag', 'cat', 'meta_key', 'queryQuick', 'wpnonce'),
+            'args' => array('post_type' => [], 'taxonomy' => [], 'include' => [], 'exclude' => [], 'order' => [], 'orderby' => [], 'count' => [], 'size' => [], 'tag' => [], 'cat' => [], 'meta_key' => [], 'queryQuick' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_post_data',
             'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'taxonomy', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('taxonomy', 'wpnonce'),
+            'args' => array('taxonomy' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_taxonomy_data',
             'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'imagesize', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('taxonomy', 'wpnonce'),
+            'args' => array('taxonomy' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_imagesize_data',
             'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'posttype', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('wpnonce'),
+            'args' => array('wpnonce' => []),
             'callback' => 'ultp_route_posttype_data',
             'permission_callback' => '__return_true'
         )
     );
     register_rest_route( 'ultp', 'tax_info', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('taxonomy', 'wpnonce'),
+            'args' => array('taxonomy' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_taxonomy_info_data',
             'permission_callback' => '__return_true'
         )

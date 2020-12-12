@@ -5,19 +5,28 @@ defined('ABSPATH') || exit;
 
 class Options_Settings{
     public function __construct() {
-        add_submenu_page('ultp-settings', 'Settings', 'Settings', 'manage_options', 'ultp-option-settings', array( self::class, 'create_admin_page'), 15);
+        add_submenu_page('ultp-settings', 'Settings', 'Settings', 'manage_options', 'ultp-option-settings', array( $this, 'create_admin_page'), 15);
+        add_action( 'admin_init', array( $this, 'register_settings' ) );
+    }
+
+    public function register_settings() {
+        register_setting( 'ultp_options', 'ultp_options', array( $this, 'sanitize' ) );
     }
 
     /**
      * Sanitization callback
      */
-    public static function sanitize( $options ) {
+    public function sanitize( $options ) {
         if ($options) {
-            $settings = self::get_option_settings();
+            $settings = $this->get_option_settings();
             foreach ($settings as $key => $setting) {
                 if (!empty($key)) {
                     $options[$key] = isset($options[$key]) ? sanitize_text_field($options[$key]) : '';
                 }
+            }
+            $default = ultimate_post()->get_setting();
+            if(!empty($default)){
+                $options = array_merge($default, $options);
             }
         }
         return $options;
@@ -26,7 +35,7 @@ class Options_Settings{
     /**
      * Settings Field Return
      */
-    public static function get_option_settings(){
+    public function get_option_settings(){
         return apply_filters('ultp_settings', array(
             'css_save_as' => array(
                 'type' => 'select',
@@ -77,7 +86,7 @@ class Options_Settings{
     /**
      * Changelog Data
      */
-    public static function get_changelog_data() {
+    public function get_changelog_data() {
         $html = '';
         $resource_data = file_get_contents(ULTP_PATH.'/readme.txt', "r");
         $data = array();
@@ -137,10 +146,10 @@ class Options_Settings{
     /**
      * Settings page output
      */
-    public static function get_settings_data() {
+    public function get_settings_data() {
         $html = '';
         $option_data = ultimate_post()->get_setting();
-        $data = self::get_option_settings();
+        $data = $this->get_option_settings();
         $html .= '<div class="ultp-settings">';
             $html .= '<input type="hidden" name="option_page" value="ultp_options" />';
             $html .= '<input type="hidden" name="action" value="update" />';
@@ -208,7 +217,7 @@ class Options_Settings{
     /**
      * Settings page output
      */
-    public static function create_admin_page() { ?>
+    public function create_admin_page() { ?>
         <div class="ultp-option-body">
         
             <?php require_once ULTP_PATH . 'classes/options/Heading.php'; ?>
@@ -222,11 +231,11 @@ class Options_Settings{
                 <div class="ultp-content-wrap">
                     <div class="ultp-tab-content<?php if($section == 'settings'){ echo ' active'; } ?>"><!-- #Settings Content -->
                         <div class="ultp-overview"><!-- #Settings Content --> 
-                            <?php self::get_settings_data(); ?>
+                            <?php $this->get_settings_data(); ?>
                         </div>
                     </div>
                     <div class="ultp-tab-content<?php if($section == 'changelog'){ echo ' active'; } ?>"><!-- #Changelog Content -->
-                        <?php self::get_changelog_data(); ?>
+                        <?php $this->get_changelog_data(); ?>
                     </div>
                 </div>
             </div>

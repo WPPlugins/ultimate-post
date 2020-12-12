@@ -2266,8 +2266,8 @@ class Post_Grid_1{
     public function content($attr, $noAjax) {
 
         if(!$noAjax){
-            $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-            $attr['paged'] = $paged;
+            $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
+            $attr['paged'] = $paged ? $paged : 1;
         }
 
         $block_name = 'post-grid-1';

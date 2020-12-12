@@ -256,7 +256,8 @@ class Functions{
     public function pagination($pages = '', $paginationNav, $range = 1) {
         $html = '';
         $showitems = 3;
-        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+        $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
+        $paged = $paged ? $paged : 1;
         if($pages == '') {
             global $wp_query;
             $pages = $wp_query->max_num_pages;

@@ -6,9 +6,7 @@ defined('ABSPATH') || exit;
 class Options{
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'menu_page_callback' ) );
-        add_action( 'admin_init', array( $this, 'register_settings' ) );
         add_action( 'in_admin_header', array($this, 'remove_all_notices') );
-        
         add_filter( 'plugin_row_meta', array( $this, 'plugin_settings_meta' ), 10, 2 );
         add_filter( 'plugin_action_links_'.ULTP_BASE, array( $this, 'plugin_action_links_callback' ) );
     }
@@ -74,13 +72,6 @@ class Options{
             remove_all_actions( 'admin_notices' );
             remove_all_actions( 'all_admin_notices' );
         }
-    }
-
-    /**
-     * Register a setting and its sanitization callback.
-     */
-    public static function register_settings() {
-        register_setting( 'ultp_options', 'ultp_options', array( self::class, 'sanitize' ) );
     }
 }
 
