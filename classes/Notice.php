@@ -11,10 +11,10 @@ class Notice {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-free-nonce')) {
 			return ;
         }
-        set_transient( 'ultp_get_pro_notice_v9', 'off', 2592000 ); // 30 days notice
+        set_transient( 'ultp_get_pro_notice_v10', 'off', 2592000 ); // 30 days notice
 	}
 	public function ultp_installation_notice_callback() {
-		if (get_transient('ultp_get_pro_notice_v9') != 'off' && (!defined('ULTP_PRO_VER'))) {
+		if (get_transient('ultp_get_pro_notice_v10') != 'off' && (!defined('ULTP_PRO_VER'))) {
 			$this->ultp_notice_css();
 			$this->ultp_notice_js();
 			?>
@@ -24,7 +24,7 @@ class Notice {
 					<a style="line-height: 0;" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium"><img src="<?php //echo ULTP_URL.'assets/img/banner.jpg'; ?>" alt="Offer" /></a>
 				    -->
                     <a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('ultp-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-dismiss"></span></a>
-                    <div><?php _e('Want to help make <b>Gutenberg Post Blocks</b> even more awesome? You can get up to <b style="color:#e5561e;">40% Discount coupon</b> for all premium features.', 'ultimate-post'); ?></div>
+                    <div><?php _e('Want to help make <b>Gutenberg Post Blocks</b> even more awesome? You can get up to <b style="color:#e5561e;">40% Discount</b> for all premium features.', 'ultimate-post'); ?></div>
                     <a class="button button-primary button-hero ultp-btn-notice-pro" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium"><span class="dashicons dashicons-image-rotate"></span><?php _e('Get Now', 'ultimate-post'); ?></a>
 
                 </div>
