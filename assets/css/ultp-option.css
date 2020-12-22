@@ -1,8 +1,4 @@
 /* ----Common--- */
-#wpbody-content, #wpwrap{
-    background-color: #f2f2f2;
-    -webkit-font-smoothing: subpixel-antialiased;
-}
 .ultp-option-body {
     position: relative;
     font-size: 15px;
@@ -772,4 +768,7 @@ input:checked + .ultp-slider:before {
 }
 .ultp-dashboard-upgrade{
     color: #adff2f;
+}
+.interface-interface-skeleton__editor {
+	overflow-y: hidden
 }

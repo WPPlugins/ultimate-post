@@ -240,11 +240,7 @@ class Initialization{
                 if($value['attrs']['blockId'] == $blockId) {
                     $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
                     if($taxonomy) {
-                        if($taxtype == 'category'){
-                            $value['attrs']['queryCat'] = json_encode(array($taxonomy));
-                        }elseif($taxtype == 'post_tag'){
-                            $value['attrs']['queryTag'] = json_encode(array($taxonomy));
-                        }
+                        $value['attrs']['queryTaxValue'] = json_encode(array($taxonomy));
                         $value['attrs']['queryTax'] = $taxtype;
                     }
                     if(isset($value['attrs']['queryNumber'])){

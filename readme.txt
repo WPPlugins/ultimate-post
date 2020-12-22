@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.1.5
+Stable tag: 2.2.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -170,6 +170,16 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+
+= 2.2.0 - 22 December 2020 =
+* New: Custom Taxonomy Query Support Added
+* New: Custom Taxonomy Query Filter Support Added
+* Fix: Dashboard background color issue
+* Fix: Backend Editor Category color issue
+* Fix: Pagination Background Hover color issue
+* Fix: Slider JS Warning issue
+* Fix: Slider Full Width issue
 
 = 2.1.5 - 16 December 2020 =
 * Fix: Import Block Library Button Issue

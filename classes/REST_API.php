@@ -15,7 +15,7 @@ function ultp_register_route() {
     );
     register_rest_route( 'ultp', 'taxonomy', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('taxonomy' => [], 'wpnonce' => []),
+            'args' => array('wpnonce' => []),
             'callback' => 'ultp_route_taxonomy_data',
             'permission_callback' => '__return_true'
         )
@@ -34,7 +34,7 @@ function ultp_register_route() {
             'permission_callback' => '__return_true'
         )
     );
-    register_rest_route( 'ultp', 'tax_info', array(
+    register_rest_route( 'ultp', 'specific_taxonomy', array(
             'methods' => WP_REST_Server::READABLE,
             'args' => array('taxonomy' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_taxonomy_info_data',
@@ -186,26 +186,35 @@ function ultp_route_taxonomy_data($prams) {
     if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce')){
         return rest_ensure_response([]);
     }
-    return rest_ensure_response(ultimate_post()->taxonomy($prams['taxonomy']));
+    
+    $all_post_type = ultimate_post()->get_post_type();
+    $data = array();
+    foreach ($all_post_type as $post_type_slug => $post_type ) {
+        $data_term = array();
+        $taxonomies = get_object_taxonomies($post_type_slug);
+        foreach ($taxonomies as $key => $taxonomy_slug) {
+            $taxonomy_value = get_terms(array(
+                'taxonomy' => $taxonomy_slug,
+                'hide_empty' => false
+            ));
+            if (!is_wp_error($taxonomy_value)) {
+                $data_tax = array();
+                foreach ($taxonomy_value as $k => $taxonomy) {
+                    $data_tax[$taxonomy->slug] = $taxonomy->name;
+                }
+                $data_term[$taxonomy_slug] = $data_tax;
+            }
+        }
+        $data[$post_type_slug] = $data_term;
+    }
+    return rest_ensure_response($data);
+    // return rest_ensure_response(ultimate_post()->taxonomy($prams['taxonomy']));
 }
 
 function ultp_route_taxonomy_info_data($prams) {
-    if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce')){
+    if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce')) {
         return rest_ensure_response([]);
     }
-
-    $data = array();
-    $terms = get_terms( $prams, array(
-        'hide_empty' => true,
-    ));
-    if( !empty($terms) ){
-        foreach ($terms as $val) {
-            $data['name'] = $val->name;
-            $data['count'] = $val->count;
-            $data['url'] = get_term_link($val->term_id);
-            $data['color'] = get_term_meta($val->term_id, '_background', true);
-        }
-    }
-
-    return rest_ensure_response($data);
+    
+    return rest_ensure_response(ultimate_post()->taxonomy($prams['taxonomy']));
 }

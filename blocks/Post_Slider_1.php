@@ -35,23 +35,22 @@ class Post_Slider_1{
                 'type' => 'string',
                 'default' => 'category'
             ],
-            'queryCat' => [
+            'queryTaxValue' => [
                 'type' => 'string',
                 'default' => '[]',
                 'style' => [
                     (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'category']]
+                        'depends' => [(object)['key' => 'queryTax','condition' => '!=','value' => '']]
                     ],
                 ],
             ],
-            'queryTag' => [
+            'queryCat' => [ // for compatibility
                 'type' => 'string',
-                'default' => '[]',
-                'style' => [
-                    (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'post_tag']]
-                    ],
-                ],
+                'default' => '[]'
+            ],
+            'queryTag' => [ // for compatibility
+                'type' => 'string',
+                'default' => '[]'
             ],
             'queryOrderBy' => [
                 'type' => 'string',
@@ -1458,7 +1457,7 @@ class Post_Slider_1{
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
                             (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-category-grid a { color:{{catColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-category-grid a { color:{{catColor}}; }'
                     ],
                 ],
             ],

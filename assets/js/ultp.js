@@ -302,7 +302,7 @@
     $('.wp-block-ultimate-post-post-slider-1').each(function () {
         const sectionId = '#' + $(this).attr('id');
         const selector = $(sectionId).find('.ultp-block-items-wrap');
-        selector.slick({
+        selector.not('.slick-initialized').slick({
             arrows: true,
             dots: selector.data('dots') ? true : false,
             infinite: true,

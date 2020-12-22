@@ -38,9 +38,10 @@ class Options_Overview{
                         
                         <div class="ultp-admin-sidebar">
                             <div class="ultp-sidebar ultp-admin-card">
-                                <h3><?php esc_html_e('Why Upgrade to Pro', 'ultimate-post'); ?></h3>
-                                <p><?php esc_html_e('You are using the lite version of Gutenberg Post Blocks. To get the most amazing features and the best version of Gutenberg Post Blocks upgrade to the Pro version.', 'ultimate-post'); ?></p>
+                                <h3><?php esc_html_e('Plugins Feature', 'ultimate-post'); ?></h3>
+                                <p><?php esc_html_e('Gutenberg Post Block plugin helps to create beautiful post grid, post listing, dynamic post slider and post carousel within a few seconds.', 'ultimate-post'); ?></p>
                                 <ul class="ultp-sidebar-list">
+                                    <li><?php esc_html_e('Custom Taxonomy Support.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Block Layout Options.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Ready-made Start Packs.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Advanced Quick Query Feature.', 'ultimate-post'); ?></li>
@@ -48,7 +49,9 @@ class Options_Overview{
                                     <li><?php esc_html_e('Get All Blocks with Complete Control.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Get Fast & Quick Support.', 'ultimate-post'); ?></li>
                                 </ul>
-                                <a href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium" target="_blank" class="ultp-btn ultp-btn-primary ultp-btn-pro"><?php esc_html_e('Upgrade Pro  ➤', 'ultimate-post'); ?></a>
+                                <?php if(!function_exists('ultimate_post_pro')) { ?>
+                                    <a href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium" target="_blank" class="ultp-btn ultp-btn-primary ultp-btn-pro"><?php esc_html_e('Upgrade Pro  ➤', 'ultimate-post'); ?></a>
+                                <?php } ?>
                             </div>
                         </div><!--/sidebar-->
                     </div>

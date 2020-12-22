@@ -33,23 +33,22 @@ class Taxonomy{
                 'type' => 'string',
                 'default' => 'category'
             ],
-            'queryCat' => [
+            'queryTaxValue' => [
                 'type' => 'string',
                 'default' => '[]',
                 'style' => [
                     (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'category']]
+                        'depends' => [(object)['key' => 'queryTax','condition' => '!=','value' => '']]
                     ],
                 ],
             ],
-            'queryTag' => [
+            'queryCat' => [ // for compatibility
                 'type' => 'string',
-                'default' => '[]',
-                'style' => [
-                    (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'post_tag']]
-                    ],
-                ],
+                'default' => '[]'
+            ],
+            'queryTag' => [ // for compatibility
+                'type' => 'string',
+                'default' => '[]'
             ],
             'queryOrderBy' => [
                 'type' => 'string',
@@ -1554,23 +1553,22 @@ class Taxonomy{
                 'type' => 'string',
                 'default' => 'all'
             ],
-            'filterCat' => [
+            'filterValue' => [
                 'type' => 'string',
                 'default' => '[]',
                 'style' => [
                     (object)[
-                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'category']]
+                        'depends' => [(object)['key' => 'filterType','condition' => '!=','value' => '']]
                     ],
                 ],
             ],
-            'filterTag' => [
+            'filterCat' => [ // for compatibility
                 'type' => 'string',
-                'default' => '[]',
-                'style' => [
-                    (object)[
-                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'post_tag']]
-                    ],
-                ],
+                'default' => '[]'
+            ],
+            'filterTag' => [ // for compatibility
+                'type' => 'string',
+                'default' => '[]'
             ],
             'fliterTypo' => [
                 'type' => 'object',

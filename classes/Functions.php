@@ -175,6 +175,7 @@ class Functions{
         }
 
         if(isset($attr['queryTax'])){
+            /*
             if(isset($attr['queryCat'])){
                 if($attr['queryTax'] == 'category' && !empty($attr['queryCat'])){
                     $var = array('relation'=>'OR');
@@ -193,6 +194,21 @@ class Functions{
                         $var[] = array('taxonomy'=>'post_tag', 'field' => 'slug', 'terms' => $val );
                     }
                     $query_args['tax_query'] = $var;
+                }
+            }
+            */
+            if(isset($attr['queryTaxValue'])){
+
+                $tax_value = (strlen($attr['queryTaxValue']) > 2) ? $attr['queryTaxValue'] : ($attr['queryTax'] == 'category' ? $attr['queryCat'] : $attr['queryTag']);
+
+                if(strlen($tax_value) > 2){
+                    $var = array('relation'=>'OR');
+                    foreach (json_decode($tax_value) as $val) {
+                        $var[] = array('taxonomy'=> $attr['queryTax'], 'field' => 'slug', 'terms' => $val );
+                    }
+                    if(count($var) > 1){
+                        $query_args['tax_query'] = $var;
+                    }
                 }
             }
         }
@@ -366,25 +382,18 @@ class Functions{
         return '<div class="ultp-loading">'.$html.'</div>';
     }
 
-    public function filter($filterText = '', $filterType = '', $filterCat = '[]', $filterTag = '[]'){
+    public function filter($filterText = '', $filterType = '', $filterValue = '[]', $filterCat = [], $filterTag = []){
         $html = '';
         $html .= '<ul class="ultp-flex-menu">';
-            if ($filterType == 'category') {
-                $cat = $this->taxonomy('category');
-                if($filterText){
-                    $html .= '<li class="filter-item"><a data-taxonomy="" href="#">'.$filterText.'</a></li>';
-                }
-                foreach (json_decode($filterCat) as $val) {
-                    $html .= '<li class="filter-item"><a data-taxonomy="'.$val.'" href="#">'.(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
-                }
-            } else {
-                $tag = $this->taxonomy('post_tag');
-                if($filterText){
-                    $html .= '<li class="filter-item"><a data-taxonomy="" href="#">'.$filterText.'</a></li>';
-                }
-                foreach (json_decode($filterTag) as $val) {
-                    $html .= '<li class="filter-item"><a data-taxonomy="'.$val.'" href="#">'.(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>';
-                }
+            $cat = $this->taxonomy($filterType);
+            if($filterText){
+                $html .= '<li class="filter-item"><a data-taxonomy="" href="#">'.$filterText.'</a></li>';
+            }
+
+            $filterValue = strlen($filterValue) > 2 ? $filterValue : ($filterType == 'category' ? $filterCat : $filterTag); 
+
+            foreach (json_decode($filterValue) as $val) {
+                $html .= '<li class="filter-item"><a data-taxonomy="'.$val.'" href="#">'.(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
             }
         $html .= '</ul>';
         return $html;

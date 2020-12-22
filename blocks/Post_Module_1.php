@@ -44,23 +44,22 @@ class Post_Module_1{
                 'type' => 'string',
                 'default' => 'category'
             ],
-            'queryCat' => [
+            'queryTaxValue' => [
                 'type' => 'string',
                 'default' => '[]',
                 'style' => [
                     (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'category']]
+                        'depends' => [(object)['key' => 'queryTax','condition' => '!=','value' => '']]
                     ],
                 ],
             ],
-            'queryTag' => [
+            'queryCat' => [ // for compatibility
                 'type' => 'string',
-                'default' => '[]',
-                'style' => [
-                    (object)[
-                        'depends' => [(object)['key' => 'queryTax','condition' => '==','value' => 'post_tag']]
-                    ],
-                ],
+                'default' => '[]'
+            ],
+            'queryTag' => [ // for compatibility
+                'type' => 'string',
+                'default' => '[]'
             ],
             'queryOrderBy' => [
                 'type' => 'string',
@@ -1056,7 +1055,7 @@ class Post_Module_1{
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
                             (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-category-grid a { color:{{catColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-category-grid a { color:{{catColor}}; }'
                     ],
                 ],
             ],
@@ -1810,23 +1809,22 @@ class Post_Module_1{
                 'type' => 'string',
                 'default' => 'all'
             ],
-            'filterCat' => [
+            'filterValue' => [
                 'type' => 'string',
                 'default' => '[]',
                 'style' => [
                     (object)[
-                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'category']]
+                        'depends' => [(object)['key' => 'filterType','condition' => '!=','value' => '']]
                     ],
                 ],
             ],
-            'filterTag' => [
+            'filterCat' => [ // for compatibility
                 'type' => 'string',
-                'default' => '[]',
-                'style' => [
-                    (object)[
-                        'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'post_tag']]
-                    ],
-                ],
+                'default' => '[]'
+            ],
+            'filterTag' => [ // for compatibility
+                'type' => 'string',
+                'default' => '[]'
             ],
             'fliterTypo' => [
                 'type' => 'object',
@@ -2148,13 +2146,13 @@ class Post_Module_1{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5', 'replace'=>1],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5','replace'=>1],
                 'style' => [
                     (object)[
                         'depends' => [
                             (object)['key'=>'paginationShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore .ultp-loadmore-action:hover { {{pagiHoverbg}} } @media (min-width: 768px) { {{ULTP}} .ultp-pagination li a:hover { {{pagiHoverbg}} }}'
+                        'selector'=>'{{ULTP}} .ultp-pagination li.pagination-active a, {{ULTP}} .ultp-pagination-wrap .ultp-pagination li a:focus, {{ULTP}} .ultp-next-prev-wrap ul li a:hover, {{ULTP}} .ultp-loadmore-action:hover'
                     ],
                 ],
             ],
