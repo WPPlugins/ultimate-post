@@ -39,7 +39,6 @@ class Notice {
                 border: 1px solid #ccd0d4;
                 padding: 8px 8px 4px 8px;
                 border-radius: 4px;
-                /* border-left: 4px solid #e5561e; */
             }   
             .wc-install img {
                 margin-right: 0; 
@@ -85,7 +84,6 @@ class Notice {
                 padding: 8px 14px !important;
                 min-height: inherit !important;
                 line-height: 1 !important;
-                /* background: #46b450; */
                 box-shadow: none;
                 border: none;
                 transition: 400ms;
@@ -100,7 +98,6 @@ class Notice {
             }
             .ultp-pro-notice .button-hero:hover,
             .ultp-pro-notice .button-hero:focus {
-                /* background: #349a3d; */
                 border: none;
                 box-shadow: none;
             }

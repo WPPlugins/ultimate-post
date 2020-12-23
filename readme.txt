@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,16 +29,16 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 * Blog Post Listing
 * Dynamic Post Slider
 * Post Carosel
-* Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Taxonomy Filter and much more.
+* Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Custom Taxonomy, Taxonomy Filter and much more.
 
 ### Gutenberg Post Blocks Key Feature
 
 These Gutenberg post blocks come with a lot of key features. 
 
-* Category and Tag Filter in Blocks
+* Category and Tag Filter in Gutenberg Blocks
 * Get Category Specific Color Options [PRO]
 * 17 beautifully Crafted Gutenberg Post Blocks
-* 1 Gutenberg Post Slider Blocks
+* 1 Gutenberg Blocks for Post Slider
 * 64+ Readymade Block Design
 * 6+ Starter Packs
 * Blog Listing with ultimate controls
@@ -58,6 +58,9 @@ These Gutenberg post blocks come with a lot of key features.
 * Custom CSS Option in Every Blocks
 * Section Title with a lot of preset design 
 * Gutenberg Post Blocks Compatible Within Shortcode
+
+### 🏆 Custom Taxonomy Query
+WordPress custom taxonomy query support for Gutenberg Post Blocks. So you can use any custom post and custom taxonomy inside Gutenberg Blocks.
 
 ### 🏆 Shortcode Support
 Now you can convert any blocks into a shortcode. So you can use any blocks inside a page builder like Divi Builder, Beaver Builder, Visual Composer, Elementor, Themify Builder, etc. via shortcode.
@@ -171,6 +174,8 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
+= 2.2.1 - 23 December 2020 =
+* Update: Query Tag Compatiblity Added
 
 = 2.2.0 - 22 December 2020 =
 * New: Custom Taxonomy Query Support Added

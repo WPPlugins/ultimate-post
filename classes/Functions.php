@@ -175,28 +175,6 @@ class Functions{
         }
 
         if(isset($attr['queryTax'])){
-            /*
-            if(isset($attr['queryCat'])){
-                if($attr['queryTax'] == 'category' && !empty($attr['queryCat'])){
-                    $var = array('relation'=>'OR');
-                    foreach (json_decode($attr['queryCat']) as $val) {
-                        $var[] = array('taxonomy'=>'category', 'field' => 'slug', 'terms' => $val );
-                    }
-                    if(count($var) > 1){
-                        $query_args['tax_query'] = $var;
-                    }
-                }
-            }
-            if(isset($attr['queryTag'])){
-                if($attr['queryTax'] == 'post_tag' && !empty($attr['queryTag'])){
-                    $var = array('relation'=>'OR');
-                    foreach (json_decode($attr['queryTag']) as $val) {
-                        $var[] = array('taxonomy'=>'post_tag', 'field' => 'slug', 'terms' => $val );
-                    }
-                    $query_args['tax_query'] = $var;
-                }
-            }
-            */
             if(isset($attr['queryTaxValue'])){
 
                 $tax_value = (strlen($attr['queryTaxValue']) > 2) ? $attr['queryTaxValue'] : ($attr['queryTax'] == 'category' ? $attr['queryCat'] : $attr['queryTag']);
@@ -204,7 +182,8 @@ class Functions{
                 if(strlen($tax_value) > 2){
                     $var = array('relation'=>'OR');
                     foreach (json_decode($tax_value) as $val) {
-                        $var[] = array('taxonomy'=> $attr['queryTax'], 'field' => 'slug', 'terms' => $val );
+                        $tax_name = $attr['queryTax'] == 'tag' ? 'post_tag' : $attr['queryTax']; // for compatibility
+                        $var[] = array('taxonomy'=> $tax_name, 'field' => 'slug', 'terms' => $val );
                     }
                     if(count($var) > 1){
                         $query_args['tax_query'] = $var;
@@ -385,6 +364,9 @@ class Functions{
     public function filter($filterText = '', $filterType = '', $filterValue = '[]', $filterCat = [], $filterTag = []){
         $html = '';
         $html .= '<ul class="ultp-flex-menu">';
+            
+            $filterType = $filterType == 'tag' ? 'post_tag' : $filterType; // for compatibility
+            
             $cat = $this->taxonomy($filterType);
             if($filterText){
                 $html .= '<li class="filter-item"><a data-taxonomy="" href="#">'.$filterText.'</a></li>';
