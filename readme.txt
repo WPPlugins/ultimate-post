@@ -1,10 +1,10 @@
-===  Gutenberg Post Blocks ===
+===  PostX - Gutenberg Post Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
-Requires at least: 5.0    
+Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post 
 [youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
 
 ### 🔥 Live Editable Gutenberg Blocks
-Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
+Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs.
 
 ### What you can be made using this plugin?
 * News
@@ -33,7 +33,7 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 
 ### Gutenberg Post Blocks Key Feature
 
-These Gutenberg post blocks come with a lot of key features. 
+These Gutenberg post blocks come with a lot of key features.
 
 * Category and Tag Filter in Gutenberg Blocks
 * Get Category Specific Color Options [PRO]
@@ -56,7 +56,7 @@ These Gutenberg post blocks come with a lot of key features.
 * Advanced Typography Control in Blocks
 * Animation Support in Blocks
 * Custom CSS Option in Every Blocks
-* Section Title with a lot of preset design 
+* Section Title with a lot of preset design
 * Gutenberg Post Blocks Compatible Within Shortcode
 
 ### 🏆 Custom Taxonomy Query
@@ -66,10 +66,20 @@ WordPress custom taxonomy query support for Gutenberg Post Blocks. So you can us
 Now you can convert any blocks into a shortcode. So you can use any blocks inside a page builder like Divi Builder, Beaver Builder, Visual Composer, Elementor, Themify Builder, etc. via shortcode.
 
 ### 🏆 Gutenberg Post Blocks and Elementor Integration
-Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.  
+Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.
 
 ### 🏆 Post Slider Blocks
-Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
+Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design.
+
+### 🏆 Featured By Top Reviewers
+
+**Our friend Paul C (WPTuts) made a review & tutorial**
+
+[youtube https://www.youtube.com/watch?v=fh72g1wPVa0]
+
+**Our friend David McCan made a review & tutorial**
+
+[youtube https://www.youtube.com/watch?v=72SaNFpjNew]
 
 ### 🏆 Premade Design Library
 Build your News, Magazine, and Blog website within a few minutes using our premade Starter packs and Blocks design.
@@ -77,14 +87,13 @@ Build your News, Magazine, and Blog website within a few minutes using our prema
 [youtube https://www.youtube.com/watch?v=S0kU_FSa2wc]
 
 ### 🏆 Advanced Query Builder
-Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code. 
+Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code.
 
 [youtube https://www.youtube.com/watch?v=lvRO359JuPw]
 
+
 ### 🏆 AJAX Pagination
 Pagination, Load More and Next Previous are common elements for the blocks. Gutenberg Post Blocks grid comes with the AJAX powered pagination.
-
-[youtube https://www.youtube.com/watch?v=gqaXZ9nQEV8]
 
 ### 🏆 AJAX Filter
 Category filter is the best element to show many contents in a small place. By clicking category filter users can easily read their interesting content view without reloading any page.
@@ -122,7 +131,7 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Block
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser.
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
 2. In the search field type Gutenberg Post Blocks” and press enter.
@@ -148,7 +157,7 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 
 = Is this a Gutenberg Blocks plugin? =
 
-Yes, but it is a Gutenberg Post Block plugin.  It displays the dynamic post on your page. 
+Yes, but it is a Gutenberg Post Block plugin.  It displays the dynamic post on your page.
 
 = Where can I request new features? =
 
@@ -174,6 +183,9 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
+= 2.2.2 - 02 January 2021 =
+* Update: Plugin Name Rebranding
+
 = 2.2.1 - 23 December 2020 =
 * Update: Query Tag Compatiblity Added
 
@@ -193,7 +205,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: WordPress 5.6 Warning register_rest_route Issue
 * Fix: Settings Save Issue
 * Fix: CSS Minified to Single File
-* Fix: JS Minified to Single File 
+* Fix: JS Minified to Single File
 * Fix: Filter Dropdown Issue
 * Fix: Navigation Arrow Issue
 * Update: Dashicon Removed From Frontend
@@ -324,16 +336,16 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: Loadmore Button Position Resetting Issue
 * Fix: Known CSS Issue Fixed
 
-= 1.2.0 - 02 June 2020 =
+= 1.2.0 - 11 June 2020 =
 * Fix: Title Tag CSS Issue Fixed
 * Fix: Dropdown Field Type Open Issue Fixed
 * Fix: Excerpt CSS Issue Fixed
 
-= 1.1.9 - 20 May 2020 =
+= 1.1.9 - 05 June 2020 =
 * New: All Sections Title Tag P and SPAN Issue
 * Fix: Undefined Index in Options.php Page
 
-= 1.1.8 - 18 May 2020 =
+= 1.1.8 - 01 June 2020 =
 * New: Import Layout Enable/Disable Button Added
 * Fix: Excerpt Duplicate Issue in Product Grid 2
 * Fix: Change name "Ultimate-post" to "Gutenberg Post Blocks"
@@ -343,13 +355,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Update: Add span and p in the title tag lists
 * Update: Option Panel Text has been Updated
 
-= 1.1.7 - 4 May 2020 =
+= 1.1.7 - 28 May 2020 =
 * New: Load More Text Added
 * New: Include and Exclude Help Text Added
 * Fix: AJAX Pagination Viewport Issue
 * Update: Performance Improved
 
-= 1.1.6 - 15 April 2020 =
+= 1.1.6 - 25 May 2020 =
 * New: Post Filter All Text Change Option
 * New: Query Order by Meta Value Added
 * New: Layout Click is now not Query Reset
@@ -359,31 +371,31 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: Post Filter Design Improved
 * Fix: Blank Image Problem Solved
 
-= 1.1.5 - 03 April 2020 =
+= 1.1.5 - 21 May 2020 =
 * Update: Compatible With WordPress 5.4
 * Fix: Post Filter issue Fixed
 
-= 1.1.4 - 26 Mar 2020 =
+= 1.1.4 - 18 May 2020 =
 * Fix: Sub Category Post Filter issue Fixed
 * Fix: Post Grid #3 CSS issue Fixed
 
-= 1.1.3 - 14 Mar 2020 =
+= 1.1.3 - 14 May 2020 =
 * New: Added New Layout Named (Fashion)
 * Update: Update Import Layout Popup
 * Fix: Navigation Color Issue Fixed
-* Fix: Font Typography Default Issue Fixed 
+* Fix: Font Typography Default Issue Fixed
 * Fix: Pagination Color Issue Fixed
 
-= 1.1.2 - 4 Mar 2020 =
+= 1.1.2 - 10 May 2020 =
 * New: Wrapper Addons
 * New: Custom Post Type Added in Query
 * New: Post List 2 Inner Content View Style Added
 * New: Post List 3 inner Content View Style Added
-* Fix: Pagination Hover on Mobile Device Issue Fixed 
+* Fix: Pagination Hover on Mobile Device Issue Fixed
 * Fix: Post List 3 Number of Post in Query Save Issue Fixed
 * Fix: Slick Theme CSS issue Fixed
 
-= 1.1.1 - 23 Feb 2020 =
+= 1.1.1 - 07 May 2020 =
 * Fix: Query Builder Offset not Save Issue Fixed
 * Fix: Pagination Issue Fixed
 * Fix: Next Previous Issue Fixed
@@ -391,36 +403,36 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Fix: Post Filter Issue Fixed
 * Fix: Pagination Style for Mobile CSS Issue Fixed
 
-= 1.1.0 - 31 Jan 2020 =
+= 1.1.0 - 03 May 2020 =
 * New: Image Block Added
 * Fix: Image Overlay Opacity Issue Fixed
 * Fix: Image Overlay Default Color Issue Fixed
 * Fix: Dashboard Settings Fix
 * Update: Setting Panel Design Update
 
-= 1.0.7 - 27 Jan 2020 =
+= 1.0.7 - 28 April 2020 =
 
 * New: Blocksy Theme Support Added
 * Update: Setting Panel Redesign
 * Fix: Fixed Dynamic Post Slider Height Issue
 * Fix: Fixed Pagination Issue
 * Fix: Fixed Post Grid 2 click Issue
-* Fix: Fixed Load More Issue 
+* Fix: Fixed Load More Issue
 * Fix: Fixed Title Issue
 
 
-= 1.0.6 - 08 Jan 2020 =
+= 1.0.6 - 25 April 2020 =
 
 * New: Added Full Excerpt Setting in Post List 1
 * New: Added Full Excerpt Setting in Post List 2
-* New: Added Full Excerpt Setting in Post List 3 
+* New: Added Full Excerpt Setting in Post List 3
 * New: Added Full Excerpt Setting in Post List 4
 
-= 1.0.5 - 03 Jan 2020 =
+= 1.0.5 - 22 April 2020 =
 
 * Fix: Layout Reset Bug Fix
 
-= 1.0.4 - 28 Dec 2019 =
+= 1.0.4 - 20 April 2020 =
 
 * New: Coblog theme support added
 * New: Pre-made Design Option Added
@@ -432,7 +444,7 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Update: Setting Panel Redesign
 * Update: WordPress 5.3.2 Tested
 
-= 1.0.3 - 11 Dec 2019 =
+= 1.0.3 - 15 April 2020 =
 
 * New: Added Read More Button Icon disable Option
 * Fix: Post List 1 Meta Position Issue Fixed
@@ -445,17 +457,17 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 * Update: WordPress 5.3 Tested
 
 
-= 1.0.2 - 09 Dec 2019 =
+= 1.0.2 - 10 April 2020 =
 
 * Fix: Template Issue Fixed
 
-= 1.0.1 - 29 Nov 2019 =
+= 1.0.1 - 08 April 2020 =
 
 * New: Added Twenty Twenty theme support
 * New: Added Language File
 * Update: Performance Improved
 * Fix: Post List 1 CSS Fixed
 
-= 1.0.0 - 28 Nov 2019 =
+= 1.0.0 - 05 Mar 2020 =
 
 * New: Initaial version released
