@@ -17,7 +17,7 @@ class Saved_Templates {
             $post_count = wp_count_posts('ultp_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if( $post_count > 0 ) { ?>
-                <span class="ultp-saved-templates-action" data-link="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium" data-text="Go Pro for Unlimited Templates" data-count="<?php echo $post_count; ?>" style="display:none;"></span>
+                <span class="ultp-saved-templates-action" data-link="<?php echo ultimate_post()->get_premium_link(); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php echo $post_count; ?>" style="display:none;"></span>
             <?php }
         }
     }
@@ -27,7 +27,7 @@ class Saved_Templates {
             $post_count = wp_count_posts('ultp_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if ($post_count > 0) {
-                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium">Upgrade Pro.</a>' );
+                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="'.ultimate_post()->get_premium_link().'">Upgrade Pro.</a>' );
             }
         }        
     }

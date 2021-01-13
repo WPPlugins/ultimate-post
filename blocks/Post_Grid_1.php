@@ -2316,7 +2316,6 @@ class Post_Grid_1{
                             if( has_post_thumbnail() && $attr['showImage']) {
                                 $divStyle = 'background-image:url('.get_the_post_thumbnail_url($post_id, $attr['imgCrop']).')';
                             }
-                            // print_r($divStyle);
                             $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     if( has_post_thumbnail() && $attr['showImage'] && ( $attr['layout'] != 'layout2') ) {

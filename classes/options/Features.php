@@ -60,7 +60,7 @@ class Options_Features{
                         </div>
                     </div>
                     <div class="ultp-text-center">
-                        <a class="ultp-btn ultp-btn-primary" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/all-features/?utm_campaign=go_premium"><?php esc_html_e('More Features', 'ultimate-post'); ?></a>
+                        <a class="ultp-btn ultp-btn-primary" target="_blank" href="<?php echo ultimate_post()->get_premium_link(); ?>"><?php esc_html_e('More Features', 'ultimate-post'); ?></a>
                     </div> 
                 </div>
             </div><!--/features-->
@@ -140,7 +140,7 @@ class Options_Features{
                     </table>
                     <div class="ultp-compare-button">
                         <a class="ultp-btn ultp-btn-transparent" href="http://ultp.wpxpo.com/" target="_blank" rel="noopener noreferrer"><?php _e('Live Demo', 'ultimate-post'); ?></a>
-                        <a class="ultp-btn ultp-btn-primary" href="https://www.wpxpo.com/gutenberg-post-blocks/"><?php _e('Buy Now', 'ultimate-post'); ?></a>
+                        <a class="ultp-btn ultp-btn-primary" href="<?php echo ultimate_post()->get_premium_link(); ?>"><?php _e('Buy Now', 'ultimate-post'); ?></a>
                     </div>
                 </div>
             </div><!--/compare-->

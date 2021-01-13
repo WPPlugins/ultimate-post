@@ -9,6 +9,142 @@ class Functions{
         $GLOBALS['ultp_settings'] = get_option('ultp_options');
     }
 
+    public function get_premium_link( $url = 'https://www.wpxpo.com/postx/' ) {
+        $affiliate_id = apply_filters( 'ultp_affiliate_id', FALSE );
+        $arg = array( 'utm_source' => 'go_premium' );
+        if ( ! empty( $affiliate_id ) ) {
+            $arg[ 'ref' ] = esc_attr( $affiliate_id );
+        }
+        return add_query_arg( $arg, $url );
+    }
+
+
+    // Get Size of the Image
+    public function get_size($name = ''){
+        global $_wp_additional_image_sizes;
+        $image_size = $name ? ( isset($_wp_additional_image_sizes[$name]) ? $_wp_additional_image_sizes[$name] : array_values($_wp_additional_image_sizes)[0] ) : array_values($_wp_additional_image_sizes)[0];
+        
+        return ' width="'.$image_size['width'].'" height="'.$image_size['height'].'" ';
+    }
+
+    // Image Placeholder
+    public function img_placeholder($type = 'small') {
+        switch ($type) {
+            case 'small':
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABLAQMAAACr9CA9AAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAABZJREFUOI1jYMADmEe5o9xR7iiXQi4A4BsA388WUyMAAAAASUVORK5CYII=';
+                break;
+
+            case 'wide':
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAKCAYAAADVTVykAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAB9JREFUeNpi/P//P8NAAiaGAQajDhh1wKgDRh0AEGAAQTcDEcKDrpMAAAAASUVORK5CYII=';
+                break;
+
+            case 'square':
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAAApJREFUCJljYAAAAAIAAfRxZKYAAAAASUVORK5CYII=';
+                break;
+
+            case 'slider':
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKYAAABkCAMAAAA7drv6AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAAZQTFRF////AAAAVcLTfgAAAAF0Uk5TAEDm2GYAAAAqSURBVHja7MEBDQAAAMKg909tDjegAAAAAAAAAAAAAAAAAAAAAH5NgAEAQTwAAWZtItYAAAAASUVORK5CYII=';
+                break;
+            
+            default:
+                return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAADcAQMAAABOLJSDAAAAA1BMVEUAAACnej3aAAAAAXRSTlMAQObYZgAAACJJREFUaIHtwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAA4N8AKvgAAUFIrrEAAAAASUVORK5CYII=';
+                break;
+        }
+    }
+
+    // Quick Query
+    public function get_quick_query($prams, $args) {
+        switch ($prams['queryQuick']) {
+            case 'sticky_posts':
+                $args['post__in'] = get_option('sticky_posts');
+                break;
+            case 'latest_post_published':
+                $args['orderby'] = 'date';
+                $args['order'] = 'DESC';
+                break;
+            case 'latest_post_modified':
+                $args['orderby'] = 'modified';
+                $args['order'] = 'DESC';
+                break;
+            case 'oldest_post_published':
+                $args['orderby'] = 'date';
+                $args['order'] = 'ASC';
+                break;
+            case 'oldest_post_modified':
+                $args['orderby'] = 'modified';
+                $args['order'] = 'ASC';
+                break;
+            case 'alphabet_asc':
+                $args['orderby'] = 'title';
+                $args['order'] = 'ASC';
+                break;
+            case 'alphabet_desc':
+                $args['orderby'] = 'title';
+                $args['order'] = 'DESC';
+                break;
+            case 'random_post':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                break;
+            case 'random_post_7_days':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                $args['date_query'] = array( array( 'after' => '1 week ago') );
+                break;
+            case 'random_post_30_days':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                $args['date_query'] = array( array( 'after' => '1 month ago') );
+                break;
+            case 'most_comment':
+                $args['orderby'] = 'comment_count';
+                $args['order'] = 'DESC';
+                break;
+            case 'most_comment_1_day':
+                $args['orderby'] = 'comment_count';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 day ago') );
+                break;
+            case 'most_comment_7_days':
+                $args['orderby'] = 'comment_count';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 week ago') );
+                break;
+            case 'most_comment_30_days':
+                $args['orderby'] = 'comment_count';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 month ago') );
+                break;
+            case 'popular_post_1_day_view':
+                $args['meta_key'] = '__post_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 day ago') );
+                break;
+            case 'popular_post_7_days_view':
+                $args['meta_key'] = '__post_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 week ago') );
+                break;
+            case 'popular_post_30_days_view':
+                $args['meta_key'] = '__post_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                $args['date_query'] = array( array( 'after' => '1 month ago') );
+                break;
+            case 'popular_post_all_times_view':
+                $args['meta_key'] = '__post_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            default:
+                # code...
+                break;
+        }
+        return $args;
+    }
+
     public function reusable_id($post_id){
         $reusable_id = array();
         if($post_id){
@@ -87,7 +223,7 @@ class Functions{
             $addon_enable = ultimate_post()->get_setting();
             if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
-                return '<img loading="lazy" loading="lazy" '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.$url.'"/>';    
+                return '<img loading="lazy" loading="lazy" '.$class.$alt.' '.ultimate_post()->get_size($size).' src="'.ultimate_post()->img_placeholder($size).'" data-src="'.$url.'"/>';    
             }else{
                 $class = $class ? ' class="'.$class.'" ' : '';
                 return '<img loading="lazy" '.$class.$alt.' src="'.$url.'" />';
@@ -104,7 +240,7 @@ class Functions{
             $addon_enable = ultimate_post()->get_setting();
             if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
-                return '<img loading="lazy" '.$class.$alt.' '.ultimate_post_pro()->get_size($size).' src="'.ultimate_post_pro()->img_placeholder($size).'" data-src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                return '<img loading="lazy" '.$class.$alt.' '.ultimate_post()->get_size($size).' src="'.ultimate_post()->img_placeholder($size).'" data-src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
             }else{
                 $class = $class ? ' class="'.$class.'" ' : '';
                 return '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
@@ -194,9 +330,7 @@ class Functions{
 
         if(isset($attr['queryQuick'])){
             if($attr['queryQuick'] != ''){
-                if(function_exists('ultimate_post_pro')){
-                    $query_args = ultimate_post_pro()->get_quick_query($attr, $query_args);
-                }
+                $query_args = ultimate_post()->get_quick_query($attr, $query_args);
             }
         }
 

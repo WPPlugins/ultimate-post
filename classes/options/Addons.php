@@ -50,7 +50,7 @@ class Options_Addons{
                                 echo '</div>';
                             if( $val['is_pro'] && !defined('ULTP_PRO_VER') ){
                                 echo '<div class="ultp-addons-btn">';
-                                    echo '<a class="ultp-btn ultp-btn-default" target="_blank" href="https://www.wpxpo.com/gutenberg-post-blocks/?utm_campaign=go_premium">'.__("Get Pro", "ultimate-post").'</a>';
+                                    echo '<a class="ultp-btn ultp-btn-default" target="_blank" href="'.ultimate_post()->get_premium_link().'">'.__("Get Pro", "ultimate-post").'</a>';
                                 echo '</div>';
                             } else {
                                 echo '<div class="ultp-addons-btn">';

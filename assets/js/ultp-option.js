@@ -50,7 +50,7 @@
         const URL = $(this).attr('href');
         if (URL.includes('downloads/gutenberg-post-blocks-pro')) {
             e.preventDefault();
-            window.open("https://www.wpxpo.com/gutenberg-post-blocks/");
+            window.open("https://www.wpxpo.com/postx/");
         }
     });
 

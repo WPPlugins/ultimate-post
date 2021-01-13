@@ -23,7 +23,7 @@ final class Elementor_ULTP_Extension {
     }
 
     public function widget_scripts() {
-        $init = new \ULTP\Initialization();
+        $init = new \ULTP\ULTP_Initialization();
         $init->register_scripts_common();    
     }
 

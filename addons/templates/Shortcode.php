@@ -16,7 +16,7 @@ class Shortcode {
 
         $content = '';
         if($id){
-            $init = new \ULTP\Initialization();
+            $init = new \ULTP\ULTP_Initialization();
             $init->register_scripts_common();
             ultimate_post()->set_css_style($id);
             $content_post = get_post($id);

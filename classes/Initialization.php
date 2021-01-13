@@ -3,7 +3,7 @@ namespace ULTP;
 
 defined('ABSPATH') || exit;
 
-class Initialization{
+class ULTP_Initialization{
 
     private $all_blocks;
 
@@ -30,6 +30,46 @@ class Initialization{
         add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
         add_action('wp_ajax_nopriv_ultp_pagination',array($this, 'ultp_pagination_callback')); // Page Number AJAX Call Logout User
         add_action('wp_ajax_ultp_addon',           array($this, 'ultp_addon_callback')); // Next Previous AJAX Call
+
+        add_action('admin_init', array($this, 'check_theme_compatibility') );
+        add_action( 'after_switch_theme', array( $this, 'wpxpo_swithch_thememe' ) );
+    }
+
+    public function wpxpo_swithch_thememe () {
+        $this->check_theme_compatibility();   
+    }
+
+    public function check_theme_compatibility() {
+        $licence = apply_filters( 'ultp_theme_integration' , FALSE);
+        $theme = get_transient( 'ulpt_theme_enable' );
+
+        if( $licence ) {
+            if( $theme != 'integration' ) {
+                $themes = wp_get_theme();
+                $api_params = array(
+                    'wpxpo_theme_action' => 'theme_license',
+                    'slug'      => $themes->get('TextDomain'),
+                    'author'    => $themes->get('Author'),
+                    'item_id'    => 181,
+                    'url'        => home_url()
+                );
+                
+                $response = wp_remote_post( 'https://www.wpxpo.com', array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
+
+                if ( !is_wp_error( $response ) || 200 === wp_remote_retrieve_response_code( $response ) ) {
+                    $license_data = json_decode( wp_remote_retrieve_body( $response ) );
+                    if(isset($license_data->license)) {
+                        if ( $license_data->license == 'valid' ) {
+                            set_transient( 'ulpt_theme_enable', 'integration', 2592000 ); // 30 days time
+                        }
+                    }
+                }
+            }
+        } else {
+            if ( $theme == 'integration' ) {
+                delete_transient('ulpt_theme_enable');
+            }
+        }
     }
 
     public function compatibility_check(){
@@ -84,13 +124,17 @@ class Initialization{
             }
         }
 
+        $is_active = get_option('edd_ultp_license_status') == 'valid' ? true : ( get_transient( 'ulpt_theme_enable' ) == 'integration' ? true : false );
+
         wp_localize_script('ultp-blocks-editor-script', 'ultp_data', array(
             'url' => ULTP_URL,
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('ultp-nonce'),
             'hide_import_btn' => $import,
             'upload' => wp_upload_dir()['basedir'] . '/ultp',
-            'license' => get_option('edd_ultp_license_key')
+            'premium_link' => ultimate_post()->get_premium_link(),
+            'license' => get_option('edd_ultp_license_key'),
+            'active' => $is_active,
         ));
     }
 
@@ -154,6 +198,9 @@ class Initialization{
         new \ULTP\Options();
         new \ULTP\Styles();
         new \ULTP\Notice();
+
+        require_once ULTP_PATH.'classes/Deactive.php';
+        new \ULTP\Deactive();
     }
 
     // Block Categories

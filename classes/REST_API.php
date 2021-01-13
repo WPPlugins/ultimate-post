@@ -105,9 +105,7 @@ function ultp_route_post_data($prams,$local=false) {
 
     if(isset($prams['queryQuick'])){
         if($prams['queryQuick'] != ''){
-            if(function_exists('ultimate_post_pro')){
-                $args = ultimate_post_pro()->get_quick_query($prams, $args);
-            }
+            $args = ultimate_post()->get_quick_query($prams, $args);
         }
     }
 
