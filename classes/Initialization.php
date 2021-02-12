@@ -115,15 +115,8 @@ class ULTP_Initialization{
             wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER); 
         }
         
-        $import = '';
-        $options = ultimate_post()->get_setting();
+        $import = ultimate_post()->get_setting('hide_import_btn');
         
-        if (isset($options['hide_import_btn'])) {
-            if ($options['hide_import_btn']=='yes') {
-                $import = 'yes';
-            }
-        }
-
         $is_active = get_option('edd_ultp_license_status') == 'valid' ? true : ( get_transient( 'ulpt_theme_enable' ) == 'integration' ? true : false );
 
         wp_localize_script('ultp-blocks-editor-script', 'ultp_data', array(
@@ -226,10 +219,13 @@ class ULTP_Initialization{
 
     // Set Image Size
     public function add_image_size() {
-        add_image_size('ultp_layout_landscape_large', 1200, 800, true);
-        add_image_size('ultp_layout_landscape', 870, 570, true);
-        add_image_size('ultp_layout_portrait', 600, 900, true);
-        add_image_size('ultp_layout_square', 600, 600, true);
+        $size_disable = ultimate_post()->get_setting('disable_image_size');
+        if ($size_disable != 'yes') {
+            add_image_size('ultp_layout_landscape_large', 1200, 800, true);
+            add_image_size('ultp_layout_landscape', 870, 570, true);
+            add_image_size('ultp_layout_portrait', 600, 900, true);
+            add_image_size('ultp_layout_square', 600, 600, true);
+        }
     }
 
     // Include Addons directory

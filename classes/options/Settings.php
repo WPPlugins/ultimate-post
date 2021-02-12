@@ -79,6 +79,12 @@ class Options_Settings{
                 'default' => '',
                 'desc' => __('Hide Import Layout Button from the Gutenberg Editor.', 'ultimate-post')
             ),
+            'disable_image_size' => array(
+                'type' => 'switch',
+                'label' => __('Disable Image Size', 'ultimate-post'),
+                'default' => '',
+                'desc' => __('Disable Image Size of the Plugins.', 'ultimate-post')
+            ),
         ));
     }
 

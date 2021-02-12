@@ -1,14 +1,14 @@
-===  PostX - Gutenberg Post Blocks ===
-Contributors: wpxpo
-Tags: gutenberg, blocks, gutenberg blocks, post grid, popular post
+===  PostX - Gutenberg Post Grid Blocks ===
+Contributors: wpxpo, anik4e, jakirhasan
+Tags: display post, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Gutenberg post blocks is a Gutenberg blocks plugin for latest post blocks, post grid, post list, popular post and post slider blocks.
+Gutenberg post Grid blocks allows you to display latest post, post grid, custom post type, custom taxonomy, content View, post list, popular post and post slider.
 
 == Description ==
 
@@ -183,6 +183,18 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
+= 2.2.4 - 12 February 2021 =
+* New: Disable Image Size Added
+* New: Div and Span Added in Title
+* New: Order By Modified Date
+* New: Category Class Added
+* Update: Default Addon Enable Settings Change
+* Update: Performance Improved
+* Fix: No Thanks Button Issue
+* Fix: CSS Broken in Frontend Issue
+* Fix: Post Grid #4 Filter Issue
+* Fix: Pagination Bug on Click Issue
+* Fix: Pagination Active Hover Color Issue
 
 = 2.2.3 - 13 January 2021 =
 * New: Theme Integration System Added

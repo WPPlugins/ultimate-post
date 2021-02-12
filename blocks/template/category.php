@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 $category       = '';
 if ($attr['catShow']) {
     $category .= '<div class="ultp-category-grid ultp-category-'.$attr['catStyle'].' ultp-category-'.$attr['catPosition'].'">';
-        $category .= '<div class="ultp-category-in ultp-customCatColor-'.$attr['customCatColor'].'">';
+        $category .= '<div class="ultp-category-in'.($attr['customCatColor'] ? ' ultp-cat-color-'.$attr['customCatColor'] : '').'">';
             $cat = get_the_terms($post_id, 'category');
             if (!empty($cat)) {
                 foreach ($cat as $val) {
@@ -24,9 +24,9 @@ if ($attr['catShow']) {
                         }
                     }
                     if($attr['onlyCatColor']){
-                        $category .= '<a href="'.get_term_link($val->term_id).'" '.$color.' '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.$val->name.'</a>';
+                        $category .= '<a class="ultp-cat-'.$val->slug.'" href="'.get_term_link($val->term_id).'" '.$color.' '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.$val->name.'</a>';
                     } else {
-                        $category .= '<a class="ultp-customCatOnlyColor-'.$attr['customCatColor'].'" href="'.get_term_link($val->term_id).'" '.$color.' '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.$val->name.'</a>';
+                        $category .= '<a class="ultp-cat-'.$val->slug.( $attr['customCatColor'] ? ' ultp-cat-only-color-'.$attr['customCatColor'] : '').'" href="'.get_term_link($val->term_id).'" '.$color.' '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.$val->name.'</a>';
                     }
                 }
             }

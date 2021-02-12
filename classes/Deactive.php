@@ -9,7 +9,7 @@ class Deactive{
 	private $PLUGIN_SLUG = 'ultimate-post';
 	private $PLUGIN_VERSION = ULTP_VER;
     private $API_ENDPOINT = 'https://inside.wpxpo.com';
-
+    
     public function __construct() {
         add_action( 'admin_footer', array( $this, 'get_source_data_callback' ) );
 
@@ -23,7 +23,7 @@ class Deactive{
 			add_action( 'init', array( $this, 'send_frequency_plugin_data' ) );
 			set_transient( 'wpxpo_data_collect_every', 'yes', 604800 ); // every 7 days
 		}
-
+		
 		add_action( 'wp_ajax_ultp_tracking', array( $this, 'ultp_tracking_callback' ) );
 		add_action( 'wp_ajax_ultp_deactive_plugin', array( $this, 'send_plugin_data' ) );
 	}
@@ -44,11 +44,11 @@ class Deactive{
 	}
 
 	public function data_collect_notice() {
-		echo '<div class="notice notice-success is-dismissible">';
+		echo '<div class="notice notice-success">';
             echo '<div class="wpxpo-btn-tracking-notice">';
                 printf( __( 'Want to help make <strong style="padding:0 5px;"> %1$s </strong> even more awesome? Allow %1$s to collect <a style="padding:0 5px;" href="https://www.wpxpo.com/data-collection-policy/" target="_blank">non-sensitive</a> diagnostic data and usage information.', 'ultimate-post' ), $this->PLUGIN_NAME );
 				echo '<a href="#" class="button button-primary wpxpo-btn-tracking" data-type="allow">' . __( "Allow", "ultimate-post" ) . '</a> ';
-				echo '<a href="#" class="wpxpo-btn-tracking" data-type="notallow">' . __( "No Thanks", "ultimate-post" ) . '</a>';
+				echo '<a href="#" class="button-secondary button-large wpxpo-btn-tracking" data-type="notallow">' . __( "No Thanks", "ultimate-post" ) . '</a>';
 			echo '</div>';
 		echo '</div>';
 	}
@@ -62,7 +62,7 @@ class Deactive{
 
 		$data['type'] = $type ? $type : 'deactive';
 		$form_data = isset($_POST) ? $_POST : array();
-
+		
 		if ( current_user_can( 'administrator' ) ) {
 			if( isset( $form_data['action'] ) ){
 				unset( $form_data['action'] );
@@ -82,9 +82,9 @@ class Deactive{
 			) );
 
 			return $response;
-		}
+		}		
 	}
-
+	
 	public function get_settings() {
 		$attr = array(
 			array(
@@ -136,7 +136,7 @@ class Deactive{
 	public function deactive_html() { ?>
     	<div class="ultp-modal" id="ultp-deactive-modal">
             <div class="ultp-modal-wrap">
-
+			
                 <div class="ultp-modal-header">
                     <h2><?php _e( "Quick Feedback", "ultimate-post" ); ?></h2>
                     <button class="ultp-modal-cancel"><span class="dashicons dashicons-no-alt"></span></button>
@@ -163,7 +163,7 @@ class Deactive{
                     <a class="ultp-modal-submit ultp-btn ultp-btn-primary" href="#"><?php _e( "Submit & Deactivate", "ultimate-post" ); ?><span class="dashicons dashicons-update rotate"></span></a>
                     <a class="ultp-modal-deactive" href="#"><?php _e( "Skip & Deactivate", "ultimate-post" ); ?></a>
 				</div>
-
+				
             </div>
         </div>
 	<?php }
@@ -202,13 +202,13 @@ class Deactive{
 				display: block;
 			}
 			.rotate{
-				animation: rotate 1.5s linear infinite;
+				animation: rotate 1.5s linear infinite; 
 			}
 			@keyframes rotate{
 				to{ transform: rotate(360deg); }
 			}
 			.ultp-popup-rotate{
-				animation: popupRotate 1s linear infinite;
+				animation: popupRotate 1s linear infinite; 
 			}
 			@keyframes popupRotate{
 				to{ transform: rotate(360deg); }
@@ -362,11 +362,12 @@ class Deactive{
 					$.ajax({
 						url: '<?php echo admin_url('admin-ajax.php'); ?>',
 						type: 'POST',
-						data: {
+						data: { 
 							action: 'ultp_tracking',
 							type: that.data('type')
 						},
 						success: function (data) {
+							that.closest('.notice').hide();
 						}
 					});
 				});
@@ -374,14 +375,14 @@ class Deactive{
 				// Submit to Remote Server
 				$( document ).on( 'click', '.ultp-modal-submit', function(e) {
 					e.preventDefault();
-
+					
 					$(this).addClass('loading');
 					const url = $(this).attr('href')
 
 					$.ajax({
 						url: '<?php echo admin_url('admin-ajax.php'); ?>',
 						type: 'POST',
-						data: {
+						data: { 
 							action: 'ultp_deactive_plugin',
 							cause_id: $('input[type=radio]:checked').attr('id'),
 							cause_title: $('.ultp-modal-input input[type=radio]:checked').val(),
@@ -416,7 +417,7 @@ class Deactive{
 
         foreach ( $all_plugins as $key => $plugin ) {
 			$arr = array();
-
+			
 			$arr['name'] 	= isset( $plugin['Name'] ) ? $plugin['Name'] : '';
 			$arr['url'] 	= isset( $plugin['PluginURI'] ) ? $plugin['PluginURI'] : '';
 			$arr['author'] 	= isset( $plugin['Author'] ) ? $plugin['Author'] : '';
@@ -429,13 +430,13 @@ class Deactive{
 			}
 		}
 
-		return array( 'active' => $active, 'inactive' => $inactive );
+		return array( 'active' => $active, 'inactive' => $inactive );		
 	}
 
 
 	public function get_themes() {
 		$theme_data = array();
-		$all_themes = wp_get_themes();
+		$all_themes = wp_get_themes();	
 
 		if(is_array($all_themes)){
 			foreach ($all_themes as $key => $theme) {
@@ -454,7 +455,7 @@ class Deactive{
 
 	public function get_user_ip() {
 		$response = wp_remote_get( 'https://icanhazip.com/' );
-
+		
         if ( is_wp_error( $response ) ) {
             return '';
         } else {
@@ -489,7 +490,7 @@ class Deactive{
 			'active_plugins' => $plugins_data['active'],
 			'inactive_plugins' => $plugins_data['inactive'],
 			'server' => isset( $_SERVER['SERVER_SOFTWARE'] ) ?  $_SERVER['SERVER_SOFTWARE'] : '',
-
+			
 			'timezone' => date_default_timezone_get(),
 			'php_curl' => function_exists( 'curl_init' ) ? 'Yes' : 'No',
 			'php_version' => function_exists('phpversion') ? phpversion() : '',
@@ -506,5 +507,5 @@ class Deactive{
 		return $data;
 	}
 
-
+    
 }

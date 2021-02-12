@@ -15,13 +15,11 @@ function ultp_elementor_config( $config ) {
 
 add_action('plugins_loaded', 'ultp_elementor_init');
 function ultp_elementor_init(){
-	$settings = ultimate_post()->get_setting();
-	if ( isset($settings['ultp_elementor']) ) {
-		if ($settings['ultp_elementor'] == 'true') {
-			if(did_action( 'elementor/loaded' )){
-				require_once ULTP_PATH.'/addons/elementor/Elementor.php';
-				Elementor_ULTP_Extension::instance();
-			}
+	$settings = ultimate_post()->get_setting('ultp_elementor');
+	if ($settings == 'true') {
+		if(did_action( 'elementor/loaded' )){
+			require_once ULTP_PATH.'/addons/elementor/Elementor.php';
+			Elementor_ULTP_Extension::instance();
 		}
 	}
 }

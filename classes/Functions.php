@@ -220,8 +220,8 @@ class Functions{
     public function get_image_html($url = '', $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         if( function_exists('ultimate_post_pro') ){
-            $addon_enable = ultimate_post()->get_setting();
-            if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
+            $addon_enable = ultimate_post()->get_setting('addons_imageloading');
+            if($addon_enable == 'true'){
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
                 return '<img loading="lazy" loading="lazy" '.$class.$alt.' '.ultimate_post()->get_size($size).' src="'.ultimate_post()->img_placeholder($size).'" data-src="'.$url.'"/>';    
             }else{
@@ -236,12 +236,13 @@ class Functions{
 
     public function get_image($attach_id, $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
+        $size = ( ultimate_post()->get_setting('disable_image_size') == 'yes' && strpos($size, 'ultp_layout_') !== false ) ? 'full' : $size;
         if( function_exists('ultimate_post_pro') ){
-            $addon_enable = ultimate_post()->get_setting();
-            if(isset($addon_enable['addons_imageloading']) && $addon_enable['addons_imageloading'] == 'true'){
+            $addon_enable = ultimate_post()->get_setting('addons_imageloading');
+            if ($addon_enable == 'true') {
                 $class = $class ? ' class="ultp-lazy '.$class.'" ' : ' class="ultp-lazy" ';
                 return '<img loading="lazy" '.$class.$alt.' '.ultimate_post()->get_size($size).' src="'.ultimate_post()->img_placeholder($size).'" data-src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
-            }else{
+            } else {
                 $class = $class ? ' class="'.$class.'" ' : '';
                 return '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
             }
@@ -261,6 +262,7 @@ class Functions{
             'container_width'   => '1140',
             'editor_container'  => 'full_width',
             'hide_import_btn'   => '',
+            'disable_image_size'=> '',
             'ultp_templates'    => 'true',
             'ultp_elementor'    => 'true'
         );
@@ -482,11 +484,7 @@ class Functions{
 
     public function loading(){
         $html = '';
-        $style = 'style1';
-        $option_data = ultimate_post()->get_setting();
-		if( isset($option_data['preloader_style']) ){
-			$style = $option_data['preloader_style'];
-        }
+        $style = ultimate_post()->get_setting('preloader_style');
         if( $style == 'style2' ){
             $html .= '<div class="ultp-loading-spinner" style="width:100%;height:100%"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>';//ultp-block-items-wrap
         } else {

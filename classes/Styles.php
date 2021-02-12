@@ -156,14 +156,12 @@ class Styles {
 
 	// Require CSS 
 	public function require_block_css(){
-		$option_data = ultimate_post()->get_setting();
-		if( isset($option_data['css_save_as']) ){
-			$save_as = $option_data['css_save_as'];
-			if ($save_as === 'filesystem') {
-				add_action('wp_enqueue_scripts', array($this, 'add_block_css_file'));
-			} else {
-				add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);	
-			}
+		$save_as = ultimate_post()->get_setting('css_save_as');
+		$save_as = $save_as ? $save_as : '';
+		if ($save_as === 'filesystem') {
+			add_action('wp_enqueue_scripts', array($this, 'add_block_css_file'));
+		} else {
+			add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);	
 		}
 	}
 

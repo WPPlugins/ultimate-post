@@ -3,7 +3,7 @@ namespace ULTP;
 defined('ABSPATH') || exit;
 class Notice {
     public function __construct(){
-		add_action('admin_notices', array($this, 'ultp_installation_notice_callback'));
+		//add_action('admin_notices', array($this, 'ultp_installation_notice_callback'));
 		add_action('wp_ajax_ultp_get_pro_notice', array($this, 'set_dismiss_notice_callback'));
 	}
 	// Dismiss Notice Callback

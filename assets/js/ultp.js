@@ -228,7 +228,7 @@
         });
     }
 
-    $('.ultp-pagination-ajax-action li').on('click', function(e){
+    $('.ultp-pagination-ajax-action li').off().on('click', function(e){
         e.preventDefault();
 
         let that    = $(this),
@@ -238,7 +238,7 @@
         let pageNum = 1;
         let pages = parents.attr('data-pages');
         
-        if( that.data('current') ){
+        if( that.attr('data-current') ){
             pageNum = Number(that.attr('data-current'))
             parents.attr('data-paged', pageNum).find('li').removeClass('pagination-active')
             serial(parents, pageNum, pages)
