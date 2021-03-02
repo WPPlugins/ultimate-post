@@ -11,6 +11,6 @@ $width = $width ? $width : '1140';
 			the_content();
 		endwhile;
 	?>
-<div>
+</div>
 <?php
 get_footer();

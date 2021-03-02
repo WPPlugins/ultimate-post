@@ -4,7 +4,7 @@ Tags: display post, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,7 +28,7 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 * Blog Post Grid
 * Blog Post Listing
 * Dynamic Post Slider
-* Post Carosel
+* Post Carousel
 * Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Custom Taxonomy, Taxonomy Filter and much more.
 
 ### Gutenberg Post Blocks Key Feature
@@ -182,6 +182,11 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Post Slider
 
 == Changelog ==
+
+= 2.2.5 - 02 March 2021 =
+* Fix: Gutenberg Post Blocks Template Issue
+* Update: Loading Style in Backend Editor
+* Fix: Carousel Spelling Issue
 
 = 2.2.4 - 12 February 2021 =
 * New: Disable Image Size Added
