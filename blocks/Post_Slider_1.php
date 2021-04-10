@@ -152,6 +152,10 @@ class Post_Slider_1{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'contentTag' => [
+                'type' => 'string',
+                'default' => 'div',
+            ],
             'openInTab' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -2137,11 +2141,12 @@ class Post_Slider_1{
     public function register() {
         register_block_type( 'ultimate-post/post-slider-1',
             array(
+                'title' => __('Post Slider #1', 'ultimate-post'),
+                'description' => __('Dynamic post slider with lots of settings.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Dynamic post slider with lots of settings.' ),
-                'keywords' => [__( 'Latest Post' ), __( 'Popular Post' ), __( 'Article' )],
                 'render_callback' =>  array($this, 'content')
-            ));
+            )
+        );
     }
 
     public function content($attr, $noAjax) {
@@ -2173,7 +2178,7 @@ class Post_Slider_1{
                             
                             include ULTP_PATH.'blocks/template/data.php';
 
-                            $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.'">';
+                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.'">';
                                 $post_loop .= '<div class="ultp-block-slider-wrap">';
 
                                     $post_loop .= '<div class="ultp-block-image-inner">';
@@ -2222,7 +2227,7 @@ class Post_Slider_1{
                                     $post_loop .= '</div>'; //.ultp-block-content
 
                                 $post_loop .= '</div>'; //.ultp-block-slider-wrap
-                            $post_loop .= '</div>'; //.ultp-block-item
+                            $post_loop .= '</'.$attr['contentTag'].'>'; //.ultp-block-item
 
                         endwhile;
 

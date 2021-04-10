@@ -4,7 +4,7 @@ Tags: display post, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,11 +12,18 @@ Gutenberg post Grid blocks allows you to display latest post, post grid, custom 
 
 == Description ==
 
-[Gutenberg Post Blocks](https://www.wpxpo.com/postx/) is a Gutenberg post block plugins for creating beautiful Gutenberg post grid blocks, post listing blocks, dynamic post slider blocks and post carousel blocks within a few seconds. It comes with default shortcode support so that you can easily integrate Gutenberg blocks within any existing page builder.
+[PostX](https://www.wpxpo.com/postx/) is an advanced all in one Post Blocks Building Tool.
+ 
+👉 Learn More About PostX(Pro): [All The Features of PostX](https://www.wpxpo.com/postx/) 🔥
+👉 Official PostX Demo: [Blocks Demo](https://ultp.wpxpo.com/blocks/) 💥 
+👉 Readymade Design Library: [Starter Packs](https://ultp.wpxpo.com/readymade-blocks/) 💪
 
-[🔥 Plugin Details](https://www.wpxpo.com/postx/) || [💥 Starter Packs](https://ultp.wpxpo.com/starter-packs/) || [😱 Upgrade Pro](https://www.wpxpo.com/postx/pricing/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4)
+PostX is highly customizable Gutenberg Post Block Plugins, anyone can create Post grid blocks, Post Listing Blocks, Post Slider Blocks, News Blocks, Magazine Blocks And Post Carousel Blocks with ease.
 
-[youtube https://www.youtube.com/watch?v=JZxIflYKOuM]
+[youtube https://www.youtube.com/watch?v=_GfXTvSdJTk]
+
+### 🔥 Best News, Magazine & Blog Building Tool
+PostX allows for the seamless creation and customization of Post Blocks, making it perfect for creating News-Based Websites, Magazines, Review Websites, Personal Blogs, Travel Blogs, Fashion Blogs, Viral News, Food Reviews, Recipe Blogs, etc.
 
 ### 🔥 Live Editable Gutenberg Blocks
 Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
@@ -37,10 +44,10 @@ These Gutenberg post blocks come with a lot of key features.
 
 * Category and Tag Filter in Gutenberg Blocks
 * Get Category Specific Color Options [PRO]
-* 17 beautifully Crafted Gutenberg Post Blocks
+* 18 beautifully Crafted Gutenberg Post Blocks
 * 1 Gutenberg Blocks for Post Slider
-* 64+ Readymade Block Design
-* 6+ Starter Packs
+* 80+ Readymade Block Design
+* 9+ Starter Packs
 * Blog Listing with ultimate controls
 * Post Grid with ultimate controls
 * Dynamic Post Slider with Animation
@@ -114,12 +121,17 @@ Category filter is the best element to show many contents in a small place. By c
     <li><a href="https://ultp.wpxpo.com/post-module-1/" target="_blank">Post Module #1 Blocks</a>: Display left big post with right small post in Gutenberg Blocks.</li>
     <li><a href="https://ultp.wpxpo.com/post-module-2/" target="_blank">Post Module #2 Blocks</a>: Display left big overlay post with right small post.</li>
     <li><a href="https://ultp.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1 Blocks</a>: Display dynamic slider from your blog post in Gutenberg Blocks.</li>
+    <li><a href="https://ultp.wpxpo.com/taxonomy/" target="_blank">Taxonomy Blocks</a>: Display caustom taxonomy as list or grid in Gutenberg Blocks.</li>
     <li><a href="https://ultp.wpxpo.com/heading/" target="_blank">Heading Blocks</a>: Display heading of a specific section with lot of premade design in Gutenberg Blocks.</li>
     <li><a href="https://ultp.wpxpo.com/image/" target="_blank">Image Blocks</a>: Display Image with lot of style, button and overlay in Gutenberg Post Blocks.</li>
 </ul>
 
 = Author =
 Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Blocks on Bitbucket](https://bitbucket.org/wpstabon/ultimate-post/src/master/) and join the party.
+
+= Liked PostX? =
+- Join our [Facebook Group](https://www.facebook.com/groups/gutenbergpostx).
+- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
 
 == Installation ==
 
@@ -174,14 +186,21 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Screenshots ==
 
-1. Panel Settings
-2. Post List
-3. Post Grid Overlay
-4. Post Grid 1
-5. Post Grid 2
-6. Post Slider
+1. Post Grid with Quick Query
+2. Post List with Pagination
+3. Post Slider
+4. Post Module & Filter
+5. Layout & Ready Design
+6. Starter Packs Import
 
 == Changelog ==
+
+= 2.2.6 - 06 April 2021 =
+* New: Taxonomy Blocks Added
+* New: Pagination Next Previous Text
+* New: HTML Tag Settings Add in Section
+* Update: Excerpt Limit 
+* Fix: Some Translation Issue
 
 = 2.2.5 - 02 March 2021 =
 * Fix: Gutenberg Post Blocks Template Issue

@@ -715,9 +715,9 @@ class Heading{
     public function register() {
         register_block_type( 'ultimate-post/heading',
             array(
+                'title' => __('Image', 'ultimate-post'),
+                'description' => __('Show heading or title with ultimate controls.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Show heading or title with ultimate controls.' ),
-                'keywords' => [ __( 'heading' ), __( 'title' ), __( 'section' ) ],
                 'render_callback' =>  array($this, 'content')
             )
         );

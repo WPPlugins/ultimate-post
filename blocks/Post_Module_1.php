@@ -147,6 +147,10 @@ class Post_Module_1{
                     ],
                 ],
             ],
+            'contentTag' => [
+                'type' => 'string',
+                'default' => 'div',
+            ],
             'openInTab' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -2400,9 +2404,9 @@ class Post_Module_1{
     public function register() {
         register_block_type( 'ultimate-post/post-module-1',
             array(
+                'title' => __('Post Module #1', 'ultimate-post'),
+                'description' => __('Listing your post with top big post.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Listing your post with top big post.' ),
-                'keywords' => [__( 'Post grid' ), __( 'post List' ), __( 'article' ), __('Post Module')],
                 'render_callback' =>  array($this, 'content')
             )
         );
@@ -2462,7 +2466,7 @@ class Post_Module_1{
 
                             include ULTP_PATH.'blocks/template/category.php';
 
-                            $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.'">';
+                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.'">';
 
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     if( has_post_thumbnail() && $attr['showImage'] ){
@@ -2514,7 +2518,7 @@ class Post_Module_1{
                                         }
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                            $post_loop .= '</div>';
+                            $post_loop .= '</'.$attr['contentTag'].'>';
                             
                             if($idx == 0) {
                                 $bigloop = $post_loop;

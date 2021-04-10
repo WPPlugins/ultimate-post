@@ -170,10 +170,13 @@ class Post_Grid_2{
                 'type' => 'boolean',
                 'default' => false,
             ],
-            
             'readMore' => [
                 'type' => 'boolean',
                 'default' => false,
+            ],
+            'contentTag' => [
+                'type' => 'string',
+                'default' => 'div',
             ],
             'openInTab' => [
                 'type' => 'boolean',
@@ -1730,6 +1733,17 @@ class Post_Grid_2{
                     ],
                 ],
             ],
+            'paginationText' => [
+                'type' => 'string',
+                'default' => 'Previous|Next',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'pagination']
+                        ]
+                    ]
+                ]
+            ],
             'paginationNav' => [
                 'type' => 'string',
                 'default' => 'textArrow',
@@ -2135,9 +2149,9 @@ class Post_Grid_2{
     public function register() {
         register_block_type( 'ultimate-post/post-grid-2',
             array(
+                'title' => __('Post Grid #2', 'ultimate-post'),
+                'description' => __('Post grid with gradient image overlay style.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Post grid with gradient image overlay style.' ),
-                'keywords' => [ __( 'grid' ), __( 'post' ), __( 'article' ), __('listing') ],
                 'render_callback' =>  array($this, 'content')
             ));
     }
@@ -2198,7 +2212,7 @@ class Post_Grid_2{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.($attr['titleAnimation'] ? ' ultp-animation-'.$attr['titleAnimation'] : '').'">';
+                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.($attr['titleAnimation'] ? ' ultp-animation-'.$attr['titleAnimation'] : '').'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap ultp-block-content-overlay">';
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
@@ -2255,7 +2269,7 @@ class Post_Grid_2{
                                         $post_loop .= '</div>';
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                            $post_loop .= '</div>';
+                            $post_loop .= '</'.$attr['contentTag'].'>';
                             $idx ++;
                         endwhile;
                         if($attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {

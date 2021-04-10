@@ -162,6 +162,7 @@ class ULTP_Initialization{
         require_once ULTP_PATH.'blocks/Image.php';
         require_once ULTP_PATH.'blocks/Post_Module_1.php';
         require_once ULTP_PATH.'blocks/Post_Module_2.php';
+        require_once ULTP_PATH.'blocks/Taxonomy.php';
         $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
         $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
         $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
@@ -178,6 +179,7 @@ class ULTP_Initialization{
         $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
         $this->all_blocks['ultimate-post_post-module-1'] = new \ULTP\blocks\Post_Module_1();
         $this->all_blocks['ultimate-post_post-module-2'] = new \ULTP\blocks\Post_Module_2();
+        $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
     }
 
     // Require Categories

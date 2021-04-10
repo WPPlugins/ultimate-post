@@ -138,6 +138,10 @@ class Post_List_1{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'contentTag' => [
+                'type' => 'string',
+                'default' => 'div',
+            ],
             'openInTab' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -1833,6 +1837,17 @@ class Post_List_1{
                     ],
                 ],
             ],
+            'paginationText' => [
+                'type' => 'string',
+                'default' => 'Previous|Next',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'pagination']
+                        ]
+                    ]
+                ]
+            ],
             'paginationNav' => [
                 'type' => 'string',
                 'default' => 'textArrow',
@@ -2244,11 +2259,12 @@ class Post_List_1{
     public function register() {
         register_block_type( 'ultimate-post/post-list-1',
             array(
+                'title' => __('Post List #1', 'ultimate-post'),
+                'description' => __('Listing your post with classic style.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Listing your post with classic style.' ),
-                'keywords' => [__( 'grid' ), __( 'post' ), __( 'article' ), __('listing')],
                 'render_callback' =>  array($this, 'content')
-            ));
+            )
+        );
     }
 
     public function content($attr, $noAjax) {
@@ -2306,7 +2322,7 @@ class Post_List_1{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.'">';
+                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     $post_loop .= '<div class="ultp-block-entry-heading">';
                                         // Category
@@ -2354,7 +2370,7 @@ class Post_List_1{
                                         }
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                            $post_loop .= '</div>';
+                            $post_loop .= '</'.$attr['contentTag'].'>';
                             $idx ++;
                         endwhile;
                         if($attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {

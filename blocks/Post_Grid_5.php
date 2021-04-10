@@ -168,6 +168,10 @@ class Post_Grid_5{
                 'type' => 'boolean',
                 'default' => false,
             ],
+            'contentTag' => [
+                'type' => 'string',
+                'default' => 'div',
+            ],
             'openInTab' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -2113,9 +2117,9 @@ class Post_Grid_5{
     public function register() {
         register_block_type( 'ultimate-post/post-grid-5',
             array(
+                'title' => __('Post Grid #5', 'ultimate-post'),
+                'description' => __('Post grid with left big posts overlay style.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
-                'description' => __( 'Post grid with left big posts overlay style.' ),
-                'keywords' => [__( 'grid' ), __( 'post' ), __( 'article' ), __('listing')],
                 'render_callback' =>  array($this, 'content')
             )
         );
@@ -2164,7 +2168,7 @@ class Post_Grid_5{
 
                             include ULTP_PATH.'blocks/template/category.php';
                             
-                            $post_loop .= '<div class="ultp-block-item post-id-'.$post_id.($attr['titleAnimation'] ? ' ultp-animation-'.$attr['titleAnimation'] : '').'">';
+                            $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.($attr['titleAnimation'] ? ' ultp-animation-'.$attr['titleAnimation'] : '').'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap ultp-block-content-overlay">';
 
                                     if( has_post_thumbnail() && $attr['showImage'] ){
@@ -2220,7 +2224,7 @@ class Post_Grid_5{
                                         $post_loop .= '</div>';
                                     $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                            $post_loop .= '</div>';
+                            $post_loop .= '</'.$attr['contentTag'].'>';
                             $idx ++;
                         endwhile;
     

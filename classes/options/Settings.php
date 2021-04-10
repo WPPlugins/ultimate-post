@@ -37,54 +37,63 @@ class Options_Settings{
      */
     public function get_option_settings(){
         return apply_filters('ultp_settings', array(
-            'css_save_as' => array(
-                'type' => 'select',
-                'label' => __('CSS Add Via', 'ultimate-post'),
-                'options' => array(
-                    'wp_head'   => __( 'Header - (Internal)','ultimate-post' ),
-                    'filesystem' => __( 'File System - (External)','ultimate-post' ),
-                ),
-                'default' => 'wp_head',
-                'desc' => __('Select where you want to save CSS.', 'ultimate-post')
-            ),
-            'preloader_style' => array(
-                'type' => 'select',
-                'label' => __('Preloader Style', 'ultimate-post'),
-                'options' => array(
-                    'style1' => __( 'Preloader Style 1','ultimate-post' ),
-                    'style2' => __( 'Preloader Style 2','ultimate-post' ),
-                ),
-                'default' => 'style1',
-                'desc' => __('Select Preloader Style.', 'ultimate-post')
-            ),
-            'container_width' => array(
-                'type' => 'number',
-                'label' => __('Container Width', 'ultimate-post'),
-                'default' => '1140',
-                'desc' => __('Change Container Width of the Page Template(Gutenberg Post Blocks Template).', 'ultimate-post')
-            ),
-            'editor_container' => array(
-                'type' => 'select',
-                'label' => __('Editor Container', 'ultimate-post'),
-                'options' => array(
-                    'full_width' => __( 'Full Width','ultimate-post' ),
-                    'theme_default' => __( 'Theme Default','ultimate-post' )
-                ),
-                'default' => 'full_width',
-                'desc' => __('Select Editor Container Width.', 'ultimate-post')
-            ),
-            'hide_import_btn' => array(
-                'type' => 'switch',
-                'label' => __('Hide Import Button', 'ultimate-post'),
-                'default' => '',
-                'desc' => __('Hide Import Layout Button from the Gutenberg Editor.', 'ultimate-post')
-            ),
-            'disable_image_size' => array(
-                'type' => 'switch',
-                'label' => __('Disable Image Size', 'ultimate-post'),
-                'default' => '',
-                'desc' => __('Disable Image Size of the Plugins.', 'ultimate-post')
-            ),
+            'general' => array(
+                'label' => __('General Settings', 'ultimate-post'),
+                'attr' => array(
+                    'general_heading' => array(
+                        'type'  => 'heading',
+                        'label' => __('General Settings', 'ultimate-post'),
+                    ),
+                    'css_save_as' => array(
+                        'type' => 'select',
+                        'label' => __('CSS Add Via', 'ultimate-post'),
+                        'options' => array(
+                            'wp_head'   => __( 'Header - (Internal)','ultimate-post' ),
+                            'filesystem' => __( 'File System - (External)','ultimate-post' ),
+                        ),
+                        'default' => 'wp_head',
+                        'desc' => __('Select where you want to save CSS.', 'ultimate-post')
+                    ),
+                    'preloader_style' => array(
+                        'type' => 'select',
+                        'label' => __('Preloader Style', 'ultimate-post'),
+                        'options' => array(
+                            'style1' => __( 'Preloader Style 1','ultimate-post' ),
+                            'style2' => __( 'Preloader Style 2','ultimate-post' ),
+                        ),
+                        'default' => 'style1',
+                        'desc' => __('Select Preloader Style.', 'ultimate-post')
+                    ),
+                    'container_width' => array(
+                        'type' => 'number',
+                        'label' => __('Container Width', 'ultimate-post'),
+                        'default' => '1140',
+                        'desc' => __('Change Container Width of the Page Template(Gutenberg Post Blocks Template).', 'ultimate-post')
+                    ),
+                    'editor_container' => array(
+                        'type' => 'select',
+                        'label' => __('Editor Container', 'ultimate-post'),
+                        'options' => array(
+                            'full_width' => __( 'Full Width','ultimate-post' ),
+                            'theme_default' => __( 'Theme Default','ultimate-post' )
+                        ),
+                        'default' => 'full_width',
+                        'desc' => __('Select Editor Container Width.', 'ultimate-post')
+                    ),
+                    'hide_import_btn' => array(
+                        'type' => 'switch',
+                        'label' => __('Hide Import Button', 'ultimate-post'),
+                        'default' => '',
+                        'desc' => __('Hide Import Layout Button from the Gutenberg Editor.', 'ultimate-post')
+                    ),
+                    'disable_image_size' => array(
+                        'type' => 'switch',
+                        'label' => __('Disable Image Size', 'ultimate-post'),
+                        'default' => '',
+                        'desc' => __('Disable Image Size of the Plugins.', 'ultimate-post')
+                    ),
+                )
+            )
         ));
     }
 
@@ -152,97 +161,138 @@ class Options_Settings{
     /**
      * Settings page output
      */
-    public function get_settings_data() {
+    public function get_settings_data( $data ) {
         $html = '';
         $option_data = ultimate_post()->get_setting();
-        $data = $this->get_option_settings();
-        $html .= '<div class="ultp-settings">';
-            $html .= '<input type="hidden" name="option_page" value="ultp_options" />';
-            $html .= '<input type="hidden" name="action" value="update" />';
-            $html .= wp_nonce_field( "ultp_options-options" );
-            foreach ($data as $key => $value) {
+        
+        foreach ($data as $key => $value) {
+            if ($value['type'] == 'hidden') {
+                $html .= '<input type="hidden" name="ultp_options['.$key.']" value="'.$value['value'].'"/>';
+            } else {
+                if ($value['type'] == 'heading') {
+                    $html .= '<h2 class="ultp-settings-heading">'.$value['label'].'</h2>';
+                    if ( isset($value['desc']) ) {
+                        $html .= '<div class="ultp-settings-subheading">'.$value['desc'].'</div>';
+                    }
+                }
                 $html .= '<div class="ultp-settings-wrap">';
-                    $html .= '<div class="ultp-settings-label">'.$value['label'].'</div>';
-                    $html .= '<div class="ultp-settings-field-wrap">';
-                        switch ($value['type']) {
+                if ($value['type'] != 'heading') {
+                    if (isset($value['label'])) {
+                        $html .= '<div class="ultp-settings-label">'.$value['label'].'</div>';
+                    }
+                }
+                $html .= '<div class="ultp-settings-field-wrap">';
+                switch ($value['type']) {
+                    case 'select':
+                        $html .= '<div class="ultp-settings-field">';
+                            $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
+                            $html .= '<select name="ultp_options['.$key.']">';
+                                foreach ( $value['options'] as $id => $label ) {
+                                    $html .= '<option value="'.$id.'" '.( $val == $id ? ' selected="selected"':'').'>';
+                                    $html .= strip_tags( $label );
+                                    $html .= '</option>';
+                                }
+                                $html .= '</select>';
+                            $html .= '<p class="description">'.$value['desc'].'</p>';
+                        $html .= '</div>';
+                        break;
 
-                            case 'select':
-                                $html .= '<div class="ultp-settings-field">';
-                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<select name="ultp_options['.$key.']">';
-                                        foreach ( $value['options'] as $id => $label ) {
-                                            $html .= '<option value="'.$id.'" '.( $val == $id ? ' selected="selected"':'').'>';
-                                            $html .= strip_tags( $label );
-                                            $html .= '</option>';
-                                        }
-                                        $html .= '</select>';
-                                    $html .= '<p class="description">'.$value['desc'].'</p>';
-                                $html .= '</div>';
-                                break;
+                    case 'color':
+                        $html .= '<div class="ultp-settings-field">';
+                            $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
+                            $html .= '<input name="ultp_options['.$key.']" value="'.$val.'" class="ultp-color-picker" />';
+                            $html .= '<p class="description">'.$value['desc'].'</p>';
+                        $html .= '</div>';
+                        break;
 
-                            case 'color':
-                                $html .= '<div class="ultp-settings-field">';
-                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input name="ultp_options['.$key.']" value="'.$val.'" class="ultp-color-picker" />';
-                                    $html .= '<p class="description">'.$value['desc'].'</p>';
-                                $html .= '</div>';
-                                break;
+                    case 'number':
+                        $html .= '<div class="ultp-settings-field">';
+                            $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
+                            $html .= '<input type="number" name="ultp_options['.$key.']" value="'.$val.'"/>';
+                            $html .= '<p class="description">'.$value['desc'].'</p>';
+                        $html .= '</div>';
+                        break;
 
-                            case 'number':
-                                $html .= '<div class="ultp-settings-field">';
-                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input type="number" name="ultp_options['.$key.']" value="'.$val.'"/>';
-                                    $html .= '<p class="description">'.$value['desc'].'</p>';
-                                $html .= '</div>';
-                                break;
+                    case 'switch':
+                        $html .= '<div class="ultp-settings-field ultp-settings-field-inline">';
+                            $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
+                            $html .= '<input type="checkbox" value="yes" name="ultp_options['.$key.']" '.($val == 'yes' ? 'checked' : '').' />';
+                            $html .= '<p class="description">'.$value['desc'].'</p>';
+                        $html .= '</div>';
+                        break;
 
-                            case 'switch':
-                                $html .= '<div class="ultp-settings-field ultp-settings-field-inline">';
-                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input type="checkbox" value="yes" name="ultp_options['.$key.']" '.($val == 'yes' ? 'checked' : '').' />';
-                                    $html .= '<p class="description">'.$value['desc'].'</p>';
-                                $html .= '</div>';
-                                break;
+                    case 'multiselect':
+                        $html .= '<div class="ultp-settings-field">';
+                        $saved_val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : []);
+                            $html .= '<select style="height:190px;" name="ultp_options['.$key.'][]" multiple>';
+                            if (!empty($value['options'])) {
+                                foreach ($value['options'] as $val) {
+                                    if (!empty($saved_val) && is_array($saved_val)) {
+                                        $html .= '<option value="'.$val.'" '.(in_array( $val , $saved_val ) ? 'selected' : '' ).'>'.$val.'</option>';
+                                    } else {
+                                        $html .= '<option value="'.$val.'">'.$val.'</option>';
+                                    }
+                                }
+                            }
+                            $html .= ' </select>';
+                        $html .= '</div>';
+                        break;
 
-                            default:
-                                # code...
-                                break;
-
-                        }
-                    $html .= '</div>';
-                $html .= '</div>';        
+                    default:
+                        # code...
+                        break;
+                }
+                $html .= '</div>';
+                $html .= '</div>';
             }
-            $html .= '<div class="ultp-settings-wrap ultp-submit-button">';
-            $html .= '<div></div>'.get_submit_button();
-            $html .= '</div>';
+        }
 
-        $html .= '</div>';
-        echo '<form method="post" action="options.php">'.$html.'</form>';
+        echo $html;
     }
 
     /**
      * Settings page output
      */
-    public function create_admin_page() { ?>
+    public function create_admin_page() { 
+        $data = self::get_option_settings();
+        ?>
         <div class="ultp-option-body">
         
             <?php require_once ULTP_PATH . 'classes/options/Heading.php'; ?>
 
-            <?php $section = isset($_GET['tab']) ? $_GET['tab'] :'settings'; ?>
+            <?php $section = isset($_GET['tab']) ? $_GET['tab'] :'general'; ?>
             <div class="ultp-tab-wrap">
                 <div class="ultp-tab-title-wrap">
-                    <div data-title="settings" class="ultp-tab-title<?php if($section == 'settings'){ echo ' active'; } ?>"><?php _e('General Settings', 'ultimate-post'); ?></div>
+                    <?php foreach ($data as $key => $value) { 
+                        if (isset($value['label'])) { ?>
+                            <div data-title="<?php echo $key; ?>" class="ultp-tab-title<?php if($section == $key){ echo ' active'; } ?>"><?php echo $value['label']; ?></div>
+                        <?php } 
+                    } ?>
                     <div data-title="changelog" class="ultp-tab-title<?php if($section == 'changelog'){ echo ' active'; } ?>"><?php _e('Changelog', 'ultimate-post'); ?></div>
                 </div>
                 <div class="ultp-content-wrap">
-                    <div class="ultp-tab-content<?php if($section == 'settings'){ echo ' active'; } ?>"><!-- #Settings Content -->
-                        <div class="ultp-overview"><!-- #Settings Content --> 
-                            <?php $this->get_settings_data(); ?>
+                    <form method="post" action="options.php">
+                        <div class="ultp-settings">
+                            <input type="hidden" name="option_page" value="ultp_options" />
+                            <input type="hidden" name="action" value="update" />
+                            <?php echo wp_nonce_field( "ultp_options-options" ); ?>
+                            <?php foreach ($data as $key => $value) {
+                                if (isset($value['attr'])) { ?>
+                                    <div class="ultp-tab-content<?php if($section == $key){ echo ' active'; } ?>">
+                                        <div class="ultp-tab-overview">
+                                            <?php $this->get_settings_data( $value['attr'] ); ?>
+                                        </div>
+                                    </div>
+                                <?php }
+                            } ?>
+                            <div class="ultp-tab-content<?php if($section == 'changelog'){ echo ' active'; } ?>"><!-- #Changelog Content -->
+                                <?php $this->get_changelog_data(); ?>
+                            </div>
+                            <div class="wopb-settings-wrap wopb-submit-button">
+                                <div></div><?php echo get_submit_button(); ?>
+                            </div>
                         </div>
-                    </div>
-                    <div class="ultp-tab-content<?php if($section == 'changelog'){ echo ' active'; } ?>"><!-- #Changelog Content -->
-                        <?php $this->get_changelog_data(); ?>
-                    </div>
+                    </form>
                 </div>
             </div>
             
@@ -251,9 +301,9 @@ class Options_Settings{
                     jQuery( document ).on( "click", '.ultp-tab-title', function(e){ 
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
-                        let refresh = window.location.protocol + "//" + window.location.host + window.location.pathname + '?page=ultp-settings&tab='+jQuery(this).data('title');
+                        let refresh = window.location.protocol + "//" + window.location.host + window.location.pathname + '?page=ultp-option-settings&tab='+jQuery(this).data('title');
                         window.history.pushState({ path: refresh }, '', refresh);
-                        jQuery('input[name=_wp_http_referer]').val(window.location.pathname + '?page=ultp-settings&tab=settings');
+                        jQuery('input[name=_wp_http_referer]').val(window.location.pathname + '?page=ultp-option-settings&tab=settings');
                     });
                 });
             </script>

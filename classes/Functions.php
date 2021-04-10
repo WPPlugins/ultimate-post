@@ -359,7 +359,7 @@ class Functions{
 
     public function get_page_number($attr, $post_number) {
         if($post_number > 0){
-            $post_per_page = isset($attr['queryNumber']) ? $attr['queryNumber'] : 3;
+            $post_per_page = isset($attr['queryNumber']) ? ($attr['queryNumber'] ? $attr['queryNumber'] : 1) : 3;
             $pages = ceil($post_number/$post_per_page);
             return $pages ? $pages : 1;
         }else{
@@ -384,7 +384,7 @@ class Functions{
 
 
     // Pagination
-    public function pagination($pages = '', $paginationNav, $range = 1) {
+    public function pagination($pages = '', $paginationNav, $paginationText = '') {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -398,12 +398,16 @@ class Functions{
         }
         $data = ($paged>=3?[($paged-1),$paged,$paged+1]:[1,2,3]);
 
+        $paginationText = explode('|', $paginationText);
+
+        $prev_text = isset($paginationText[0]) ? $paginationText[0] : __("Previous", "ultimate-post");
+        $next_text = isset($paginationText[1]) ? $paginationText[1] : __("Next", "ultimate-post");
  
         if(1 != $pages) {
             $html .= '<ul class="ultp-pagination">';            
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
-                    $html .= '<li class="ultp-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.ultimate_post()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow'?__("Previous", "ultimate-post"):"").'</a></li>';
+                    $html .= '<li class="ultp-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.ultimate_post()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? $prev_text : "").'</a></li>';
                 }
                 if($pages > 4){
                     $html .= '<li class="ultp-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.get_pagenum_link(1).'">1</a></li>';
@@ -423,7 +427,7 @@ class Functions{
                     $html .= '<li class="ultp-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.$pages.'"><a href="'.get_pagenum_link($pages).'">'.$pages.'</a></li>';
                 }
                 if ($paged != $pages) {
-                    $html .= '<li class="ultp-next-page-numbers"><a href="'.get_pagenum_link($paged + 1).'">'.($paginationNav == 'textArrow' ? __("Next", "ultimate-post") : "").ultimate_post()->svg_icon('rightAngle2').'</a></li>';
+                    $html .= '<li class="ultp-next-page-numbers"><a href="'.get_pagenum_link($paged + 1).'">'.($paginationNav == 'textArrow' ? $next_text : "").ultimate_post()->svg_icon('rightAngle2').'</a></li>';
                 }
             $html .= '</ul>';
         }
@@ -459,6 +463,68 @@ class Functions{
         if( !empty($terms) ){
             foreach ($terms as $val) {
                 $data[$val->slug] = $val->name;
+            }
+        }
+        return $data;
+    }
+
+    public function get_tax_data($terms) {
+        $temp = array();
+        $image = '';
+        $thumbnail_id = get_term_meta( $terms->term_id, 'ultp_category_image', true ); 
+        if( $thumbnail_id ){
+            $image = wp_get_attachment_url( $thumbnail_id ); 
+        }
+        $temp['url'] = get_term_link($terms);
+        $temp['name'] = $terms->name;
+        $temp['desc'] = $terms->description;
+        $temp['count'] = $terms->count;
+        $temp['image'] = $image;
+        $color = get_term_meta($terms->term_id, 'ultp_category_color', true);
+        $temp['color'] = $color == 1 ? '#1740f5' : $color;
+        return $temp;
+    }
+
+    public function get_category_data($catSlug, $number = 40, $type = '', $tax_slug = 'category') {
+        $data = array();
+        if($type == 'child'){
+            $image = '';
+            if (!empty($catSlug)) {
+                foreach ($catSlug as $cat) {
+                    $parent_term = get_term_by('slug', $cat, $tax_slug);
+                    if (!empty($parent_term)) {
+                        $term_data = get_terms($tax_slug, array( 
+                            'hide_empty' => true,
+                            'parent' => $parent_term->term_id
+                        ));
+                        if (!empty($term_data)) {
+                            foreach ($term_data as $terms) {
+                                $data[] = $this->get_tax_data($terms);
+                            }
+                        }
+                    }
+                }
+            }
+        } else if ($type == 'parent') {
+            $term_data = get_terms( $tax_slug, array( 'hide_empty' => true, 'number' => $number, 'parent' => 0 ) );
+            if (!empty($term_data)) {
+                foreach ($term_data as $terms) {
+                    $data[] = $this->get_tax_data($terms);
+                }
+            }
+        } else if ($type == 'custom') {
+            foreach ($catSlug as $cat) {
+                $terms = get_term_by('slug', $cat, $tax_slug);
+                if (!empty($terms)) {
+                    $data[] = $this->get_tax_data($terms);
+                }
+            }
+        } else {
+            $term_data = get_terms($tax_slug, array('hide_empty' => true, 'number' => $number));
+            if (!empty($term_data)) {
+                foreach ($term_data as $terms) {
+                    $data[] = $this->get_tax_data($terms);
+                }
             }
         }
         return $data;

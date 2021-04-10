@@ -36,7 +36,7 @@ function ultp_register_route() {
     );
     register_rest_route( 'ultp', 'specific_taxonomy', array(
             'methods' => WP_REST_Server::READABLE,
-            'args' => array('taxonomy' => [], 'wpnonce' => []),
+            'args' => array('taxType' => [], 'taxSlug' => [], 'taxValue' => [], 'queryNumber' => [], 'wpnonce' => []),
             'callback' => 'ultp_route_taxonomy_info_data',
             'permission_callback' => '__return_true'
         )
@@ -206,13 +206,12 @@ function ultp_route_taxonomy_data($prams) {
         $data[$post_type_slug] = $data_term;
     }
     return rest_ensure_response($data);
-    // return rest_ensure_response(ultimate_post()->taxonomy($prams['taxonomy']));
 }
 
 function ultp_route_taxonomy_info_data($prams) {
     if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce')) {
         return rest_ensure_response([]);
     }
-    
-    return rest_ensure_response(ultimate_post()->taxonomy($prams['taxonomy']));
+
+    return rest_ensure_response( ultimate_post()->get_category_data(json_decode($prams['taxValue']), $prams['queryNumber'], $prams['taxType'], $prams['taxSlug']) );
 }

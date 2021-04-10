@@ -120,6 +120,7 @@ class Styles {
 					unlink($dir.$filename);
 				}
 				delete_post_meta($post_id, '_ultp_css');
+				return ['success' => true, 'message' => __('Data Delete Done', 'ultimate-post')];
 			}
 		}catch(Exception $e){
 			return [ 'success'=> false, 'message'=> $e->getMessage() ];
