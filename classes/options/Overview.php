@@ -39,7 +39,7 @@ class Options_Overview{
                         <div class="ultp-admin-sidebar">
                             <div class="ultp-sidebar ultp-admin-card">
                                 <h3><?php esc_html_e('Plugins Feature', 'ultimate-post'); ?></h3>
-                                <p><?php esc_html_e('Gutenberg Post Block plugin helps to create beautiful post grid, post listing, dynamic post slider and post carousel within a few seconds.', 'ultimate-post'); ?></p>
+                                <p><?php esc_html_e('PostX plugin helps to create beautiful post grid, post listing, dynamic post slider and post carousel within a few seconds.', 'ultimate-post'); ?></p>
                                 <ul class="ultp-sidebar-list">
                                     <li><?php esc_html_e('Custom Taxonomy Support.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Block Layout Options.', 'ultimate-post'); ?></li>
@@ -84,7 +84,7 @@ class Options_Overview{
                         </div>
                         <div class="ultp-featured-content">     
                             <h4><?php _e('Design Library', 'ultimate-post'); ?></h4> 
-                            <p><?php _e('Gutenberg Post Blocks comes with a rich and beautiful ready-made starter pack and design library. It helps you create a beautiful website without the knowledge of web design.', 'ultimate-post'); ?></p>       
+                            <p><?php _e('PostX comes with a rich and beautiful ready-made starter pack and design library. It helps you create a beautiful website without the knowledge of web design.', 'ultimate-post'); ?></p>       
                             <a class="ultp-btn ultp-btn-primary" target="_blank" href="https://ultp.wpxpo.com/starter-packs/"><?php _e('Explore Details', 'ultimate-post'); ?></a>
                         </div>
                     </div>
@@ -109,7 +109,7 @@ class Options_Overview{
                                 </div>   
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Advanced Pagination Options', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Gutenberg Post Blocks comes with an AJAX-powered Pagination system, that’s why content is loaded without reloading the whole page.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('PostX comes with an AJAX-powered Pagination system, that’s why content is loaded without reloading the whole page.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>
                             <div class="ultp-feature-item">    
@@ -118,7 +118,7 @@ class Options_Overview{
                                 </div>
                                 <div class="ultp-feature-content">    
                                     <h4><?php _e('Awesome Typography Control', 'ultimate-post'); ?></h4> 
-                                    <div><?php _e('Typography is one of the major concerns for readability. Gutenberg Post Blocks accumulates all the Google free fonts in one place for your convenience.', 'ultimate-post'); ?></div>
+                                    <div><?php _e('Typography is one of the major concerns for readability. PostX accumulates all the Google free fonts in one place for your convenience.', 'ultimate-post'); ?></div>
                                 </div>
                             </div>
                             <div class="ultp-feature-item"> 

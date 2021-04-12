@@ -1,15 +1,36 @@
 <?php
+/**
+ * Styles Add and Style REST API Action.
+ * 
+ * @package ULTP\Styles
+ * @since v.1.0.0
+ */
 namespace ULTP;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Styles class.
+ */
 class Styles {
+
+	/**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct(){
 		$this->require_block_css();
 		add_action('rest_api_init', array($this, 'save_block_css_callback'));
 	}
 
-	// API Routes for save CSS
+
+	/**
+	 * REST API Action
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function save_block_css_callback(){
 		register_rest_route(
 			'ultp/v1', 
@@ -25,7 +46,6 @@ class Styles {
 				)
 			)
 		);
-		
 		register_rest_route(
 			'ultp/v1',
 			'/get_posts/',
@@ -40,7 +60,6 @@ class Styles {
 				)
 			)
 		);
-
 		register_rest_route(
 			'ultp/v1',
 			'/appened_css/',
@@ -55,9 +74,16 @@ class Styles {
 				)
 			)
 		);
-
 	}
 
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function appened_css_call($server) {
 			$post = $server->get_params();
 			$css = $post['inner_css'];
@@ -79,6 +105,14 @@ class Styles {
 			}
 	}
 
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function get_posts_call($server) {
 		$post = $server->get_params();
 		if (isset($post['postId'])) {
@@ -88,7 +122,14 @@ class Styles {
 		}
 	}
 
-	// Save CSS Action in File
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function  save_block_content_css($request){
 		try{
 			global $wp_filesystem;
@@ -113,7 +154,7 @@ class Styles {
 					throw new Exception(__('CSS can not be saved due to permission!!!', 'ultimate-post')); 
 				}
 				update_post_meta($post_id, '_ultp_css', $ultp_block_css);
-				return ['success'=>true, 'message'=>__('Gutenberg Post block css file has been updated.', 'ultimate-post')];
+				return ['success'=>true, 'message'=>__('PostX css file has been updated.', 'ultimate-post')];
 			} else {
 				delete_post_meta($post_id, '_ultp_active');
 				if (file_exists($dir.$filename)) {
@@ -127,7 +168,14 @@ class Styles {
         }
 	}
 
-	// Save Import CSS in the top of the File
+	
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param STRING | CSS (STRING)
+	 * @return STRING | Generated CSS
+	 */
 	public function set_top_css($get_css = ''){
 		$css_url = "@import url('https://fonts.googleapis.com/css?family=";
 		$font_exists = substr_count($get_css, $css_url);
@@ -155,7 +203,12 @@ class Styles {
 	}
 
 
-	// Require CSS 
+	/**
+	 * Enqueue CSS in HEAD or as a File
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */ 
 	public function require_block_css(){
 		$save_as = ultimate_post()->get_setting('css_save_as');
 		$save_as = $save_as ? $save_as : '';
@@ -166,15 +219,25 @@ class Styles {
 		}
 	}
 
-
-	// Set CSS in File
+	
+	/**
+	 * Set CSS as File
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function add_block_css_file(){
         $post_id = get_the_ID();
 		ultimate_post()->set_css_style($post_id);
 	}
 
 
-	// Set Inline CSS in Head
+	/**
+	 * Set Inline CSS in Head
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function add_block_inline_css(){
         $post_id = get_the_ID();
 		if( $post_id ){ 

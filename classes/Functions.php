@@ -1,14 +1,35 @@
 <?php
+/**
+ * Common Functions.
+ * 
+ * @package ULTP\Functions
+ * @since v.1.0.0
+ */
 namespace ULTP;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Functions class.
+ */
 class Functions{
 
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct(){
         $GLOBALS['ultp_settings'] = get_option('ultp_options');
     }
 
+
+    /**
+	 * Set Link with the Parameters
+     * 
+     * @since v.1.1.0
+	 * @return STRING | URL with Arg
+	 */
     public function get_premium_link( $url = 'https://www.wpxpo.com/postx/' ) {
         $affiliate_id = apply_filters( 'ultp_affiliate_id', FALSE );
         $arg = array( 'utm_source' => 'go_premium' );
@@ -19,7 +40,12 @@ class Functions{
     }
 
 
-    // Get Size of the Image
+    /**
+	 * Get Width and Height of the Image
+     * 
+     * @since v.1.1.0
+	 * @return STRING | Image Size
+	 */
     public function get_size($name = ''){
         global $_wp_additional_image_sizes;
         $image_size = $name ? ( isset($_wp_additional_image_sizes[$name]) ? $_wp_additional_image_sizes[$name] : array_values($_wp_additional_image_sizes)[0] ) : array_values($_wp_additional_image_sizes)[0];
@@ -27,7 +53,13 @@ class Functions{
         return ' width="'.$image_size['width'].'" height="'.$image_size['height'].'" ';
     }
 
-    // Image Placeholder
+
+    /**
+	 * Image Placeholder
+     * 
+     * @since v.1.1.0
+	 * @return STRING | Image Placeholder
+	 */
     public function img_placeholder($type = 'small') {
         switch ($type) {
             case 'small':
@@ -52,7 +84,13 @@ class Functions{
         }
     }
 
-    // Quick Query
+    
+    /**
+	 * Quick Query
+     * 
+     * @since v.1.1.0
+	 * @return ARRAY | Query Arg
+	 */
     public function get_quick_query($prams, $args) {
         switch ($prams['queryQuick']) {
             case 'sticky_posts':
@@ -145,6 +183,13 @@ class Functions{
         return $args;
     }
 
+
+    /**
+	 * Get All Reusable ID
+     * 
+     * @since v.1.1.0
+	 * @return ARRAY | Query Arg
+	 */
     public function reusable_id($post_id){
         $reusable_id = array();
         if($post_id){
@@ -161,6 +206,13 @@ class Functions{
         return $reusable_id;
     }
     
+
+    /**
+	 * Set CSS Style
+     * 
+     * @since v.1.1.0
+	 * @return ARRAY | Query Arg
+	 */
     public function set_css_style($post_id){
         if( $post_id ){
 			$upload_dir_url = wp_get_upload_dir();
@@ -199,6 +251,14 @@ class Functions{
 		}
     }
 
+
+    /**
+	 * Get Global Plugin Settings
+     * 
+     * @since v.1.0.0
+     * @param STRING | Key of the Option
+	 * @return ARRAY | STRING
+	 */
     public function get_setting($key = ''){
         $data = $GLOBALS['ultp_settings'];
         if ($key != '') {
@@ -208,6 +268,14 @@ class Functions{
         }
     }
 
+
+    /**
+	 * Set Option Settings
+     * 
+     * @since v.1.0.0
+     * @param STRING | Key of the Option (STRING), Value (STRING)
+	 * @return NULL
+	 */
     public function set_setting($key = '', $val = '') {
         if($key != ''){
             $data = $GLOBALS['ultp_settings'];
@@ -217,6 +285,14 @@ class Functions{
         }
     }
 
+
+    /**
+	 * Get Image HTML
+     * 
+     * @since v.1.0.0
+     * @param  | URL (STRING) | size (STRING) | class (STRING) | alt (STRING) 
+	 * @return STRING
+	 */
     public function get_image_html($url = '', $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         if( function_exists('ultimate_post_pro') ){
@@ -234,6 +310,14 @@ class Functions{
         }
     }
 
+
+    /**
+	 * Get Image HTML
+     * 
+     * @since v.1.0.0
+     * @param  | Attach ID (STRING) | size (STRING) | class (STRING) | alt (STRING) 
+	 * @return STRING
+	 */
     public function get_image($attach_id, $size = 'full', $class = '', $alt = ''){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         $size = ( ultimate_post()->get_setting('disable_image_size') == 'yes' && strpos($size, 'ultp_layout_') !== false ) ? 'full' : $size;
@@ -252,7 +336,13 @@ class Functions{
         }
     }
 
-    // Init data
+    
+    /**
+	 * Setup Initial Data Set
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function init_set_data(){
         $data = get_option( 'ultp_options', array() );
         $init_data = array(
@@ -268,7 +358,7 @@ class Functions{
         );
         if (empty($data)) {
             update_option('ultp_options', $init_data);
-            $GLOBALS['wopb_settings'] = $init_data;
+            $GLOBALS['ultp_settings'] = $init_data;
         } else {
             foreach ($init_data as $key => $single) {
                 if (!isset($data[$key])) {
@@ -276,16 +366,30 @@ class Functions{
                 }
             }
             update_option('ultp_options', $data);
-            $GLOBALS['wopb_settings'] = $data;
+            $GLOBALS['ultp_settings'] = $data;
         }
     }
 
-    // Excerpt
+    
+    /**
+	 * Get Excerpt Text
+     * 
+     * @since v.1.0.0
+     * @param  | Post ID (STRING) | Limit (NUMBER)
+	 * @return STRING
+	 */
     public function excerpt( $post_id, $limit = 55 ) {
         return apply_filters( 'the_excerpt', wp_trim_words( get_the_content( $post_id ) , $limit ) );
     }
 
-    // Query Builder
+    
+    /**
+	 * Query Builder 
+     * 
+     * @since v.1.0.0
+     * @param ARRAY | Attribute of the Query
+	 * @return ARRAY
+	 */
     public function get_query($attr) {
         $query_args = array(
             'posts_per_page'    => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
@@ -357,6 +461,13 @@ class Functions{
     }
 
 
+    /**
+	 * Get Page Number
+     * 
+     * @since v.1.0.0
+     * @param | Attribute of the Query(ARRAY) | Post Number(ARRAY)
+	 * @return ARRAY
+	 */
     public function get_page_number($attr, $post_number) {
         if($post_number > 0){
             $post_per_page = isset($attr['queryNumber']) ? ($attr['queryNumber'] ? $attr['queryNumber'] : 1) : 3;
@@ -367,6 +478,14 @@ class Functions{
         }
     }
 
+
+    /**
+	 * Get Image Size
+     * 
+     * @since v.1.0.0
+     * @param | Attribute of the Query(ARRAY) | Post Number(ARRAY)
+	 * @return ARRAY
+	 */
     public function get_image_size() {
         $sizes = get_intermediate_image_sizes();
         $filter = array('full' => 'Full');
@@ -377,13 +496,26 @@ class Functions{
     }
 
 
+    /**
+	 * Get All PostType Registered
+     * 
+     * @since v.1.0.0
+     * @param | Attribute of the Query(ARRAY) | Post Number(ARRAY)
+	 * @return ARRAY
+	 */
     public function get_post_type() {
         $post_type = get_post_types( '', 'names' );
         return array_diff($post_type, array( 'attachment', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block' ));
     }
 
 
-    // Pagination
+    /**
+	 * Get Pagination HTML
+     * 
+     * @since v.1.0.0
+     * @param | pages (NUMBER) | Pagination Nav (STRING) | Pagination Text |
+	 * @return STRING
+	 */
     public function pagination($pages = '', $paginationNav, $paginationText = '') {
         $html = '';
         $showitems = 3;
@@ -434,6 +566,14 @@ class Functions{
         return $html;
     }
 
+
+    /**
+	 * Get Excerpt Word
+     * 
+     * @since v.1.0.0
+     * @param NUMBER | Character Length
+	 * @return STRING
+	 */
     public function excerpt_word($charlength = 200) {
         $html = '';
         $charlength++;
@@ -455,6 +595,13 @@ class Functions{
     }
 
 
+    /**
+	 * Get Taxonomy Lists
+     * 
+     * @since v.1.0.0
+     * @param STRING | Taxonomy Slug
+	 * @return ARRAY
+	 */
     public function taxonomy( $prams = 'category' ) {
         $data = array();
         $terms = get_terms( $prams, array(
@@ -462,12 +609,20 @@ class Functions{
         ));
         if( !empty($terms) ){
             foreach ($terms as $val) {
-                $data[$val->slug] = $val->name;
+                $data[urldecode_deep($val->slug)] = $val->name;
             }
         }
         return $data;
     }
 
+
+    /**
+	 * Get Taxonomy Data Lists
+     * 
+     * @since v.1.0.0
+     * @param OBJECT | Taxonomy Object
+	 * @return ARRAY
+	 */
     public function get_tax_data($terms) {
         $temp = array();
         $image = '';
@@ -531,6 +686,13 @@ class Functions{
     }
 
 
+    /**
+	 * Get Next Previous HTML
+     * 
+     * @since v.1.0.0
+     * @param OBJECT | Taxonomy Object
+	 * @return STRING
+	 */
     public function next_prev() {
         $html = '';
         $html .= '<ul>';
@@ -548,6 +710,14 @@ class Functions{
         return $html;
     }
 
+
+    /**
+	 * Get Loading HTML
+     * 
+     * @since v.1.0.0
+     * @param NULL
+	 * @return STRING
+	 */
     public function loading(){
         $html = '';
         $style = ultimate_post()->get_setting('preloader_style');
@@ -559,6 +729,14 @@ class Functions{
         return '<div class="ultp-loading">'.$html.'</div>';
     }
 
+
+    /**
+	 * Get Filter HTML
+     * 
+     * @since v.1.0.0
+     * @param | Filter Text (STRING) | Filter Type (STRING) | Filter Value (ARRAY) | Filter Cat (ARRAY) | Filter Tag (ARRAY) |
+	 * @return STRING
+	 */
     public function filter($filterText = '', $filterType = '', $filterValue = '[]', $filterCat = [], $filterTag = []){
         $html = '';
         $html .= '<ul class="ultp-flex-menu">';
@@ -579,8 +757,15 @@ class Functions{
         return $html;
     }
 
-    public function svg_icon($icons = ''){
 
+    /**
+	 * Get SVG Icon
+     * 
+     * @since v.1.0.0
+     * @param STRING | Icon Key
+	 * @return STRING | Icon SVG
+	 */
+    public function svg_icon($icons = ''){
         $icon_lists = array(
             'eye' 			=> file_get_contents(ULTP_PATH.'assets/img/svg/eye.svg'),
             'user' 			=> file_get_contents(ULTP_PATH.'assets/img/svg/user.svg'),

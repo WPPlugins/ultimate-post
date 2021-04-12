@@ -68,7 +68,7 @@ class Options_Settings{
                         'type' => 'number',
                         'label' => __('Container Width', 'ultimate-post'),
                         'default' => '1140',
-                        'desc' => __('Change Container Width of the Page Template(Gutenberg Post Blocks Template).', 'ultimate-post')
+                        'desc' => __('Change Container Width of the Page Template(PostX Template).', 'ultimate-post')
                     ),
                     'editor_container' => array(
                         'type' => 'select',
@@ -288,7 +288,7 @@ class Options_Settings{
                             <div class="ultp-tab-content<?php if($section == 'changelog'){ echo ' active'; } ?>"><!-- #Changelog Content -->
                                 <?php $this->get_changelog_data(); ?>
                             </div>
-                            <div class="wopb-settings-wrap wopb-submit-button">
+                            <div class="ultp-settings-wrap ultp-submit-button">
                                 <div></div><?php echo get_submit_button(); ?>
                             </div>
                         </div>

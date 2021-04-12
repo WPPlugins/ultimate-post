@@ -45,7 +45,7 @@
         actionBtn.attr( 'target', '_blank' )
     }
 
-    // Add URL for Gutenberg Post Blocks
+    // Add URL for PostX
     $(document).on('click', '#plugin-information-content ul > li > a', function(e){
         const URL = $(this).attr('href');
         if (URL.includes('downloads/gutenberg-post-blocks-pro')) {

@@ -1,12 +1,26 @@
 <?php
+/**
+ * Initialization Action.
+ * 
+ * @package ULTP\Notice
+ * @since v.1.1.0
+ */
 namespace ULTP;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Initialization class.
+ */
 class ULTP_Initialization{
 
     private $all_blocks;
 
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.1.0
+	 */
     public function __construct(){
         $this->compatibility_check();
         $this->requires(); // Include Necessary Files
@@ -35,10 +49,24 @@ class ULTP_Initialization{
         add_action( 'after_switch_theme', array( $this, 'wpxpo_swithch_thememe' ) );
     }
 
+
+    /**
+	 * Theme Switch Callback
+     * 
+     * @since v.1.1.0
+	 * @return NULL
+	 */
     public function wpxpo_swithch_thememe () {
         $this->check_theme_compatibility();   
     }
 
+    
+    /**
+	 * Theme Compatibility Action
+     * 
+     * @since v.1.1.0
+	 * @return NULL
+	 */
     public function check_theme_compatibility() {
         $licence = apply_filters( 'ultp_theme_integration' , FALSE);
         $theme = get_transient( 'ulpt_theme_enable' );
@@ -72,11 +100,25 @@ class ULTP_Initialization{
         }
     }
 
+
+    /**
+	 * Check Compatibility
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function compatibility_check(){
         require_once ULTP_PATH.'classes/Compatibility.php';
         new \ULTP\Compatibility();
     }
 
+
+    /**
+	 * Option Panel CSS and JS Scripts
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function register_scripts_option_panel_callback(){
         wp_enqueue_style('wp-color-picker');
         wp_enqueue_script('wp-color-picker');
@@ -89,6 +131,13 @@ class ULTP_Initialization{
         ));
     }
 
+
+    /**
+	 * Common Frontend and Backend CSS and JS Scripts
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function register_scripts_common(){
         wp_enqueue_style('ultp-style', ULTP_URL.'assets/css/style.min.css', array(), ULTP_VER );
         wp_enqueue_script('ultp-script', ULTP_URL.'assets/js/ultp.min.js', array('jquery'), ULTP_VER, true);
@@ -97,16 +146,29 @@ class ULTP_Initialization{
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('ultp-nonce')
         ));
+
     }
 
-    // Backend and Frontend Load script
+
+    /**
+	 * Only Frontend CSS and JS Scripts
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function register_scripts_front_callback() {
         if ('yes' == get_post_meta(get_the_ID(), '_ultp_active', true)) {
             $this->register_scripts_common();
         }
     }
 
-    // Only Backend
+
+    /**
+	 * Only Backend CSS and JS Scripts
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function register_scripts_back_callback() {
         $this->register_scripts_common();
         wp_enqueue_script('ultp-blocks-editor-script', ULTP_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), ULTP_VER, true);
@@ -129,22 +191,44 @@ class ULTP_Initialization{
             'license' => get_option('edd_ultp_license_key'),
             'active' => $is_active,
         ));
+
+        wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
     }
 
-    // Fire When Plugin First Install
+
+    /**
+	 * Fire When Plugin First Install
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function install_hook() {
         if (!get_option('ultp_options')) {
             ultimate_post()->init_set_data();
         }
     }
 
+
+    /**
+	 * Redirect After Active Plugin
+     * 
+     * @since v.1.0.0
+     * @param STRING | Plugin Path
+	 * @return NULL
+	 */
     public function activation_redirect($plugin) {
         if( $plugin == 'ultimate-post/ultimate-post.php' ) {
             exit(wp_redirect(admin_url('admin.php?page=ultp-settings')));
         }
     }
 
-    // Require Blocks
+
+    /**
+	 * Require Blocks 
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function blocks() {
         require_once ULTP_PATH.'blocks/Post_List_1.php';
         require_once ULTP_PATH.'blocks/Post_List_2.php';
@@ -182,13 +266,20 @@ class ULTP_Initialization{
         $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
     }
 
-    // Require Categories
+
+    /**
+	 * Necessary Requires Class 
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function requires() {
         require_once ULTP_PATH.'classes/Notice.php';
         require_once ULTP_PATH.'classes/Styles.php';
         require_once ULTP_PATH.'classes/Options.php';
         require_once ULTP_PATH.'classes/REST_API.php';
         require_once ULTP_PATH.'classes/Caches.php';
+        new \ULTP\REST_API();
         new \ULTP\Caches();
         new \ULTP\Options();
         new \ULTP\Styles();
@@ -198,19 +289,33 @@ class ULTP_Initialization{
         new \ULTP\Deactive();
     }
 
-    // Block Categories
+
+    /**
+	 * Block Categories Initialization
+     * 
+     * @since v.1.0.0
+     * @param $categories(ARRAY) | $post (ARRAY)
+	 * @return NULL
+	 */
     public function register_category_callback( $categories, $post ) {
         return array_merge(
             array(
                 array( 
                     'slug' => 'ultimate-post', 
-                    'title' => __( 'Gutenberg Post Blocks', 'ultimate-post' ) 
+                    'title' => __( 'PostX - Gutenberg Post Blocks', 'ultimate-post' ) 
                 )
             ), $categories 
         );
     }
 
-    // Post View Post Meta Set
+    
+    /**
+	 * Post View Counter for Every Post
+     * 
+     * @since v.1.0.0
+     * @param NUMBER | Post ID
+	 * @return NULL
+	 */
     public function popular_posts_tracker_callback($post_id) {
         if (!is_single()){ return; }
         global $post;
@@ -219,7 +324,13 @@ class ULTP_Initialization{
         update_post_meta($post_id, '__post_views_count', $count ? (int)$count + 1 : 1 );
     }
 
-    // Set Image Size
+
+    /**
+	 * Set Image Size
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function add_image_size() {
         $size_disable = ultimate_post()->get_setting('disable_image_size');
         if ($size_disable != 'yes') {
@@ -230,7 +341,13 @@ class ULTP_Initialization{
         }
     }
 
-    // Include Addons directory
+
+    /**
+	 * Include Addons Directory
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function include_addons() {
 		$addons_dir = array_filter(glob(ULTP_PATH.'addons/*'), 'is_dir');
 		if (count($addons_dir) > 0) {
@@ -245,6 +362,12 @@ class ULTP_Initialization{
     }
 
 
+    /**
+	 * Addon Callback
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function ultp_addon_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
             return ;
@@ -254,11 +377,18 @@ class ULTP_Initialization{
         if ($addon_name) {
             $addon_data = ultimate_post()->get_setting();
             $addon_data[$addon_name] = $addon_value;
-            $GLOBALS['wopb_settings'][$addon_name] = $addon_value;
+            $GLOBALS['ultp_settings'][$addon_name] = $addon_value;
             update_option('ultp_options', $addon_data);
         }
     }
 
+
+    /**
+	 * Next Preview Callback of the Blocks
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function ultp_next_prev_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
             return ;
@@ -279,6 +409,13 @@ class ULTP_Initialization{
         }
     }
 
+
+    /**
+	 * Filter Callback of the Blocks
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy) {
         foreach ($blocks as $key => $value) {
             if($blockName == $value['blockName']) {
@@ -303,6 +440,12 @@ class ULTP_Initialization{
     }
 
 
+    /**
+	 * Filter Callback of the Blocks
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function ultp_filter_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
             return ;
@@ -324,6 +467,13 @@ class ULTP_Initialization{
         }
     }
 
+
+    /**
+	 * Pagination of the Blocks
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function ultp_pagination_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local) {
             return ;
@@ -345,6 +495,12 @@ class ULTP_Initialization{
     }
 
 
+    /**
+	 * Blocks Content Start
+     * 
+     * @since v.1.0.0
+	 * @return STRING
+	 */
     public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName) {
         foreach ($blocks as $key => $value) {
             if($blockName == $value['blockName']) {

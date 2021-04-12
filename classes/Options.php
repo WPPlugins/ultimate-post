@@ -1,9 +1,24 @@
 <?php
+/**
+ * Options Action.
+ * 
+ * @package ULTP\Notice
+ * @since v.1.0.0
+ */
 namespace ULTP;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Options class.
+ */
 class Options{
+
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'menu_page_callback' ) );
         add_action( 'in_admin_header', array($this, 'remove_all_notices') );
@@ -12,6 +27,12 @@ class Options{
     }
 
 
+    /**
+	 * Plugin Page Menu Add
+     * 
+     * @since v.1.0.0
+	 * @return ARRAY
+	 */
     public function plugin_settings_meta( $links, $file ) {
         if ( strpos( $file, 'ultimate-post.php' ) !== false ) {
             $new_links = array(
@@ -25,7 +46,13 @@ class Options{
     }
 
 
-    public function plugin_action_links_callback ( $links ) {
+    /**
+	 * Settings Pro Update Link
+     * 
+     * @since v.1.0.0
+	 * @return ARRAY
+	 */
+    public function plugin_action_links_callback( $links ) {
         $upgrade_link = array();
         $setting_link = array();
         if(!defined('ULTP_PRO_VER')){
@@ -38,6 +65,12 @@ class Options{
     }
 
 
+    /**
+	 * Admin Menu Option Page
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public static function menu_page_callback() {
         add_menu_page(
             esc_html__( 'Post Blocks', 'ultimate-post' ),
@@ -66,7 +99,13 @@ class Options{
         }
     }
 
-    // Remove All Notification From Menu Page
+
+    /**
+	 * Remove All Notification From Menu Page
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public static function remove_all_notices() {
         if ( isset( $_GET['page'] ) && ( $_GET['page'] === 'ultp-settings' || $_GET['page'] === 'ultp-features' || $_GET['page'] === 'ultp-addons' || $_GET['page'] === 'ultp-option-settings' || $_GET['page'] === 'ultp-contact' || $_GET['page'] === 'ultp-license' ) ) {
             remove_all_actions( 'admin_notices' );

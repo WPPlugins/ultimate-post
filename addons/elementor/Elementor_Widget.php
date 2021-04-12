@@ -8,7 +8,7 @@ class Gutenberg_Post_Blocks_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return __( 'Gutenberg Post Blocks', 'ultimate-post' );
+        return __( 'PostX - Gutenberg Post Blocks', 'ultimate-post' );
     }
 
     public function get_icon() {

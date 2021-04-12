@@ -1420,7 +1420,6 @@ class Taxonomy{
         register_block_type( 'ultimate-post/ultp-taxonomy',
             array(
                 'title' => __('Taxonomy', 'ultimate-post'),
-                'description' => __('Show your taxonomy list/grid.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
             )

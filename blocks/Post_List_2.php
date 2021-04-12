@@ -1047,7 +1047,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-category-grid a'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-category-grid a'
                     ],
                 ],
             ],
@@ -1060,7 +1060,7 @@ class Post_List_2{
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
                             (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-category-grid a { color:{{catColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-category-grid a { color:{{catColor}}; }'
                     ],
                 ],
             ],
@@ -1112,7 +1112,7 @@ class Post_List_2{
                             (object)['key'=>'catShow','condition'=>'==','value'=>true],
                             (object)['key'=>'customCatColor','condition'=>'!=','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-category-grid a:hover { color:{{catHoverColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-category-grid a:hover { color:{{catHoverColor}}; }'
                     ],
                 ],
             ],
@@ -1683,7 +1683,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'readMore','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-readmore a'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-block-readmore a'
                     ],
                 ],
             ],
@@ -1707,7 +1707,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'readMore','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-readmore a { color:{{readMoreColor}}; } {{ULTP}} .ultp-block-readmore a svg { fill:{{readMoreColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-readmore a { color:{{readMoreColor}}; } {{ULTP}} .ultp-block-readmore a svg { fill:{{readMoreColor}}; }'
                     ],
                 ],
             ],
@@ -1755,7 +1755,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'readMore','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-readmore a:hover { color:{{readMoreHoverColor}}; } {{ULTP}} .ultp-block-readmore a:hover svg { fill:{{readMoreHoverColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-readmore a:hover { color:{{readMoreHoverColor}}; } {{ULTP}} .ultp-block-readmore a:hover svg { fill:{{readMoreHoverColor}}; }'
                     ],
                 ],
             ],
@@ -1868,7 +1868,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li a { color:{{filterColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-filter-navigation .ultp-filter-wrap ul li a { color:{{filterColor}}; }'
                     ],
                 ],
             ],
@@ -1880,7 +1880,7 @@ class Post_List_2{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-filter-wrap ul li a:hover, {{ULTP}} .ultp-filter-wrap ul li a.filter-active { color:{{filterHoverColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-filter-navigation .ultp-filter-wrap ul li a:hover, {{ULTP}} .ultp-filter-navigation .ultp-filter-wrap ul li a.filter-active { color:{{filterHoverColor}}; }'
                     ],
                 ],
             ],
@@ -2468,7 +2468,6 @@ class Post_List_2{
         register_block_type( 'ultimate-post/post-list-2',
             array(
                 'title' => __('Post List #2', 'ultimate-post'),
-                'description' => __('Listing your post with top big post.', 'ultimate-post'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
             )

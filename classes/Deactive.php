@@ -1,8 +1,20 @@
 <?php
+/**
+ * Deactivation Action.
+ * 
+ * @package ULTP\Notice
+ * @since v.1.1.0
+ */
 namespace ULTP;
 
+/**
+ * Deactive class.
+ */
 defined('ABSPATH') || exit;
 
+/**
+ * Deactive class.
+ */
 class Deactive{
 
 	private $PLUGIN_NAME = 'PostX';
@@ -10,6 +22,12 @@ class Deactive{
 	private $PLUGIN_VERSION = ULTP_VER;
     private $API_ENDPOINT = 'https://inside.wpxpo.com';
     
+
+	/**
+	 * Setup class.
+	 *
+	 * @since v.1.1.0
+	 */
     public function __construct() {
         add_action( 'admin_footer', array( $this, 'get_source_data_callback' ) );
 
@@ -43,6 +61,14 @@ class Deactive{
 		}
 	}
 
+
+	/**
+	 * Data Collect Notice
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING | Message Shown in Admin Area
+	 */
 	public function data_collect_notice() {
 		echo '<div class="notice notice-success">';
             echo '<div class="wpxpo-btn-tracking-notice">';
@@ -53,10 +79,26 @@ class Deactive{
 		echo '</div>';
 	}
 
+
+	/**
+	 * Check is Local or Not
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return BOOLEAN | Is local or not
+	 */
 	public function is_local() {
 		return in_array( $_SERVER['REMOTE_ADDR'], array( '127.0.0.1', '::1' ) );
 	}
 
+
+	/**
+	 * Get Plugin Data Response
+	 *
+	 * @since v.1.0.0
+	 * @param STRING
+	 * @return ARRAY | Product return data
+	 */
 	public function send_plugin_data( $type ) {
 		$data = $this->get_data();
 
@@ -85,6 +127,14 @@ class Deactive{
 		}		
 	}
 	
+
+	/**
+	 * Deactive Form Settings Data
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return ARRAY | Settings Parameters
+	 */
 	public function get_settings() {
 		$attr = array(
 			array(
@@ -124,6 +174,14 @@ class Deactive{
 		return $attr;
 	}
 
+
+	/**
+	 * Deactive HTML View
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING | HTML Data
+	 */
     public function get_source_data_callback(){
 		global $pagenow;
         if ( $pagenow == 'plugins.php' ) {
@@ -168,6 +226,14 @@ class Deactive{
         </div>
 	<?php }
 
+
+	/**
+	 * Deactivation Forms CSS File
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING | CSS Code
+	 */
 	public function deactive_css() { ?>
 		<style type="text/css">
 			.ultp-modal {
@@ -330,6 +396,14 @@ class Deactive{
 		</style>
     <?php }
 
+
+	/**
+	 * Deactivation Forms JS File
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING | JS Code
+	 */
 	public function deactive_js() { ?>
         <script type="text/javascript">
 			jQuery( document ).ready( function( $ ) {
@@ -405,6 +479,13 @@ class Deactive{
     <?php }
 
 
+	/**
+	 * Get All the Installed Plugin Data
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return ARRAY | Return Plugin Information
+	 */
 	public function get_plugins(){
 		if ( ! function_exists( 'get_plugins' ) ) {
             include ABSPATH . '/wp-admin/includes/plugin.php';
@@ -434,6 +515,13 @@ class Deactive{
 	}
 
 
+	/**
+	 * Get All the Theme Installed
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return ARRAY | Return Theme Information
+	 */
 	public function get_themes() {
 		$theme_data = array();
 		$all_themes = wp_get_themes();	
@@ -448,11 +536,17 @@ class Deactive{
 				$theme_data[$key] 	= $attr;
 			}
 		}
-
 		return $theme_data;
 	}
 
 
+	/**
+	 * Get Current User IP
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING | Return IP
+	 */
 	public function get_user_ip() {
 		$response = wp_remote_get( 'https://icanhazip.com/' );
 		
@@ -465,6 +559,13 @@ class Deactive{
     }
 
 
+	/**
+	 * Get All the Data Collected
+	 *
+	 * @since v.1.0.0
+	 * @param NULL
+	 * @return ARRAY | All Send Data
+	 */
 	public function get_data() {
 		global $wpdb;
 		$user = wp_get_current_user();

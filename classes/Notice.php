@@ -1,18 +1,52 @@
 <?php
+/**
+ * Notice Action.
+ * 
+ * @package ULTP\Notice
+ * @since v.1.0.0
+ */
 namespace ULTP;
+
 defined('ABSPATH') || exit;
+
+/**
+ * Notice class.
+ */
 class Notice {
+
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct(){
 		//add_action('admin_notices', array($this, 'ultp_installation_notice_callback'));
 		add_action('wp_ajax_ultp_get_pro_notice', array($this, 'set_dismiss_notice_callback'));
 	}
-	// Dismiss Notice Callback
+
+
+    /**
+	 * Promotional Dismiss Notice Option Data
+     * 
+     * @since v.2.0.1
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function set_dismiss_notice_callback() {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-free-nonce')) {
 			return ;
         }
         set_transient( 'ultp_get_pro_notice_v14', 'off', 2592000 ); // 30 days notice
 	}
+
+
+    /**
+	 * Dismiss Notice HTML Data
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING
+	 */
 	public function ultp_installation_notice_callback() {
 		if (get_transient('ultp_get_pro_notice_v14') != 'off' && (!defined('ULTP_PRO_VER'))) {
 			$this->ultp_notice_css();
@@ -28,6 +62,15 @@ class Notice {
 			<?php
 		}
 	}
+
+
+    /**
+	 * Admin Notice CSS File
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING
+	 */
 	public function ultp_notice_css() {
 		?>
 		<style type="text/css">
@@ -144,6 +187,15 @@ class Notice {
 		</style>
 		<?php
     }
+
+
+    /**
+	 * Admin Notice JS File
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return STRING
+	 */
 	public function ultp_notice_js() { ?>
 		<script type="text/javascript">
 			jQuery(document).ready(function($){

@@ -1,10 +1,10 @@
 ===  PostX - Gutenberg Post Grid Blocks ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: display post, custom post grid, gutenberg blocks, post grid, popular post
+Tags: display post, custom post grid, gutenberg blocks, post grid, popular posts, trending posts, content views, news, magazine, post list, gutenberg, contextual related posts, post slider, wp show posts, content types, category list, category posts 
 Requires at least: 5.0    
 Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,25 +18,25 @@ Gutenberg post Grid blocks allows you to display latest post, post grid, custom 
 👉 Official PostX Demo: [Blocks Demo](https://ultp.wpxpo.com/blocks/) 💥 
 👉 Readymade Design Library: [Starter Packs](https://ultp.wpxpo.com/readymade-blocks/) 💪
 
-PostX is highly customizable Gutenberg Post Block Plugins, anyone can create Post grid blocks, Post Listing Blocks, Post Slider Blocks, News Blocks, Magazine Blocks And Post Carousel Blocks with ease.
-
-[youtube https://www.youtube.com/watch?v=_GfXTvSdJTk]
+PostX is highly customizable gutenberg Post Block Plugins, anyone can create Post grid blocks, Post Listing Blocks, Post Slider Blocks, News Blocks, Magazine Blocks And Post Carousel Blocks with ease.
 
 ### 🔥 Best News, Magazine & Blog Building Tool
 PostX allows for the seamless creation and customization of Post Blocks, making it perfect for creating News-Based Websites, Magazines, Review Websites, Personal Blogs, Travel Blogs, Fashion Blogs, Viral News, Food Reviews, Recipe Blogs, etc.
+
+[youtube https://www.youtube.com/watch?v=_GfXTvSdJTk]
 
 ### 🔥 Live Editable Gutenberg Blocks
 Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
 
 ### What you can be made using this plugin?
-* News
-* Magazine
-* Personal Blog
-* Blog Post Grid
-* Blog Post Listing
-* Dynamic Post Slider
-* Post Carousel
-* Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Custom Taxonomy, Taxonomy Filter and much more.
+&#9989; News
+&#9989; Magazine
+&#9989; Personal Blog
+&#9989; Blog Post Grid
+&#9989; Blog Post Listing
+&#9989; Dynamic Post Slider
+&#9989; Post Carousel
+&#9989; Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Custom Taxonomy, Taxonomy Filter and much more.
 
 ### Gutenberg Post Blocks Key Feature
 
@@ -98,7 +98,6 @@ Using Gutenberg Post Blocks query builder you can create a complex query for you
 
 [youtube https://www.youtube.com/watch?v=lvRO359JuPw]
 
-
 ### 🏆 AJAX Pagination
 Pagination, Load More and Next Previous are common elements for the blocks. Gutenberg Post Blocks grid comes with the AJAX powered pagination.
 
@@ -132,6 +131,12 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Block
 = Liked PostX? =
 - Join our [Facebook Group](https://www.facebook.com/groups/gutenbergpostx).
 - Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
+
+### 📗 Translations 
+
+PostX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin. 
+You can Translate PostX on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ultimate-post/).
+
 
 == Installation ==
 
@@ -194,6 +199,13 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Starter Packs Import
 
 == Changelog ==
+
+= 2.2.7 - 12 April 2021 =
+* New: PostX compatible with WPML
+* New: PostX compatible with Loco
+* Fix: Some translation issue
+* Fix: Post Grid Read More Issue 
+* Update: Update all JS Translation String
 
 = 2.2.6 - 06 April 2021 =
 * New: Taxonomy Blocks Added
