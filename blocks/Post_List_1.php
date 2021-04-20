@@ -86,7 +86,7 @@ class Post_List_1{
             //--------------------------
             'columns' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'1'],
+                'default' => (object)['lg' =>'2'],
                 'style' => [
                     (object)[
                         'selector'=>'{{ULTP}} .ultp-block-row { grid-template-columns: repeat({{columns}}, 1fr); }'
