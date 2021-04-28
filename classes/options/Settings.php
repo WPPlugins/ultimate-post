@@ -24,10 +24,6 @@ class Options_Settings{
                     $options[$key] = isset($options[$key]) ? sanitize_text_field($options[$key]) : '';
                 }
             }
-            $default = ultimate_post()->get_setting();
-            if(!empty($default)){
-                $options = array_merge($default, $options);
-            }
         }
         return $options;
     }

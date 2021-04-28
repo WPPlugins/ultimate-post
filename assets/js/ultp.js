@@ -223,6 +223,7 @@
             if(pageNum == datas[i]){
                 $(this).addClass('pagination-active')
             }
+            $(this).find('a').blur();
             $(this).attr('data-current', datas[i]).find('a').text(datas[i])
             i++
         });

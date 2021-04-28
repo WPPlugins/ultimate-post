@@ -605,7 +605,7 @@ class Functions{
     public function taxonomy( $prams = 'category' ) {
         $data = array();
         $terms = get_terms( $prams, array(
-            'hide_empty' => true,
+           'hide_empty' => false,
         ));
         if( !empty($terms) ){
             foreach ($terms as $val) {
