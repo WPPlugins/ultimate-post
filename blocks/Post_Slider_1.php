@@ -713,7 +713,7 @@ class Post_Slider_1{
                         'depends' => [
                             (object)['key'=>'titleShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-title a { color:{{titleColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-block-title a { color:{{titleColor}}; }'
                     ],
                 ],
             ],
@@ -725,7 +725,7 @@ class Post_Slider_1{
                         'depends' => [
                             (object)['key'=>'titleShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-title a:hover { color:{{titleHoverColor}}; }'
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-block-title a:hover { color:{{titleHoverColor}}; }'
                     ],
                 ],
             ],
