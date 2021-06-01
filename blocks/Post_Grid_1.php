@@ -330,7 +330,7 @@ class Post_Grid_1{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -402,7 +402,7 @@ class Post_Grid_1{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -875,7 +875,7 @@ class Post_Grid_1{
             ],
             'catLineColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -887,7 +887,7 @@ class Post_Grid_1{
             ],
             'catLineHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -911,7 +911,7 @@ class Post_Grid_1{
             ],
             'catColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1791,7 +1791,7 @@ class Post_Grid_1{
             ],
             'filterDropdownHoverColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2011,7 +2011,7 @@ class Post_Grid_1{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5','replace'=>1],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#037fff','replace'=>1],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2144,7 +2144,7 @@ class Post_Grid_1{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                      (object)[
                         'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'

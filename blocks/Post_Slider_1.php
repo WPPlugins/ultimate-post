@@ -329,7 +329,7 @@ class Post_Slider_1{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -401,7 +401,7 @@ class Post_Slider_1{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -719,7 +719,7 @@ class Post_Slider_1{
             ],
             'titleHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1049,7 +1049,7 @@ class Post_Slider_1{
             ],
             'arrowColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1085,7 +1085,7 @@ class Post_Slider_1{
             ],
             'arrowHoverBg' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1430,7 +1430,7 @@ class Post_Slider_1{
             ],
             'catLineHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -1519,7 +1519,7 @@ class Post_Slider_1{
             ],
             'catBgHoverColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1742,7 +1742,7 @@ class Post_Slider_1{
             ],
             'readMoreBgColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0,'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 0,'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1778,7 +1778,7 @@ class Post_Slider_1{
             ],
             'readMoreHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1894,7 +1894,7 @@ class Post_Slider_1{
             ],
             'metaHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2007,7 +2007,7 @@ class Post_Slider_1{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                      (object)[
                         'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'

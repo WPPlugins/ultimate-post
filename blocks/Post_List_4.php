@@ -323,7 +323,7 @@ class Post_List_4{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -395,7 +395,7 @@ class Post_List_4{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1017,7 +1017,7 @@ class Post_List_4{
             ],
             'catLineHoverColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -1041,7 +1041,7 @@ class Post_List_4{
             ],
             'catColor' => [
                 'type' => 'string',
-                'default' => '#1740f5',
+                'default' => '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1956,7 +1956,7 @@ class Post_List_4{
             ],
             'filterDropdownHoverColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2177,7 +2177,7 @@ class Post_List_4{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#1740f5','replace'=>1],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#037fff','replace'=>1],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2310,7 +2310,7 @@ class Post_List_4{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                      (object)[
                         'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'

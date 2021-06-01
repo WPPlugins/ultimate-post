@@ -66,7 +66,7 @@
     margin-left:auto;
 }
 .ultp-setting-header-info img {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 .ultp-setting-header-info h1 {
     margin: 0;
@@ -85,7 +85,7 @@
 .ultp-setting-header-info p a {
     margin-left: 5px;
     text-decoration: none;
-    color: #007AFF;
+    color: #037fff;
 }
 .ultp-setting-header-info p a span {
     color: #FF9920;
@@ -294,8 +294,8 @@
 }
 .ultp-addons-btn a {
     display: inline-block;
-    border: 1px solid #1740f5;
-    color: #1740f5;
+    border: 1px solid #037fff;
+    color: #037fff;
     padding: 10px 20px;
 }
 .ultp-switch {
@@ -332,10 +332,10 @@
     transition: .4s;
 }
 input:checked + .ultp-slider {
-    background-color: #1740f5;
+    background-color: #037fff;
 }
 input:focus + .ultp-slider {
-    box-shadow: 0 0 1px #1740f5;
+    box-shadow: 0 0 1px #037fff;
 }
 input:checked + .ultp-slider:before {
     -webkit-transform: translateX(26px);
@@ -450,7 +450,7 @@ input:checked + .ultp-slider:before {
     padding: 15px 20px;
     font-size: 16px;
     border-bottom: 1px solid #EEEEEE;
-    color: #007AFF;
+    color: #037fff;
 }
 .ultp-sidebar-card h4 {
     color: #000;
@@ -521,8 +521,8 @@ input:checked + .ultp-slider:before {
     cursor: pointer;
 }
 .ultp-tab-title.active{
-    border-bottom: 1px solid #007AFF;
-    color: #007AFF;
+    border-bottom: 1px solid #037fff;
+    color: #037fff;
     margin-bottom: -3px;
 }
 .ultp-tab-content{
@@ -617,32 +617,36 @@ input:checked + .ultp-slider:before {
     border-radius: 2px;
 }
 .ultp-btn-primary {
-    background: #1740F5;
+    background: #037fff;
     color: #fff;
+}
+.ultp-setting-header-img {
+    max-width: 180px;
 }
 .ultp-btn-primary:hover,
 .ultp-btn-primary:focus,
 .ultp-btn-default:hover,
 .ultp-btn-default:focus {
-    background: #1036de;
+    background: #0674e5;
     color: #fff;
     box-shadow: none;
     outline: 0;
 }
 .ultp-btn-default:hover,
 .ultp-btn-default:focus {
-    border: 1px solid #1036de;
+    border: 1px solid #0674e5;
 }
 .ultp-btn-transparent {
-    color: #1740F5;
-    box-shadow: inset 0 0 0 2px #1740F5;
+    color: #037fff;
+    box-shadow: inset 0 0 0 2px #037fff;
 }
 .ultp-overview-btn a.ultp-btn-transparent:focus {
-    box-shadow: inset 0 0 0 2px #1740F5;
+    box-shadow: inset 0 0 0 2px #0674e5;
 }
 .ultp-btn-transparent:hover {
     color: #fff;
-    background: #1036de;
+    background: #0674e5;
+    box-shadow: inset 0 0 0 2px #0674e5;
 }
 .ultp-btn-pro {
     background: #ff9f11;

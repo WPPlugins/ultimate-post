@@ -182,7 +182,7 @@ class Heading{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -254,7 +254,7 @@ class Heading{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#1740f5',
+                'default' =>  '#037fff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -587,7 +587,7 @@ class Heading{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#1740f5'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#037fff'],
                 'style' => [
                      (object)[
                         'selector'=>'{{ULTP}} .ultp-block-wrapper:hover'

@@ -1,6 +1,6 @@
 <div class="ultp-setting-header">
     <div class="ultp-setting-header-info">
-        <img loading="lazy" src="<?php echo ULTP_URL.'assets/img/logo-option.svg'; ?>" alt="<?php _e('PostX', 'ultimate-post'); ?>">
+        <img class="ultp-setting-header-img" loading="lazy" src="<?php echo ULTP_URL.'assets/img/logo-option.svg'; ?>" alt="<?php _e('PostX', 'ultimate-post'); ?>">
         <h1>
             <?php _e('Welcome to <strong>PostX</strong> - Version', 'ultimate-post'); ?><span> <?php echo ULTP_VER; ?></span>
         </h1>

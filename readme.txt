@@ -1,10 +1,10 @@
 ===  PostX - Gutenberg Blocks for Post Grid ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: display posts, custom post grid, gutenberg blocks, post grid, popular posts, trending post, content views, news, magazine, post list, gutenberg, contextual related posts, post slider, wp show posts, content types, category list, category posts, recent posts 
+Tags: display posts, custom post grid, gutenberg blocks, post grid, popular posts, trending post, content views, news, magazine, post list, gutenberg, gutenberg block, contextual related posts, post slider, wp show posts, content types, category list, category posts, recent posts 
 Requires at least: 5.0    
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,8 +15,8 @@ Gutenberg post Grid blocks allows you to display latest post, post grid, custom 
 = PostX is an advanced all in one Post Blocks Building Tool =
  
 👉 Learn More About PostX(Pro): [All The Features of PostX](https://www.wpxpo.com/postx/) 🔥
-👉 Official PostX Demo: [Blocks Demo](https://ultp.wpxpo.com/blocks/) 💥 
-👉 Readymade Starter Packs: [Ready Templates](https://ultp.wpxpo.com/starter-packs/) 💪
+👉 Official PostX Demo: [View Demo](https://ultp.wpxpo.com/blocks/) 💥 
+👉 Readymade Design Library: [Design Library](https://ultp.wpxpo.com/starter-packs/) 💪
 
 PostX is a highly customizable Gutenberg Post Block Plugins, anyone can create Post grid blocks, Post Listing Blocks, Post Slider Blocks, News Blocks, Magazine Blocks, And Post Carousel with ease.
 
@@ -201,6 +201,9 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Starter Packs Import
 
 == Changelog ==
+
+= 2.3.1 - 01 June 2021 =
+* Update: Rebranding PostX Plugin
 
 = 2.3.0 - 07 May 2021 =
 * New: Post List 3 Blocks Column Option Added

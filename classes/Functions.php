@@ -93,6 +93,12 @@ class Functions{
 	 */
     public function get_quick_query($prams, $args) {
         switch ($prams['queryQuick']) {
+            case 'related_posts':
+                global $post;
+                if($post->ID){
+                    $args['post__not_in'] = array($post->ID);
+                }
+                break;
             case 'sticky_posts':
                 $args['post__in'] = get_option('sticky_posts');
                 break;
@@ -348,7 +354,7 @@ class Functions{
         $init_data = array(
             'css_save_as'       => 'wp_head',
             'preloader_style'   => 'style1',
-            'preloader_color'   => '#1740f5',
+            'preloader_color'   => '#037fff',
             'container_width'   => '1140',
             'editor_container'  => 'full_width',
             'hide_import_btn'   => '',
@@ -636,7 +642,7 @@ class Functions{
         $temp['count'] = $terms->count;
         $temp['image'] = $image;
         $color = get_term_meta($terms->term_id, 'ultp_category_color', true);
-        $temp['color'] = $color == 1 ? '#1740f5' : $color;
+        $temp['color'] = $color == 1 ? '#037fff' : $color;
         return $temp;
     }
 
