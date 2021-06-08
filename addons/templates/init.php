@@ -5,7 +5,7 @@ add_filter('ultp_addons_config', 'ultp_templates_config');
 function ultp_templates_config( $config ) {
 	$configuration = array(
 		'name' => __( 'Saved Templates', 'ultimate-post' ),
-		'desc' => __( 'Create Short-codes and use them inside your page or page builder.', 'ultimate-post' ),
+		'desc' => __( 'Convert Gutenberg Blocks into shortcodes to use them anywhere.', 'ultimate-post' ),
 		'img' => ULTP_URL.'/assets/img/addons/saved-template.svg',
 		'is_pro' => false
 	);

@@ -18,7 +18,7 @@
     // *************************************
     // Previous Next
     // *************************************
-    $('.ultp-prev-action, .ultp-next-action').on('click', function(e){
+    $('.ultp-prev-action, .ultp-next-action').off().on('click', function(e){
         e.preventDefault();
 
         let parents = $(this).closest('.ultp-next-prev-wrap'),
@@ -62,6 +62,7 @@
                 blockId: parents.data('blockid'),
                 postId: post_ID,
                 blockName: parents.data('blockname'),
+                builder: parents.data('builder'),
                 wpnonce: ultp_data_frontend.security
             },
             beforeSend: function(){
@@ -85,7 +86,7 @@
     // *************************************
     // Loadmore Append
     // *************************************
-    $('.ultp-loadmore-action').on('click', function(e){
+    $('.ultp-loadmore-action').off().on('click', function(e){
         e.preventDefault();
 
         let that    = $(this),
@@ -116,6 +117,7 @@
                 blockId: that.data('blockid'),
                 postId: post_ID,
                 blockName: that.data('blockname'),
+                builder: that.data('builder'),
                 wpnonce: ultp_data_frontend.security
             },
             beforeSend: function() {
@@ -272,6 +274,7 @@
                     blockId: parents.data('blockid'),
                     postId: post_ID,
                     blockName: parents.data('blockname'),
+                    builder: parents.data('builder'),
                     wpnonce: ultp_data_frontend.security
                 },
                 beforeSend: function() {

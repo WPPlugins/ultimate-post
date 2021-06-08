@@ -12,6 +12,7 @@ defined('ABSPATH') || exit;
 /**
  * Functions class.
  */
+
 class Functions{
 
     /**
@@ -21,6 +22,27 @@ class Functions{
 	 */
     public function __construct(){
         $GLOBALS['ultp_settings'] = get_option('ultp_options');
+    }
+
+    /**
+	 * ID for the Builder Post or Normal Post
+     * 
+     * @since v.2.3.1
+	 * @return NUMBER | is Builder or not
+	 */
+    public function get_ID() {
+        $id = $this->is_builder();
+        return $id ? $id : get_the_ID();
+    }
+    
+     /**
+	 * Checking Statement of Archive Builder
+     * 
+     * @since v.2.3.1
+	 * @return BOOLEAN | is Builder or not
+	 */
+    public function is_archive_builder() {
+        return  get_post_type( get_the_ID() ) == 'ultp_builder' ? true : false;
     }
 
 
@@ -388,7 +410,46 @@ class Functions{
         return apply_filters( 'the_excerpt', wp_trim_words( get_the_content( $post_id ) , $limit ) );
     }
 
-    
+    public function get_builder_attr() {
+        $builder_data = '';
+        if (is_archive()) {
+            if (is_date()) {
+                if ( is_year() ) {
+                    $builder_data = 'date###'.get_the_date('Y');
+                } else if ( is_month() ) {
+                    $builder_data = 'date###'.get_the_date('Y-n');
+                } else if ( is_day() ) {
+                    $builder_data = 'date###'.get_the_date('Y-n-j');
+                }
+            } else if (is_author()) {
+                $builder_data = 'author###'.get_the_author_meta('ID');
+            } else {
+                $obj = get_queried_object();
+                if (isset($obj->taxonomy)) {
+                    $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug;
+                }
+            }
+        } else if (is_search()) {
+            $builder_data = 'search###'.get_search_query(true);
+        }
+        return $builder_data ? 'data-builder="'.$builder_data.'"' : '';
+    }
+
+
+    public function is_builder($builder = '') {
+        $id = '';
+        if (function_exists('ultimate_post_pro')) {
+            if ($builder) { 
+                return true; 
+            }
+            $page_id = ultimate_post_pro()->conditions('return');
+            if ($page_id && ultimate_post()->get_setting('ultp_builder')) {
+                $id = $page_id;
+            }
+        }
+        return $id;
+    }
+
     /**
 	 * Query Builder 
      * 
@@ -397,6 +458,56 @@ class Functions{
 	 * @return ARRAY
 	 */
     public function get_query($attr) {
+        $archive_query = array();
+        $builder = isset($attr['builder']) ? $attr['builder'] : '';
+        if ($this->is_builder($builder)) {
+            if ($builder) {
+                $str = explode('###', $builder);
+                if (isset($str[0])) {
+                    if ($str[0] == 'taxonomy') {
+                        if (isset($str[1]) && isset($str[2])) {
+                            $archive_query['tax_query'] = array(
+                                array(
+                                    'taxonomy' => $str[1],
+                                    'field' => 'slug',
+                                    'terms' => $str[2]
+                                )
+                            );
+                        }
+                    } else if ($str[0] == 'author') {
+                        if (isset($str[1])) {
+                            $archive_query['author'] = $str[1];
+                        }
+                    } else if ($str[0] == 'search') {
+                        if (isset($str[1])) {
+                            $archive_query['s'] = $str[1];
+                        }
+                    } else if ($str[0] == 'date') {
+                        if (isset($str[1])) {
+                            $all_date = explode('-', $str[1]);
+                            if (!empty($all_date)) {
+                                $arg = array();
+                                if (isset($all_date[0])) { $arg['year'] = $all_date[0]; }
+                                if (isset($all_date[1])) { $arg['month'] = $all_date[1]; }
+                                if (isset($all_date[2])) { $arg['day'] = $all_date[2]; }
+                                $archive_query['date_query'][] = $arg;
+                            }
+                        }
+                    }
+                }
+            } else {
+                global $wp_query;
+                $archive_query = $wp_query->query_vars;
+            }
+            $archive_query['posts_per_page'] = isset($attr['queryNumber']) ? $attr['queryNumber'] : 3;
+            $archive_query['paged'] = isset($attr['paged']) ? $attr['paged'] : 1;
+            if (isset($attr['queryOffset']) && $attr['queryOffset'] ) {
+                $offset = $this->get_offset($attr['queryOffset'], $archive_query);
+                $archive_query = array_merge($archive_query, $offset);
+            }
+            return $archive_query;
+        }
+
         $query_args = array(
             'posts_per_page'    => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
             'post_type'         => isset($attr['queryType']) ? $attr['queryType'] : 'post',
@@ -446,24 +557,31 @@ class Functions{
             }
         }
 
-        if(isset($attr['queryOffset']) && $attr['queryOffset'] ){
-            if($query_args['paged'] > 1){
-                $offset_post = wp_get_recent_posts($query_args, OBJECT);
-                if( count($offset_post) > 0 ){
-                    $offset = array();
-                    for($x = count($offset_post); $x > count($offset_post) - $attr['queryOffset']; $x--){
-                        $offset[] = $offset_post[$x-1]->ID;
-                    }
-                    $query_args['post__not_in'] = $offset;
-                }
-            }else{
-                $query_args['offset'] = isset($attr['queryOffset']) ? $attr['queryOffset'] : 0;
-            }
+        if (isset($attr['queryOffset']) && $attr['queryOffset'] ) {
+            $offset = $this->get_offset($attr['queryOffset'], $query_args);
+            $query_args = array_merge($query_args, $offset);
         }
 
         $query_args['wpnonce'] = wp_create_nonce( 'ultp-nonce' );
         
         return $query_args;
+    }
+
+    function get_offset($queryOffset, $query_args) {
+        $query = array();
+        if ($query_args['paged'] > 1) {
+            $offset_post = wp_get_recent_posts($query_args, OBJECT);
+            if ( count($offset_post) > 0 ) {
+                $offset = array();
+                for($x = count($offset_post); $x > count($offset_post) - $queryOffset; $x--){
+                    $offset[] = $offset_post[$x-1]->ID;
+                }
+                $query['post__not_in'] = $offset;
+            }
+        } else {
+            $query['offset'] = isset($queryOffset) ? $queryOffset : 0;
+        }
+        return $query;
     }
 
 
@@ -522,7 +640,7 @@ class Functions{
      * @param | pages (NUMBER) | Pagination Nav (STRING) | Pagination Text |
 	 * @return STRING
 	 */
-    public function pagination($pages = '', $paginationNav, $paginationText = '') {
+    public function pagination($pages = '', $paginationNav = '', $paginationText = '') {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -613,7 +731,7 @@ class Functions{
         $terms = get_terms( $prams, array(
            'hide_empty' => false,
         ));
-        if( !empty($terms) ){
+        if( !is_wp_error($terms) ){
             foreach ($terms as $val) {
                 $data[urldecode_deep($val->slug)] = $val->name;
             }

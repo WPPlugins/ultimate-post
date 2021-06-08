@@ -41,12 +41,12 @@ class Options_Overview{
                                 <h3><?php esc_html_e('Plugins Feature', 'ultimate-post'); ?></h3>
                                 <p><?php esc_html_e('PostX plugin helps to create beautiful post grid, post listing, dynamic post slider and post carousel within a few seconds.', 'ultimate-post'); ?></p>
                                 <ul class="ultp-sidebar-list">
+                                    <li><?php esc_html_e('Archive Builder.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Custom Taxonomy Support.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Block Layout Options.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Ready-made Start Packs.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Advanced Quick Query Feature.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Get Category Specific Color and Image Feature.', 'ultimate-post'); ?></li>
-                                    <li><?php esc_html_e('Get All Blocks with Complete Control.', 'ultimate-post'); ?></li>
                                     <li><?php esc_html_e('Get Fast & Quick Support.', 'ultimate-post'); ?></li>
                                 </ul>
                                 <?php if(!function_exists('ultimate_post_pro')) { ?>
@@ -60,6 +60,9 @@ class Options_Overview{
                 <div class="ultp-content-wrap">
                     <div class="ultp-promo-items">
                         <div class="ultp-promo-item ultp-admin-card">
+                            <h4><?php _e('<strong>Archive</strong> Builder <span style="color:#25b425">(Pro)</span>', 'ultimate-post'); ?></h4> 
+                        </div>
+                        <div class="ultp-promo-item ultp-admin-card">
                             <h4><?php _e('Advanced <strong>Query</strong> Builder', 'ultimate-post'); ?></h4> 
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
@@ -70,9 +73,6 @@ class Options_Overview{
                         </div>
                         <div class="ultp-promo-item ultp-admin-card">
                             <h4><?php _e('Ready-made <strong>Starter</strong> Packs', 'ultimate-post'); ?></h4> 
-                        </div>
-                        <div class="ultp-promo-item ultp-admin-card">
-                            <h4><?php _e('Premade <strong>Block</strong> Designs', 'ultimate-post'); ?></h4> 
                         </div>
                     </div>
                 </div><!--/Promo-->

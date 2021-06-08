@@ -18,15 +18,35 @@ class Options_Settings{
      */
     public function sanitize( $options ) {
         if ($options) {
-            $settings = $this->get_option_settings();
-            foreach ($settings as $key => $setting) {
-                if (!empty($key)) {
-                    $options[$key] = isset($options[$key]) ? sanitize_text_field($options[$key]) : '';
-                }
+            $settings = $this->get_option_settings_keys();
+            foreach ($settings as $key) {
+                $options[$key] = isset($options[$key]) ? $options[$key] : '';
             }
+            $old_data = ultimate_post()->get_setting();
+            $options = array_merge($old_data, $options);
         }
         return $options;
     }
+
+
+    /**
+     * Settings Fields Key Return
+     */
+    public function get_option_settings_keys() {
+        $attr = array();
+        $data = $this->get_option_settings();
+        if (!empty($data)) {
+            foreach ($data as $key => $inner_data) {
+                if (isset($inner_data['attr'])) {
+                    foreach ($inner_data['attr'] as $k => $val) {
+                        $attr[] = $k;
+                    }
+                }
+            }
+        }
+        return $attr;
+    }
+
 
     /**
      * Settings Field Return
@@ -299,7 +319,7 @@ class Options_Settings{
                         jQuery(this).closest('.ultp-tab-wrap').find('.ultp-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
                         let refresh = window.location.protocol + "//" + window.location.host + window.location.pathname + '?page=ultp-option-settings&tab='+jQuery(this).data('title');
                         window.history.pushState({ path: refresh }, '', refresh);
-                        jQuery('input[name=_wp_http_referer]').val(window.location.pathname + '?page=ultp-option-settings&tab=settings');
+                        jQuery('input[name=_wp_http_referer]').val(window.location.pathname + '?page=ultp-option-settings&tab=general');
                     });
                 });
             </script>

@@ -2420,7 +2420,7 @@ class Post_Module_1{
 
         $bigloop = '';
         $block_name = 'post-module-1';
-        $page_post_id = get_the_ID();
+        $page_post_id = ultimate_post()->get_ID();
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( ultimate_post()->get_query( $attr ) );
         $pageNum = ultimate_post()->get_page_number($attr, $recent_posts->found_posts);

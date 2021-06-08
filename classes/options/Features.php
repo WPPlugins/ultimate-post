@@ -5,7 +5,9 @@ defined('ABSPATH') || exit;
 
 class Options_Features{
     public function __construct() {
-        add_submenu_page('ultp-settings', 'Pro Features', 'Pro Features', 'manage_options', 'ultp-features', array( self::class, 'create_admin_page'), 5);
+        if (!function_exists('ultimate_post_pro')) {
+            add_submenu_page('ultp-settings', 'Pro Features', 'Pro Features', 'manage_options', 'ultp-features', array( self::class, 'create_admin_page'), 5);
+        }
     }
 
     /**
@@ -105,16 +107,20 @@ class Options_Features{
                                 <th colspan="2"><?php _e('Free', 'ultimate-post');?></th>
                                 <th colspan="2"><?php _e('Pro', 'ultimate-post');?></th>
                             </tr>
-
                             <tr>
                                 <td colspan="2"><?php _e('Starter Packs', 'ultimate-post');?></td>
                                 <td colspan="2">3</td>
-                                <td colspan="2">6+</td>
+                                <td colspan="2">10+</td>
                             </tr>
                             <tr>
                                 <td colspan="2"><?php _e('Ready-made Block Design', 'ultimate-post');?></td>
-                                <td colspan="2">6</td>
-                                <td colspan="2">25+</td>
+                                <td colspan="2">11</td>
+                                <td colspan="2">88+</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><?php _e('Archive Builder', 'ultimate-post');?></td>
+                                <td colspan="2"><i class="dashicons dashicons-no-alt"></i></td>
+                                <td colspan="2"><i class="dashicons dashicons-yes"></i></td>
                             </tr>
                             <tr>
                                 <td colspan="2"><?php _e('Advanced Quick Query', 'ultimate-post');?></td>
@@ -127,12 +133,12 @@ class Options_Features{
                                 <td colspan="2"><i class="dashicons dashicons-yes"></i></td>
                             </tr>
                             <tr>
-                                <td colspan="2"><?php _e('Priority Support', 'ultimate-post');?></td>
+                                <td colspan="2"><?php _e('Specific Category Color', 'ultimate-post');?></td>
                                 <td colspan="2"><i class="dashicons dashicons-no-alt"></i></td>
                                 <td colspan="2"><i class="dashicons dashicons-yes"></i></td>
                             </tr>
                             <tr>
-                                <td colspan="2"><?php _e('Specific Category Color', 'ultimate-post');?></td>
+                                <td colspan="2"><?php _e('Priority Support', 'ultimate-post');?></td>
                                 <td colspan="2"><i class="dashicons dashicons-no-alt"></i></td>
                                 <td colspan="2"><i class="dashicons dashicons-yes"></i></td>
                             </tr>

@@ -34,19 +34,27 @@ class Compatibility{
         if( $options['action'] == 'update' && $options['type'] == 'plugin' && isset( $options['plugins'] ) ){
             foreach( $options['plugins'] as $plugin ) {
                 if( $plugin == ULTP_BASE ) {
-                    $set_settings = array(
-                        'ultp_templates' => 'true',
-                        'ultp_elementor' => 'true',
-                    );
-                    
+                    $set_settings = array();
+
                     // Pro Addons Data Init
-                    $addon_data = get_option('ultp_addons_option', array());
-                    if (isset($addon_data['ultp_category'])) {
-                        $set_settings['ultp_category'] = $addon_data['ultp_category'];
+                    $addon_data = ultimate_post()->get_setting();
+                    if (!isset($addon_data['ultp_category'])) {
+                        $set_settings['ultp_category'] = 'false';
+                    }
+                    // if (!isset($addon_data['ultp_builder'])) {
+                    //     $set_settings['ultp_builder'] = 'false';
+                    // }
+                    if (!isset($addon_data['ultp_templates'])) {
+                        $set_settings['ultp_templates'] = 'true';
+                    }
+                    if (!isset($addon_data['ultp_elementor'])) {
+                        $set_settings['ultp_elementor'] = 'true';
                     }
 
-                    foreach ($set_settings as $key => $value) {
-                        ultimate_post()->set_setting($key, $value);
+                    if (!empty($set_settings)) {
+                        foreach ($set_settings as $key => $value) {
+                            ultimate_post()->set_setting($key, $value);
+                        }
                     }
                 }
             }

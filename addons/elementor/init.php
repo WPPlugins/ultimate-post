@@ -5,8 +5,8 @@ add_filter('ultp_addons_config', 'ultp_elementor_config');
 function ultp_elementor_config( $config ) {
 	$configuration = array(
 		'name' => __( 'Elementor Addons', 'ultimate-post' ),
-		'desc' => __( 'Enable Elementor Addons for Elementor Website Builder.', 'ultimate-post' ),
-		'img' => ULTP_URL.'/assets/img/addons/saved-template.svg',
+		'desc' => __( 'Use Gutenberg blocks inside Elementor via Save Template addons.', 'ultimate-post' ),
+		'img' => ULTP_URL.'/assets/img/addons/elementor-icon.svg',
 		'is_pro' => false
 	);
 	$config['ultp_elementor'] = $configuration;

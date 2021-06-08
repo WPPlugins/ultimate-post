@@ -12,8 +12,14 @@ class Options_Addons{
         $all_addons = array(
             'ultp_category' => array(
                 'name' => __( 'Category', 'ultimate-post' ),
-                'desc' => __( 'Set your category-specific color and image for your block design.', 'ultimate-post' ),
+                'desc' => __( 'Choose your desired color and Image for categories or any taxonomy.', 'ultimate-post' ),
                 'img' => ULTP_URL.'/assets/img/addons/category-style.svg',
+                'is_pro' => true
+            ),
+            'ultp_builder' => array(
+                'name' => __( 'Builder', 'ultimate-post' ),
+                'desc' => __( 'Design template for Archive, Category, Custom Taxonomy, Date and Search page.', 'ultimate-post' ),
+                'img' => ULTP_URL.'/assets/img/addons/builder-icon.svg',
                 'is_pro' => true
             )
         );

@@ -4,7 +4,7 @@ Tags: display posts, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.3.1
+Stable tag: 2.4.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,10 +43,11 @@ Each and every setting are visually editable in Gutenberg Post Blocks. You can c
 These Gutenberg post blocks come with a lot of key features. 
 
 * Category and Tag Filter in Gutenberg Blocks
+* Gutenberg Archive Builder [PRO]
 * Get Category Specific Color Options [PRO]
-* 18 beautifully Crafted Gutenberg Post Blocks
+* 19 beautifully Crafted Gutenberg Post Blocks
 * 1 Gutenberg Blocks for Post Slider
-* 80+ Readymade Block Design
+* 88+ Readymade Block Design
 * 9+ Starter Packs
 * Blog Listing with ultimate controls
 * Post Grid with ultimate controls
@@ -65,6 +66,9 @@ These Gutenberg post blocks come with a lot of key features.
 * Custom CSS Option in Every Blocks
 * Section Title with a lot of preset design 
 * Gutenberg Post Blocks Compatible Within Shortcode
+
+### 🏆 Archive Builder (Pro)
+Archive Builder is a newly introduced pro feature of PostX for creating customized designs for Archive, Category, Custom Taxonomy, Search & Date Pages.
 
 ### 🏆 Custom Taxonomy Query
 WordPress custom taxonomy query support for Gutenberg Post Blocks. So you can use any custom post and custom taxonomy inside Gutenberg Blocks.
@@ -202,7 +206,15 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 
 == Changelog ==
 
-= 2.3.1 - 01 June 2021 =
+= 2.4.0 - 08 June 2021 =
+* New: Archive Builder (Pro)
+* Fix: Post Grid #5 & Post Grid #6 fullscreen issue
+* Fix: Version Compatibility PHP Warning issue
+* Fix: Setting Change disable Addon issue
+* Update: Menu Name Change 
+* Update: Documentation URL change
+
+= 2.3.1 - 31 May 2021 =
 * Update: Rebranding PostX Plugin
 
 = 2.3.0 - 07 May 2021 =

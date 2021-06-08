@@ -159,6 +159,10 @@ class ULTP_Initialization{
     public function register_scripts_front_callback() {
         if ('yes' == get_post_meta(get_the_ID(), '_ultp_active', true)) {
             $this->register_scripts_common();
+        } else {
+            if (ultimate_post()->is_builder()) {
+                $this->register_scripts_common();
+            }
         }
     }
 
@@ -190,6 +194,7 @@ class ULTP_Initialization{
             'premium_link' => ultimate_post()->get_premium_link(),
             'license' => get_option('edd_ultp_license_key'),
             'active' => $is_active,
+            'archive' => ultimate_post()->is_archive_builder()
         ));
 
         wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
@@ -247,6 +252,9 @@ class ULTP_Initialization{
         require_once ULTP_PATH.'blocks/Post_Module_1.php';
         require_once ULTP_PATH.'blocks/Post_Module_2.php';
         require_once ULTP_PATH.'blocks/Taxonomy.php';
+        
+        require_once ULTP_PATH.'blocks/Archive_Title.php';
+
         $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
         $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
         $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
@@ -264,6 +272,7 @@ class ULTP_Initialization{
         $this->all_blocks['ultimate-post_post-module-1'] = new \ULTP\blocks\Post_Module_1();
         $this->all_blocks['ultimate-post_post-module-2'] = new \ULTP\blocks\Post_Module_2();
         $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
+        $this->all_blocks['ultimate-post_archive-title'] = new \ULTP\blocks\Archive_Title();
     }
 
 
@@ -398,13 +407,15 @@ class ULTP_Initialization{
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
+        $builder     = sanitize_text_field($_POST['builder']);
+        
         $blockName  = str_replace('_','/', $blockRaw);
 
         if( $paged && $blockId && $postId && $blockName ) {
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
             }
         }
     }
@@ -483,13 +494,15 @@ class ULTP_Initialization{
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
+        $builder     = sanitize_text_field($_POST['builder']);
+
         $blockName  = str_replace('_','/', $blockRaw);
 
         if($paged) {
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName);
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
             }
         }
     }
@@ -501,12 +514,15 @@ class ULTP_Initialization{
      * @since v.1.0.0
 	 * @return STRING
 	 */
-    public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName) {
+    public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder) {
         foreach ($blocks as $key => $value) {
             if($blockName == $value['blockName']) {
                 if($value['attrs']['blockId'] == $blockId) {
-                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                    $attr['paged'] = $paged;
+                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true); 
+                    $value['attrs']['paged'] = $paged;
+                    if ($builder) {
+                        $value['attrs']['builder'] = $builder;
+                    }
                     $attr = array_merge($attr, $value['attrs']);
                     echo $this->all_blocks[$blockRaw]->content($attr, true);
                     die();

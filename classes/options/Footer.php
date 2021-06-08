@@ -3,7 +3,7 @@
         <div class="ultp-helps-item ultp-admin-card">
             <h4><?php _e('Documentations', 'ultimate-post'); ?></h4>
             <div><?php _e('Got a question? Read our super rich documentation and solve your problem ASAP.', 'ultimate-post'); ?></div>
-            <a class="ultp-btn ultp-btn-transparent" target="_blank" href="https://docs.wpxpo.com/postx/system-requirements/"><?php esc_html_e('Documentation', 'ultimate-post'); ?></a>
+            <a class="ultp-btn ultp-btn-transparent" target="_blank" href="https://docs.wpxpo.com/docs/postx/getting-started/"><?php esc_html_e('Documentation', 'ultimate-post'); ?></a>
         </div>
         <div class="ultp-helps-item ultp-admin-card">
             <h4><?php _e('Submit Your Review', 'ultimate-post'); ?></h4>

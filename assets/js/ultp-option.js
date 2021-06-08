@@ -26,7 +26,7 @@
                 wpnonce: ultp_option_panel.security
             },
             success: function(data) {
-                if( $(that).data('addon') == 'ultp_templates' ) {
+                if( $(that).data('addon') == 'ultp_templates' || $(that).data('addon') == 'ultp_builder' ) {
                     location.reload();   
                 }
             },
