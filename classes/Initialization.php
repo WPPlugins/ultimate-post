@@ -407,7 +407,7 @@ class ULTP_Initialization{
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
-        $builder     = sanitize_text_field($_POST['builder']);
+        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
         
         $blockName  = str_replace('_','/', $blockRaw);
 
@@ -494,7 +494,7 @@ class ULTP_Initialization{
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
-        $builder     = sanitize_text_field($_POST['builder']);
+        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
 
         $blockName  = str_replace('_','/', $blockRaw);
 
@@ -529,7 +529,7 @@ class ULTP_Initialization{
                 }
             }
             if(!empty($value['innerBlocks'])){
-                $this->block_return($value['innerBlocks'], $paged, $blockId, $blockRaw, $blockName);
+                $this->block_return($value['innerBlocks'], $paged, $blockId, $blockRaw, $blockName, $builder);
             }
         }
     }

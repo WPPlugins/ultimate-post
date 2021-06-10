@@ -4,7 +4,7 @@ Tags: display posts, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,9 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Starter Packs Import
 
 == Changelog ==
+
+= 2.4.1 -  10 June 2021 =
+* Fix: Post Grid #1 pagination issue
 
 = 2.4.0 - 08 June 2021 =
 * New: Archive Builder (Pro)
