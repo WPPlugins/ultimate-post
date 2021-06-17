@@ -27,7 +27,7 @@ class ULTP_Initialization{
         $this->blocks(); // Include Blocks
         $this->include_addons(); // Include Addons
 
-        add_action('wp_head',                       array($this, 'popular_posts_tracker_callback'));
+        add_action('wp',                       array($this, 'popular_posts_tracker_callback'));
         add_filter('block_categories',              array($this, 'register_category_callback'), 10, 2); // Block Category Register
         add_action('after_setup_theme',             array($this, 'add_image_size'));
 
@@ -180,21 +180,18 @@ class ULTP_Initialization{
         if(is_rtl()){ 
             wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER); 
         }
-        
-        $import = ultimate_post()->get_setting('hide_import_btn');
-        
-        $is_active = get_option('edd_ultp_license_status') == 'valid' ? true : ( get_transient( 'ulpt_theme_enable' ) == 'integration' ? true : false );
-
+        $is_active = ultimate_post()->is_lc_active();
         wp_localize_script('ultp-blocks-editor-script', 'ultp_data', array(
             'url' => ULTP_URL,
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('ultp-nonce'),
-            'hide_import_btn' => $import,
+            'hide_import_btn' => ultimate_post()->get_setting('hide_import_btn'),
             'upload' => wp_upload_dir()['basedir'] . '/ultp',
             'premium_link' => ultimate_post()->get_premium_link(),
-            'license' => get_option('edd_ultp_license_key'),
+            'license' => $is_active ? get_option('edd_ultp_license_key') : '',
             'active' => $is_active,
-            'archive' => ultimate_post()->is_archive_builder()
+            'archive' => $is_active ? ultimate_post()->is_archive_builder() : '',
+            'settings' => ultimate_post()->get_setting()
         ));
 
         wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
@@ -235,43 +232,77 @@ class ULTP_Initialization{
 	 * @return NULL
 	 */
     public function blocks() {
-        require_once ULTP_PATH.'blocks/Post_List_1.php';
-        require_once ULTP_PATH.'blocks/Post_List_2.php';
-        require_once ULTP_PATH.'blocks/Post_List_3.php';
-        require_once ULTP_PATH.'blocks/Post_List_4.php';
-        require_once ULTP_PATH.'blocks/Post_Slider_1.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_1.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_2.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_3.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_4.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_5.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_6.php';
-        require_once ULTP_PATH.'blocks/Post_Grid_7.php';
-        require_once ULTP_PATH.'blocks/Heading.php';
-        require_once ULTP_PATH.'blocks/Image.php';
-        require_once ULTP_PATH.'blocks/Post_Module_1.php';
-        require_once ULTP_PATH.'blocks/Post_Module_2.php';
-        require_once ULTP_PATH.'blocks/Taxonomy.php';
+        $setting = ultimate_post()->get_setting();
+        if (!isset($setting['post_list_1']) || $setting['post_list_1'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_List_1.php';
+            $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
+        }
+        if (!isset($setting['post_list_2']) || $setting['post_list_2'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_List_2.php';
+            $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
+        }
+        if (!isset($setting['post_list_3']) || $setting['post_list_3'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_List_3.php';
+            $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
+        }
+        if (!isset($setting['post_list_4']) || $setting['post_list_4'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_List_4.php';
+            $this->all_blocks['ultimate-post_post-list-4'] = new \ULTP\blocks\Post_List_4();
+        }
+        if (!isset($setting['post_grid_1']) || $setting['post_grid_1'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_1.php';
+            $this->all_blocks['ultimate-post_post-grid-1'] = new \ULTP\blocks\Post_Grid_1();
+        }
+        if (!isset($setting['post_grid_2']) || $setting['post_grid_2'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_2.php';
+            $this->all_blocks['ultimate-post_post-grid-2'] = new \ULTP\blocks\Post_Grid_2();
+        }
+        if (!isset($setting['post_grid_3']) || $setting['post_grid_3'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_3.php';
+            $this->all_blocks['ultimate-post_post-grid-3'] = new \ULTP\blocks\Post_Grid_3();
+        }
+        if (!isset($setting['post_grid_4']) || $setting['post_grid_4'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_4.php';
+            $this->all_blocks['ultimate-post_post-grid-4'] = new \ULTP\blocks\Post_Grid_4();
+        }
+        if (!isset($setting['post_grid_5']) || $setting['post_grid_5'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_5.php';
+            $this->all_blocks['ultimate-post_post-grid-5'] = new \ULTP\blocks\Post_Grid_5();
+        }
+        if (!isset($setting['post_grid_6']) || $setting['post_grid_6'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_6.php';
+            $this->all_blocks['ultimate-post_post-grid-6'] = new \ULTP\blocks\Post_Grid_6();
+        }
+        if (!isset($setting['post_grid_7']) || $setting['post_grid_7'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Grid_7.php';
+            $this->all_blocks['ultimate-post_post-grid-7'] = new \ULTP\blocks\Post_Grid_7();
+        }
+        if (!isset($setting['post_slider_1']) || $setting['post_slider_1'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Slider_1.php';
+            $this->all_blocks['ultimate-post_post-slider-1'] = new \ULTP\blocks\Post_Slider_1();
+        }
+        if (!isset($setting['post_module_1']) || $setting['post_module_1'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Module_1.php';
+            $this->all_blocks['ultimate-post_post-module-1'] = new \ULTP\blocks\Post_Module_1();
+        }
+        if (!isset($setting['post_module_2']) || $setting['post_module_2'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Post_Module_2.php';
+            $this->all_blocks['ultimate-post_post-module-2'] = new \ULTP\blocks\Post_Module_2();
+        }
+        if (!isset($setting['heading']) || $setting['heading'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Heading.php';
+            $this->all_blocks['ultimate-post_heading'] = new \ULTP\blocks\Heading();
+        }
+        if (!isset($setting['image']) || $setting['image'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Image.php';
+            $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
+        }
+        if (!isset($setting['taxonomy']) || $setting['taxonomy'] == 'yes') {
+            require_once ULTP_PATH.'blocks/Taxonomy.php';
+            $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
+        }
         
         require_once ULTP_PATH.'blocks/Archive_Title.php';
-
-        $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
-        $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
-        $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
-        $this->all_blocks['ultimate-post_post-list-4'] = new \ULTP\blocks\Post_List_4();
-        $this->all_blocks['ultimate-post_post-slider-1'] = new \ULTP\blocks\Post_Slider_1();
-        $this->all_blocks['ultimate-post_post-grid-1'] = new \ULTP\blocks\Post_Grid_1();
-        $this->all_blocks['ultimate-post_post-grid-2'] = new \ULTP\blocks\Post_Grid_2();
-        $this->all_blocks['ultimate-post_post-grid-3'] = new \ULTP\blocks\Post_Grid_3();
-        $this->all_blocks['ultimate-post_post-grid-4'] = new \ULTP\blocks\Post_Grid_4();
-        $this->all_blocks['ultimate-post_post-grid-5'] = new \ULTP\blocks\Post_Grid_5();
-        $this->all_blocks['ultimate-post_post-grid-6'] = new \ULTP\blocks\Post_Grid_6();
-        $this->all_blocks['ultimate-post_post-grid-7'] = new \ULTP\blocks\Post_Grid_7();
-        $this->all_blocks['ultimate-post_heading'] = new \ULTP\blocks\Heading();
-        $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
-        $this->all_blocks['ultimate-post_post-module-1'] = new \ULTP\blocks\Post_Module_1();
-        $this->all_blocks['ultimate-post_post-module-2'] = new \ULTP\blocks\Post_Module_2();
-        $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
         $this->all_blocks['ultimate-post_archive-title'] = new \ULTP\blocks\Archive_Title();
     }
 
@@ -328,9 +359,15 @@ class ULTP_Initialization{
     public function popular_posts_tracker_callback($post_id) {
         if (!is_single()){ return; }
         global $post;
-        if (empty($post_id)) { $post_id = $post->ID; }
-        $count = (int)get_post_meta( $post_id, '__post_views_count', true );
-        update_post_meta($post_id, '__post_views_count', $count ? (int)$count + 1 : 1 );
+        $post_id = $post->ID;
+        if ($post_id) {
+            $has_cookie = isset( $_COOKIE['ultp_view_'.$post_id] ) ? $_COOKIE['ultp_view_'.$post_id] : false;
+            if (!$has_cookie) {
+                $count = (int)get_post_meta( $post_id, '__post_views_count', true );
+                update_post_meta($post_id, '__post_views_count', $count ? (int)$count + 1 : 1 );
+                setcookie( 'ultp_view_'.$post_id, 1, time() + 86400, COOKIEPATH ); // 1 days cookies
+            }
+        }
     }
 
 

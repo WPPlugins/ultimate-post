@@ -1267,6 +1267,13 @@ class Post_List_3{
                         ],
                         'selector'=>'{{ULTP}} .ultp-block-meta span { margin-right:{{metaSpacing}}; } {{ULTP}} .ultp-block-meta span { padding-left: {{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span {margin-right:0; margin-left:{{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span { padding-left:0; padding-right: {{metaSpacing}}; }'
                     ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-meta span:last-child{margin-right:0px;}'
+                    ],
                 ],
             ],
             'metaMargin' => [
@@ -1429,7 +1436,14 @@ class Post_List_3{
                         'depends' => [
                             (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;}'
+                        'selector'=>'{{ULTP}} .ultp-block-content { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;} .rtl {{ULTP}} .ultp-block-meta {justify-content: start;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'  .rtl {{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-block-readmore a {display:flex; flex-direction:row-reverse;justify-content: flex-end;}'
                     ],
                 ],
             ],
@@ -1615,6 +1629,9 @@ class Post_List_3{
                 'default' => false,
                 'style' => [
                     (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>'layout4'],
+                        ],
                         'selector'=>'{{ULTP}} .ultp-block-content-true .ultp-block-media, {{ULTP}} .ultp-block-content-1 .ultp-block-media { flex-direction: row-reverse; }'
                     ]
                 ],
@@ -1741,6 +1758,13 @@ class Post_List_3{
                             (object)['key'=>'imgFlip','condition'=>'==','value'=>true],
                         ],
                         'selector'=>'{{ULTP}} .ultp-block-item .ultp-block-image { margin-left: {{imgSpacing}}px; } .rtl {{ULTP}} .ultp-block-item .ultp-block-image { margin-left: 0; margin-right: {{imgSpacing}}px; }'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-layout4 .ultp-block-item:nth-child(even) .ultp-block-content-wrap .ultp-block-image{margin-left:20px;}'
                     ],
                 ],
             ],

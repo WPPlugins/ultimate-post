@@ -6,7 +6,133 @@ defined('ABSPATH') || exit;
 class Options_Addons{
     public function __construct() {
         add_submenu_page('ultp-settings', 'Addons', 'Addons', 'manage_options', 'ultp-addons', array( $this, 'create_admin_page'), 10);
+        add_filter('ultp_settings', array($this, 'get_addon_settings'), 10, 1);
     }
+
+
+    public static function get_addon_settings($config) {
+        $arr = array(
+            'addon' => array(
+                'label' => __('Blocks', 'ultimate-post'),
+                'attr' => array(
+                    'addon_enable' => array(
+                        'type'  => 'heading',
+                        'label' => __('Enable/Disable Blocks', 'ultimate-post'),
+                    ),
+                    'post_grid_1' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #1 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_2' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #2 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_3' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #3 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_4' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #4 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_5' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #5 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_6' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #6 Block.', 'ultimate-post')
+                    ),
+                    'post_grid_7' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Grid #7 Block.', 'ultimate-post')
+                    ),
+                    'post_list_1' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post List #1 Block.', 'ultimate-post')
+                    ),
+                    'post_list_2' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post List #2 Block.', 'ultimate-post')
+                    ),
+                    'post_list_3' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post List #3 Block.', 'ultimate-post')
+                    ),
+                    'post_list_4' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post List #4 Block.', 'ultimate-post')
+                    ),
+                    'post_module_1' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Module #1 Block.', 'ultimate-post')
+                    ),
+                    'post_module_2' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Module #2 Block.', 'ultimate-post')
+                    ),
+                    'post_slider_1' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Post Slider #1 Block.', 'ultimate-post')
+                    ),
+                    'heading' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Heading Block.', 'ultimate-post')
+                    ),
+                    'image' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Image Block.', 'ultimate-post')
+                    ),
+                    'taxonomy' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Taxonomy Block.', 'ultimate-post')
+                    ),
+                    'wrapper' => array(
+                        'type' => 'switch',
+                        'label' => __('Enable / Disable', 'ultimate-post'),
+                        'default' => true,
+                        'desc' => __('Wrapper Block.', 'ultimate-post')
+                    ),
+                )
+            )
+        );
+        return array_merge($config, $arr);
+    }
+  
 
     public static function all_addons(){
         $all_addons = array(

@@ -382,7 +382,25 @@ class Functions{
             'hide_import_btn'   => '',
             'disable_image_size'=> '',
             'ultp_templates'    => 'true',
-            'ultp_elementor'    => 'true'
+            'ultp_elementor'    => 'true',
+            'post_grid_1'       => 'yes',
+            'post_grid_2'       => 'yes',
+            'post_grid_3'       => 'yes',
+            'post_grid_4'       => 'yes',
+            'post_grid_5'       => 'yes',
+            'post_grid_6'       => 'yes',
+            'post_grid_7'       => 'yes',
+            'post_list_1'       => 'yes',
+            'post_list_2'       => 'yes',
+            'post_list_3'       => 'yes',
+            'post_list_4'       => 'yes',
+            'post_module_1'     => 'yes',
+            'post_module_2'     => 'yes',
+            'post_slider_1'     => 'yes',
+            'heading'           => 'yes',
+            'image'             => 'yes',
+            'taxonomy'          => 'yes',
+            'wrapper'           => 'yes'
         );
         if (empty($data)) {
             update_option('ultp_options', $init_data);
@@ -529,8 +547,16 @@ class Functions{
             $query_args['orderby'] = 'post__in';
         }
 
-        if(isset($attr['queryExclude']) && $attr['queryExclude']){
-            $query_args['post__not_in'] = explode(',', $attr['queryExclude']);
+        $exclude = '';
+        if (is_single()) {
+            $id = get_the_ID();
+            $exclude = $id ? $id : '';
+        }
+        if(isset($attr['queryExclude']) && $attr['queryExclude']) {
+            $exclude = ($exclude ? $exclude.',' : '') . $attr['queryExclude'];
+        }
+        if ($exclude) {
+            $query_args['post__not_in'] = explode(',', $exclude);
         }
 
         if(isset($attr['queryTax'])){
@@ -879,6 +905,23 @@ class Functions{
             }
         $html .= '</ul>';
         return $html;
+    }
+
+
+    /**
+	 * Check License Status
+     * 
+     * @since v.2.4.2
+	 * @return BOOLEAN | Is pro license active or not
+	 */
+    public function is_lc_active() {
+        if (function_exists('ultimate_post_pro')) {
+            return get_option('edd_ultp_license_status') == 'valid' ? true : false;
+        }
+        if (get_transient( 'ulpt_theme_enable' ) == 'integration') {
+            return true;
+        }
+        return false;
     }
 
 

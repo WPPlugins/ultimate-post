@@ -408,7 +408,7 @@ class Post_List_1{
                     ],
                 ],
             ],
-            
+
             'headingBorder' => [
                 'type' => 'string',
                 'default' => '3',
@@ -510,49 +510,49 @@ class Post_List_1{
                 'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style2'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style5'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style20'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner { border-radius:{{headingRadius}}; }'
@@ -566,61 +566,61 @@ class Post_List_1{
                 'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style2'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style3'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style4'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style5'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style6'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style12'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style13'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style18'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style19'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
                     ],
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'headingStyle','condition'=>'==','value'=>'style20'],
                         ],
                         'selector'=>'{{ULTP}} .ultp-heading-wrap .ultp-heading-inner span { padding:{{headingPadding}}; }'
@@ -814,7 +814,7 @@ class Post_List_1{
                 'default' => admin_url( 'edit-tags.php?taxonomy=category' ),
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
                         ]
                     ]
@@ -825,7 +825,7 @@ class Post_List_1{
                 'default' => false,
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'customCatColor','condition'=>'==','value'=>true],
                         ]
                     ]
@@ -836,7 +836,7 @@ class Post_List_1{
                 'default' => (object)['lg'=>'20'],
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
                         ],
                         'selector' => '{{ULTP}} .ultp-category-borderRight .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:after, {{ULTP}} .ultp-category-borderLeft .ultp-category-in:before  { width:{{catLineWidth}}px; }'
@@ -848,7 +848,7 @@ class Post_List_1{
                 'default' => (object)['lg'=>'30'],
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
                         ],
                         'selector' => '{{ULTP}} .ultp-category-borderBoth .ultp-category-in { padding-left: {{catLineSpacing}}px; padding-right: {{catLineSpacing}}px; }
@@ -862,7 +862,7 @@ class Post_List_1{
                 'default' => '#037fff',
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
                         ],
                         'selector' => '{{ULTP}} .ultp-category-borderRight .ultp-category-in:before, {{ULTP}} .ultp-category-borderLeft .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:after, {{ULTP}} .ultp-category-borderBoth .ultp-category-in:before { background:{{catLineColor}}; }'
@@ -874,7 +874,7 @@ class Post_List_1{
                 'default' => '#828282',
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'catStyle','condition'=>'!=','value'=>'classic'],
                         ],
                         'selector' => '{{ULTP}} .ultp-category-borderBoth:hover .ultp-category-in:before, {{ULTP}} .ultp-category-borderBoth:hover .ultp-category-in:after, {{ULTP}} .ultp-category-borderLeft:hover .ultp-category-in:before, {{ULTP}} .ultp-category-borderRight:hover .ultp-category-in:before { background:{{catLineHoverColor}}; }'
@@ -1075,6 +1075,13 @@ class Post_List_1{
                         ],
                         'selector'=>'{{ULTP}} .ultp-block-meta span { margin-right:{{metaSpacing}}; } {{ULTP}} .ultp-block-meta span { padding-left: {{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span {margin-right:0; margin-left:{{metaSpacing}}; } .rtl {{ULTP}} .ultp-block-meta span { padding-left:0; padding-right: {{metaSpacing}}; }'
                     ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'metaShow','condition'=>'==','value'=>true],
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                        ],
+                        'selector'=>'{{ULTP}} .ultp-block-items-wrap .ultp-block-meta span:last-child{margin-right:0px;}'
+                    ],
                 ],
             ],
             'metaMargin' => [
@@ -1146,7 +1153,14 @@ class Post_List_1{
                         'depends' => [
                             (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
                         ],
-                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;}'
+                        'selector'=>'{{ULTP}} .ultp-block-content-wrap { text-align:{{contentAlign}}; } {{ULTP}} .ultp-block-meta {justify-content: flex-end;} .rtl {{ULTP}} .ultp-block-meta {justify-content: start;}'
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
+                            (object)['key'=>'readMore','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'  .rtl {{ULTP}} .ultp-block-items-wrap .ultp-block-item .ultp-block-readmore a {display:flex; flex-direction:row-reverse;justify-content: flex-end;}'
                     ],
                 ],
             ],
@@ -1371,11 +1385,11 @@ class Post_List_1{
                 'default' => 'default',
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'imgOverlay','condition'=>'==','value'=>true],
                         ]
                     ],
-                ]         
+                ]
             ],
             'overlayColor' => [
                 'type' => 'object',
@@ -1484,7 +1498,7 @@ class Post_List_1{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'depends' => [ 
+                        'depends' => [
                             (object)['key'=>'readMore','condition'=>'==','value'=>true],
                         ],
                         'selector' => '{{ULTP}} .ultp-block-readmore svg{ width:{{readMoreIconSize}}; }'
@@ -2242,7 +2256,7 @@ class Post_List_1{
                 'style' => [(object)['selector' => '']],
             ]
         );
-        
+
         if( $default ){
             $temp = array();
             foreach ($attributes as $key => $value) {
@@ -2278,9 +2292,9 @@ class Post_List_1{
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( ultimate_post()->get_query( $attr ) );
         $pageNum = ultimate_post()->get_page_number($attr, $recent_posts->found_posts);
-    
+
         if ($recent_posts->have_posts()) {
-            
+
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-ultimate-post-'.$block_name.' ultp-block-'.$attr["blockId"].''.(isset($attr["align"])? ' align' .$attr["align"]:'').''.(isset($attr["className"])?' '.$attr["className"]:'').'">';
                 $wraper_before .= '<div class="ultp-block-wrapper">';
 
@@ -2290,10 +2304,10 @@ class Post_List_1{
                     if ($attr['headingShow'] || $attr['filterShow'] || $attr['paginationShow']) {
                         $wraper_before .= '<div class="ultp-heading-filter">';
                             $wraper_before .= '<div class="ultp-heading-filter-in">';
-                                
+
                                 // Heading
                                 include ULTP_PATH.'blocks/template/heading.php';
-                                
+
                                 if ($attr['filterShow'] || $attr['paginationShow']) {
                                     $wraper_before .= '<div class="ultp-filter-navigation">';
 
@@ -2312,7 +2326,7 @@ class Post_List_1{
                             $wraper_before .= '</div>';
                         $wraper_before .= '</div>';
                     }
-             
+
                     $wraper_before .= '<div class="ultp-block-items-wrap ultp-block-row ultp-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].'">';
                         $idx = $noAjax ? 1 : 0;
                         while ( $recent_posts->have_posts() ): $recent_posts->the_post();
@@ -2320,7 +2334,7 @@ class Post_List_1{
                             include ULTP_PATH.'blocks/template/data.php';
 
                             include ULTP_PATH.'blocks/template/category.php';
-                            
+
                             $post_loop .= '<'.$attr['contentTag'].' class="ultp-block-item post-id-'.$post_id.'">';
                                 $post_loop .= '<div class="ultp-block-content-wrap">';
                                     $post_loop .= '<div class="ultp-block-entry-heading">';
@@ -2340,7 +2354,7 @@ class Post_List_1{
                                         if ($title && $attr['titleShow'] && $attr['titlePosition'] == 0) {
                                             include ULTP_PATH.'blocks/template/title.php';
                                         }
-                                    $post_loop .= '</div>';    
+                                    $post_loop .= '</div>';
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="ultp-block-image ultp-block-image-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' ultp-block-image-overlay ultp-block-image-'.$attr["imgOverlayType"].' ultp-block-image-'.$attr["imgOverlayType"].$idx : '' ).'">';
                                             $post_loop .= '<a href="'.$titlelink.'" '.($attr['openInTab'] ? 'target="_blank"' : '').'>'.ultimate_post()->get_image($post_thumb_id, $attr['imgCrop'], '', $title).'</a>';
@@ -2351,7 +2365,7 @@ class Post_List_1{
                                     }
                                     $post_loop .= '<div class="ultp-block-content">';
                                         // Excerpt
-                                        if( $attr['excerptShow'] ) { 
+                                        if( $attr['excerptShow'] ) {
                                             if ( $attr['showFullExcerpt']== 0 )  {
                                                 $post_loop .= '<div class="ultp-block-excerpt">'.ultimate_post()->excerpt($post_id, $attr['excerptLimit']).'</div>';
                                             } else {
@@ -2376,7 +2390,7 @@ class Post_List_1{
                             $wraper_after .= '<span class="ultp-loadmore-insert-before"></span>';
                         }
                     $wraper_after .= '</div>';//ultp-block-items-wrap
-                    
+
                     // Load More
                     if ($attr['paginationShow'] && ($attr['paginationType'] == 'loadMore')) {
                         include ULTP_PATH.'blocks/template/loadmore.php';

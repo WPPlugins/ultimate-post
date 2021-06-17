@@ -4,7 +4,7 @@ Tags: display posts, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,19 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Starter Packs Import
 
 == Changelog ==
+
+= 2.4.2 -  17 June 2021 =
+* New: Exclude current post automatic from query
+* New: Blocks enable disable option add
+* Fix: Post Module #1 & Post Module #2 blank image issue
+* Fix: Unnecessary image flip option removed
+* Fix: Grid height issue
+* Fix: Post List #2 empty image spacing issue 
+* Fix: Modal popup content scroll issue
+* Fix: Post Grid 5&6 Responsive issue
+* Update: View Count issue
+* Update: RTL Support Improved
+* Update: All blocks icon & layout icon convert to image
 
 = 2.4.1 -  10 June 2021 =
 * Fix: Post Grid #1 pagination issue

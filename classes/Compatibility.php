@@ -51,6 +51,61 @@ class Compatibility{
                         $set_settings['ultp_elementor'] = 'true';
                     }
 
+                    if (!isset($addon_data['post_grid_1'])) {
+                        $set_settings['post_grid_1'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_2'])) {
+                        $set_settings['post_grid_2'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_3'])) {
+                        $set_settings['post_grid_3'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_4'])) {
+                        $set_settings['post_grid_4'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_5'])) {
+                        $set_settings['post_grid_5'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_6'])) {
+                        $set_settings['post_grid_6'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_grid_7'])) {
+                        $set_settings['post_grid_7'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_list_1'])) {
+                        $set_settings['post_list_1'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_list_2'])) {
+                        $set_settings['post_list_2'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_list_3'])) {
+                        $set_settings['post_list_3'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_list_4'])) {
+                        $set_settings['post_list_4'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_module_1'])) {
+                        $set_settings['post_module_1'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_module_2'])) {
+                        $set_settings['post_module_2'] = 'yes';
+                    }
+                    if (!isset($addon_data['post_slider_1'])) {
+                        $set_settings['post_slider_1'] = 'yes';
+                    }
+                    if (!isset($addon_data['heading'])) {
+                        $set_settings['heading'] = 'yes';
+                    }
+                    if (!isset($addon_data['image'])) {
+                        $set_settings['image'] = 'yes';
+                    }
+                    if (!isset($addon_data['taxonomy'])) {
+                        $set_settings['taxonomy'] = 'yes';
+                    }
+                    if (!isset($addon_data['wrapper'])) {
+                        $set_settings['wrapper'] = 'yes';
+                    }
+
                     if (!empty($set_settings)) {
                         foreach ($set_settings as $key => $value) {
                             ultimate_post()->set_setting($key, $value);
