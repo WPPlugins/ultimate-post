@@ -4,7 +4,7 @@ Tags: display posts, custom post grid, gutenberg blocks, post grid, popular post
 Requires at least: 5.0    
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,9 @@ It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. An
 6. Starter Packs Import
 
 == Changelog ==
+
+= 2.4.3 -  19 June 2021 =
+* Fix: Quick Post Slider issue 
 
 = 2.4.2 -  17 June 2021 =
 * New: Exclude current post automatic from query
