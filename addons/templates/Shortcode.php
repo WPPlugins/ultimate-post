@@ -4,8 +4,9 @@ namespace ULTP;
 defined('ABSPATH') || exit;
 
 class Shortcode {
-    public function __construct(){
+    public function __construct() {
         add_shortcode('gutenberg_post_blocks', array($this, 'shortcode_callback'));
+        add_shortcode('postx_template', array($this, 'shortcode_callback'));
     }
 
     // Shortcode Callback
@@ -14,16 +15,26 @@ class Shortcode {
          'id' => ''
         ), $atts));
 
-        $content = '';
-        if($id){
-            $init = new \ULTP\Initialization();
-            $init->register_scripts_common();
-            ultimate_post()->set_css_style($id);
+        $id = is_numeric( $id ) ? (float) $id : false;
+
+        if ($id) {
+            $content = '';
+            if (!isset($GLOBALS['wp_scripts']->registered['ultp-script'])) {
+                ultimate_post()->register_scripts_common();
+            }
+            $css = ultimate_post()->set_css_style($id, true);
             $content_post = get_post($id);
-            $content = $content_post->post_content;
-            $content = apply_filters('the_content', $content);
-            $content = str_replace(']]>', ']]&gt;', $content);
-            return '<div class="ultp-shortcode" data-postid="'.$id.'">' . $content . '</div>';
+            if ($content_post) {
+                if ($content_post->post_status == 'publish' && $content_post->post_password == '') {
+                    $content = $content_post->post_content;
+                    $content = do_blocks($content);
+                    $content = do_shortcode($content);
+                    $content = str_replace(']]>', ']]&gt;', $content);
+                    $content = preg_replace('%<p>&nbsp;\s*</p>%', '', $content);
+                    $content = preg_replace('/^(?:<br\s*\/?>\s*)+/', '', $content);
+                    return $css.'<div class="ultp-shortcode" data-postid="'.$id.'">' . $content . '</div>';
+                }
+            }
         }
         return '';
     }

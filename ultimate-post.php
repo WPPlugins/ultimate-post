@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name: Gutenberg Post Blocks
- * Description: Gutenberg Post blocks is a Gutenberg block Plugin for creating dynamic blog listing, grid and slider.
- * Version:     2.0.3
+ * Plugin Name: PostX - Gutenberg Post Grid Blocks
+ * Description: <a href="https://www.wpxpo.com/postx/?utm_source=postx_plugin&utm_medium=postx&utm_campaign=postx-dashboard">PostX</a> is the #1 Gutenberg Blocks plugin with 38+ free blocks that includes post gird, post list, post slider, carousel, news ticker, etc. Advanced capabilities like dynamic site building and design variations make it the best choice for creating News Magazine sites, and any kind of blog such as Personal Blogs, Travel Blogs, Fashion Blogs, Food Reviews, Recipe Blogs, etc.
+ * Version:     2.0.7
  * Author:      wpxpo
- * Author URI:  https://wpxpo.com/
+ * Author URI:  https://www.wpxpo.com/?utm_source=postx_plugin&utm_medium=wpxpo&utm_campaign=postx-dashboard
  * Text Domain: ultimate-post
  * License:     GPLv3
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -13,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define
-define('ULTP_VER', '2.0.3');
+define('ULTP_VER', '2.0.7');
 define('ULTP_URL', plugin_dir_url(__FILE__));
 define('ULTP_BASE', plugin_basename(__FILE__));
 define('ULTP_PATH', plugin_dir_path(__FILE__));
@@ -25,7 +25,7 @@ function ultp_language_load() {
 }
 
 // Common Function
-if(!function_exists('ultimate_post')) {
+if (!function_exists('ultimate_post')) {
     function ultimate_post() {
         require_once ULTP_PATH . 'classes/Functions.php';
         return new \ULTP\Functions();
@@ -33,9 +33,9 @@ if(!function_exists('ultimate_post')) {
 }
 
 // Plugin Initialization
-if (!class_exists( 'ultp_Initialization' )) {
+if (!class_exists( 'ULTP_Initialization' )) {
     require_once ULTP_PATH . 'classes/Initialization.php';
-    new \ULTP\Initialization();
+    new \ULTP\ULTP_Initialization();
 }
 
 // Template
