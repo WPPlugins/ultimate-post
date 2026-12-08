@@ -1,164 +1,161 @@
-===  PostX - Gutenberg Blocks for Post Grid ===
+=== Post Grid & Slider Layouts – PostX ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: display posts, custom post grid, gutenberg blocks, post grid, popular posts, trending post, content views, news, magazine, post list, gutenberg, gutenberg block, contextual related posts, post slider, wp show posts, content types, category list, category posts, recent posts 
-Requires at least: 5.0    
-Tested up to: 5.7
-Requires PHP: 5.4
-Stable tag: 2.4.3
+Tags: post grid, post slider, blog post grid, post carousel, post display
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 5.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Gutenberg post Grid blocks allows you to display latest post, post grid, custom post type, custom taxonomy, content View, post list, popular post and post slider.
+Design professional news and magazine sites with post grid, slider, list layouts, advanced post filters, and pagination.
 
 == Description ==
 
-= PostX is an advanced all in one Post Blocks Building Tool =
- 
-👉 Learn More About PostX(Pro): [All The Features of PostX](https://www.wpxpo.com/postx/) 🔥
-👉 Official PostX Demo: [View Demo](https://ultp.wpxpo.com/blocks/) 💥 
-👉 Readymade Design Library: [Design Library](https://ultp.wpxpo.com/starter-packs/) 💪
+🥇 A Post Grid plugin for WordPress blogs, news, and magazine websites
+📄 Display posts, pages, or a public custom post type with **Post Grids, Post Lists, Post Sliders, Post Carousels, Post Modules, and more**.
+💕 Built by **WPXPO**, used by thousands of websites
+📞 Dedicated support team ready to help
 
-PostX is a highly customizable Gutenberg Post Block Plugins, anyone can create Post grid blocks, Post Listing Blocks, Post Slider Blocks, News Blocks, Magazine Blocks, And Post Carousel with ease.
+🔥 [**PostX Pro**](https://www.wpxpo.com/product/postx/) | 📃 [**Starter Templates**](https://www.wpxpo.com/product/postx/templates/)
 
-### 🔥 Best News, Magazine & Blog Building Tool
-PostX allows for the seamless creation and customization of Post Blocks, making it perfect for creating News-Based Websites, Magazines, Review Websites, Personal Blogs, Travel Blogs, Fashion Blogs, Viral News, Food Reviews, Recipe Blogs, etc.
+PostX is a post grid plugin for WordPress that helps you build news, magazine, and blog layouts in the block editor. Display posts in customizable grids and lists, start with free templates and patterns, or choose PostX Pro for additional designs and advanced features.
 
-[youtube https://www.youtube.com/watch?v=_GfXTvSdJTk]
+## Watch PostX in Action ##
 
-### 🔥 Live Editable Gutenberg Blocks
-Each and every setting are visually editable in Gutenberg Post Blocks. You can change your blocks design of the post with ultimate design settings. An enormous amount of google font has been added for your section design. You don't have enough design skills? No problem, preset sections blocks and layouts blocks are ready for your needs. 
+[youtube https://www.youtube.com/watch?v=FYgSe7kgb6M]
 
-### What you can be made using this plugin?
-&#9989; News
-&#9989; Magazine
-&#9989; Personal Blog
-&#9989; Blog Post Grid
-&#9989; Blog Post Listing
-&#9989; Dynamic Post Slider
-&#9989; Post Carousel
-&#9989; Custom Post Grid, Custom Post Type Grid, Grid Display, Category Filter, Post Filter, Post Layout, Taxonomy, Custom Taxonomy, Taxonomy Filter and much more.
+## Free Blocks and Features in PostX ##
 
-### Gutenberg Post Blocks Key Feature
+The free version includes post blocks for Gutenberg and a selection of free patterns, page templates, and starter sites. In a post block, you can select one public post type at a time.
 
-These Gutenberg post blocks come with a lot of key features. 
+✅ **Post Grid:** Choose from seven post grid blocks to display articles in grid-based sections.
 
-* Category and Tag Filter in Gutenberg Blocks
-* Gutenberg Archive Builder [PRO]
-* Get Category Specific Color Options [PRO]
-* 19 beautifully Crafted Gutenberg Post Blocks
-* 1 Gutenberg Blocks for Post Slider
-* 88+ Readymade Block Design
-* 9+ Starter Packs
-* Blog Listing with ultimate controls
-* Post Grid with ultimate controls
-* Dynamic Post Slider with Animation
-* Google Font Support in Blocks
-* Advanced Post Query Builder in Blocks
-* Advanced Quick Query Options [PRO]
-* Popular Posts Quick Query Options [PRO]
-* SVG custom icon in Blocks
-* Load More with AJAX Powered Blocks
-* Navigation with AJAX Powered Blocks
-* Next Previous with AJAX Powered Blocks
-* Responsive Settings in Blocks
-* Advanced Typography Control in Blocks
-* Animation Support in Blocks
-* Custom CSS Option in Every Blocks
-* Section Title with a lot of preset design 
-* Gutenberg Post Blocks Compatible Within Shortcode
+✅ **Post List:** Use four post list blocks to arrange articles in list formats.
 
-### 🏆 Archive Builder (Pro)
-Archive Builder is a newly introduced pro feature of PostX for creating customized designs for Archive, Category, Custom Taxonomy, Search & Date Pages.
+✅ **Post Slider and Post Module:** Show posts in two slider blocks and two module blocks.
 
-### 🏆 Custom Taxonomy Query
-WordPress custom taxonomy query support for Gutenberg Post Blocks. So you can use any custom post and custom taxonomy inside Gutenberg Blocks.
+✅ **News Ticker:** Display headlines in a vertical or horizontal ticker.
 
-### 🏆 Shortcode Support
-Now you can convert any blocks into a shortcode. So you can use any blocks inside a page builder like Divi Builder, Beaver Builder, Visual Composer, Elementor, Themify Builder, etc. via shortcode.
+✅ **Search:** Add an Ajax-powered search block to help visitors find posts.
 
-### 🏆 Gutenberg Post Blocks and Elementor Integration
-Gutenberg Post Blocks can be used within Elementor plugin. Now Elementor user can easily edit any Gutenberg Blocks within Elementor page.  
+✅ **Advanced Filter:** Let readers filter posts by category, tag, author and order without a page reload.
 
-### 🏆 Post Slider Blocks
-Dynamic slider using display posts is now easier to make using Gutenberg post blocks. Post slider will be run with your control, your desire design. Post Grid blocks come with ultimate control over the modern design. 
+✅ **Pagination:** Add Load More, numeric, or next/previous navigation to post blocks.
 
-### 🏆 Featured By Top Reviewers
+✅ **Taxonomy, Dark/Light and YouTube Gallery:** List categories and tags, add a dark mode switch, and show videos from a YouTube channel or playlist.
 
-**Our friend Paul C (WPTuts) made a review & tutorial**
+✅ **Row and Wrapper:** Structure page sections and group related blocks.
 
+✅ **List and Button Group:** Present lists and add buttons that guide readers to another page.
+
+✅ **Image Gallery:** Display multiple images together in a gallery.
+
+✅ **Accordion:** Place supporting content inside expandable sections.
+
+✅ **Tabs:** Organize content into separate tabs.
+
+✅ **Table of Contents:** Help readers jump to headings within longer posts.
+
+✅ **Dynamic Site Builder:** Create custom designs for home, single-post, archive, category, tag, author, search, and other pages.
+
+✅ **Dynamic Content:** Insert post data such as excerpts, dates, and author names into PostX blocks.
+
+✅ **Custom Font:** Upload custom fonts and use them in PostX blocks with typography controls.
+
+✅ **Saved Templates:** Create unlimited reusable templates by converting Gutenberg block designs into shortcodes.
+
+✅ **Page Builder Integrations:** Reuse designs through Saved Templates with Elementor, Divi, WPBakery, Oxygen, Bricks Builder, and Beaver Builder.
+
+
+## More Advanced Features in PostX Pro ##
+PostX Pro adds **180+ premium patterns and 36+ premium starter sites**, along with additional page templates and block layouts. More features are listed below:
+
+⭐ **Premium Post Layouts:** Add designs for grids, lists, sliders, and modules, including video popups and image flip effects.
+
+⭐ **Mega Menu:** Add navigation panels with custom layouts and content to the Menu block.
+
+⭐ **Advanced Query:** Combine post types and taxonomies, use Quick Query presets, and exclude selected authors or categories.
+
+⭐ **Advanced Filters and Pagination:** Add search, custom taxonomy, and sorting filters, plus more pagination options and infinite scroll.
+
+⭐ **Dynamic Content Integrations:** Display fields from ACF, Meta Box, and Pods in PostX layouts.
+
+⭐ **Front End Post Submission:** Let writers submit posts without entering the WordPress dashboard.
+
+⭐ **Reading Progress Bar:** Show readers how far they have scrolled through a post.
+
+Explore [**PostX Pro**](https://www.wpxpo.com/product/postx/) for the additional designs and features.
+
+## Learn How to Build a News Website with PostX ##
+
+[youtube https://www.youtube.com/watch?v=xbOsCVvx1a0]
+
+== What Reviewers Say ==
+
+Check out what Paul C (WPTuts) had to say about PostX.
 [youtube https://www.youtube.com/watch?v=fh72g1wPVa0]
+Check out the video of Jack Cao and learn how to create a News Magazine Website for free.
+[youtube https://www.youtube.com/watch?v=X4vKrjcSpI8]
+Check out how Alyssa creates a complete news website in minutes using PostX.
+[youtube https://www.youtube.com/watch?v=s9w8Mt34_AQ]
 
-**Our friend David McCan made a review & tutorial**
+== Translations  ==
 
-[youtube https://www.youtube.com/watch?v=72SaNFpjNew]
-
-**Our friend Imran Emu made a review & tutorial**
-
-[youtube https://www.youtube.com/watch?v=i4fRrB4PRD0]
-
-### 🏆 Premade Design Library
-Build your News, Magazine, and Blog website within a few minutes using our premade Starter packs and Blocks design.
-
-[youtube https://www.youtube.com/watch?v=S0kU_FSa2wc]
-
-### 🏆 Advanced Query Builder
-Using Gutenberg Post Blocks query builder you can create a complex query for your post grid. Anyone can create complex queries for every block without writing a single line of code. 
-
-### 🏆 AJAX Pagination
-Pagination, Load More and Next Previous are common elements for the blocks. Gutenberg Post Blocks grid comes with the AJAX powered pagination.
-
-### 🏆 AJAX Filter
-Category filter is the best element to show many contents in a small place. By clicking category filter users can easily read their interesting content view without reloading any page.
-
-### Gutenberg Block List:
-<ul>
-    <li><a href="https://ultp.wpxpo.com/post-grid-1/" target="_blank">Post Grid #1 Blocks</a>: Display post grid with a top big image in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-2/" target="_blank">Post Grid #2 Blocks</a>: Display post grid  with gradient overlay style in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-3/" target="_blank">Post Grid #3 Blocks</a>: Display gradient post grid with top bold design in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-4/" target="_blank">Post Grid #4 Blocks</a>: Display gradient post grid with left bold design in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-5/" target="_blank">Post Grid #5 Blocks</a>: Display post grid with left big posts tiles overlay style.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-6/" target="_blank">Post Grid #6 Blocks</a>: Display gradient grid post with tiles Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-grid-7/" target="_blank">Post Grid #7 Blocks</a>: Display gradient grid post with vertical overlay in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-list-1/" target="_blank">Post List #1 Blocks</a>: Display your blog page post listing with top big image design in <strong>Gutenberg Blocks</strong>.</li>
-    <li><a href="https://ultp.wpxpo.com/post-list-2/" target="_blank">Post List #2 Blocks</a>: Display dynamic posts with first post bold design in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-list-3/" target="_blank">Post List #3 Blocks</a>: Display your blog post listing with side image design in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-list-4/" target="_blank">Post List #4 Blocks</a>: Listing your post with top big image and bottom small image.</li>
-    <li><a href="https://ultp.wpxpo.com/post-module-1/" target="_blank">Post Module #1 Blocks</a>: Display left big post with right small post in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/post-module-2/" target="_blank">Post Module #2 Blocks</a>: Display left big overlay post with right small post.</li>
-    <li><a href="https://ultp.wpxpo.com/post-slide-1/" target="_blank">Post Slider #1 Blocks</a>: Display dynamic slider from your blog post in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/taxonomy/" target="_blank">Taxonomy Blocks</a>: Display caustom taxonomy as list or grid in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/heading/" target="_blank">Heading Blocks</a>: Display heading of a specific section with lot of premade design in Gutenberg Blocks.</li>
-    <li><a href="https://ultp.wpxpo.com/image/" target="_blank">Image Blocks</a>: Display Image with lot of style, button and overlay in Gutenberg Post Blocks.</li>
-</ul>
-
-= Author =
-Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Blocks on Bitbucket](https://bitbucket.org/wpstabon/ultimate-post/src/master/) and join the party.
-
-= Liked PostX? =
-- Join our [Facebook Group](https://www.facebook.com/groups/gutenbergpostx).
-- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
-
-### 📗 Translations 
-
-PostX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin. 
+PostX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin.
 You can Translate PostX on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ultimate-post/).
+
+== Author ==
+
+Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg Post Blocks on Bitbucket](https://bitbucket.org/wpstabon/ultimate-post/src/dev/) and join the party.
+
+== Development ==
+
+The matching human-readable JavaScript, React and stylesheet sources for this package are included in `src/`. The plugin root includes the build inputs: `package.json`, `package-lock.json`, `webpack.config.js`, `gulpfile.mjs`, `generate-style-schema.cjs`, `.babelrc`, `tsconfig.json` and `eslint.config.mjs`.
+
+To rebuild the frontend, block editor, dashboard and setup assets, use a Node.js version matching the `engines` requirement in `package.json`, run `npm ci`, then run `npm run build-release:ci`. Run `npm run build-package:ci` to create the installable ZIP. These sources and build inputs travel with the package, including changes that have not yet reached a public repository branch.
+
+The public development repository is available below. It can contain changes beyond this package; use the included sources when rebuilding this package:
+
+https://bitbucket.org/wpstabon/ultimate-post/src/dev/
+
+== Privacy ==
+
+PostX stores view totals in WordPress. The browser's local storage keeps editor preferences, dashboard notice state, and data loaded from your own site. The Post Comments block uses WordPress's comment form and its optional comment cookies.
+
+* `ultp_view_<post_id>`: default on individual posts; stores `1` for 24 hours to avoid recounting a browser. Saving **Disable Post View Cookies** (PostX > Settings > General Settings) stops new cookies and counts; existing cookies expire.
+* `ultplocalDLMode`: saves a visitor's dark/light choice for 60 days after using the toggle, separately from view counting. Both cookies are first-party and contain no name or email.
+
+== External services ==
+
+Activation and the PostX dashboard Home screen do not automatically fetch the WPXPO template catalogue or preview images. Browser requests may reveal a visitor’s IP, browser details, referrer, or cookies. Server requests reveal the server IP and may include the site URL and WordPress version.
+
+* **[WPXPO template library](https://postxkit.wpxpo.com/).** Opening Starter Sites, Site Builder, or an editor library fetches uncached catalogues and may load preview images before import. Previews and imports may load a live demo and send the selected item ID, request type, PostX version, and starter-site URL. Applicable requests include a saved licence key when Pro is active; the Free editor licence field is empty. Imported content may still load media from its original host. [Privacy](https://www.wpxpo.com/policy/privacy/)
+
+* **WordPress.org.** Importing a starter site with “Install required plugins” selected sends the listed plugin slugs to WordPress.org to download missing plugins. [Privacy](https://wordpress.org/about/privacy/)
+
+* **Google Fonts.** Remote fonts are off by default. Enabling them lets pages, the editor, and previews request selected font families and variants from Google. [Privacy](https://policies.google.com/privacy) | [Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)
+
+* **YouTube.** Help-video players load on click. Gallery previews and published galleries may load video data, thumbnails, and players before playback, sending the API key, channel, playlist or handle, and request options. Editor players also send the site origin. Featured videos may send their URL and dimensions from your server for embed details before playback. [Privacy](https://policies.google.com/privacy)
+
+* **Vimeo.** Popup players load on click. Rendering a featured video may first send its URL and dimensions from your server for embed details. [Privacy](https://vimeo.com/privacy)
 
 
 == Installation ==
 
 = Minimum Requirements =
 
-* WordPress 5.0.0 or greater
-* PHP version 7.3 or greater
+* WordPress 6.0 or greater
+* PHP version 7.4 or greater
 * MySQL version 5.6 or greater
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser.
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
-2. In the search field type Gutenberg Post Blocks” and press enter.
-3. "Install Now" and then click "Active"
+2. In the search field type PostX and press enter.
+3. Click "Install Now" and then "Activate"
 
 
 = Manual installation =
@@ -178,9 +175,23 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 
 == Frequently Asked Questions ==
 
-= Is this a Gutenberg Blocks plugin? =
+Find answers about the block editor, free designs, Pro features, and support.
 
-Yes, but it is a Gutenberg Post Block plugin.  It displays the dynamic post on your page. 
+= Is PostX a Gutenberg blocks plugin? =
+
+Yes. PostX adds blocks and design tools to the WordPress block editor for building news, magazine, and blog layouts.
+
+= Do I need coding knowledge to use PostX? =
+
+No. You can add blocks, import available designs, and customize layouts through the editor settings.
+
+= Are all templates and patterns free? =
+
+No. The free plugin includes a selection of starter sites, templates, and patterns. Premium designs require PostX Pro.
+
+= Do I need PostX Pro to use the free plugin? =
+
+No. The free plugin works on its own. PostX Pro requires the free plugin and adds the features listed above; premium imports and Pro editor controls require a valid Pro licence.
 
 = Where can I request new features? =
 
@@ -190,389 +201,394 @@ We are available on the WordPress support forum.
 
 Bugs can be reported on the WordPress support forum.
 
-= Is it working with older version of WordPress? =
+= Does PostX support WordPress 5.x? =
 
-It is a Gutenberg plugin it works great with WordPress version 5.x.x or more. And WordPress older version with Gutenberg plugin.
-
+No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 == Screenshots ==
+ 
+1. Post query settings for selecting and ordering content.
+2. Pagination settings for supported post blocks.
+3. Ajax post filtering by category and tag.
+4. Post Slider block with responsive images.
+5. Starter sites for news, magazine, and blog websites.
+6. Premade post block designs.
+7. Post block layout variations.
+8. PostX addons, including free tools and separate Pro features.
+9. Table of Contents block settings and designs.
+10. News Ticker block for displaying headlines.
+11. Reusing PostX designs with Elementor and Saved Templates.
 
-1. Post Grid with Quick Query
-2. Post List with Pagination
-3. Post Slider
-4. Post Module & Filter
-5. Layout & Ready Design
-6. Starter Packs Import
 
 == Changelog ==
+= 5.2.1 – 8 December 2026 =
+* Fix: Sites using Blocksy Companion Pro no longer show a fatal error on the front end
 
-= 2.4.3 -  19 June 2021 =
-* Fix: Quick Post Slider issue 
+= 5.2.0 – 6 December 2026 =
+* Update: Refreshed dashboard, add-on settings and setup wizard, built with WordPress's own editor components
+* Update: Editor settings panels (typography, border, box shadow, dimension, alignment, range, select, media and more) now use WordPress's own controls for better accessibility and consistency
+* Update: New topbar settings with preset colour and preset typography options
+* Update: The dashboard intro video card shows a poster image behind the play icon
+* Fix: Starter site imports no longer skip MailChimp forms
+* Fix: Font Size and Line Height fields line up in the preset typography popover
+* Fix: The editor build works on case-sensitive file systems
 
-= 2.4.2 -  17 June 2021 =
-* New: Exclude current post automatic from query
-* New: Blocks enable disable option add
-* Fix: Post Module #1 & Post Module #2 blank image issue
-* Fix: Unnecessary image flip option removed
-* Fix: Grid height issue
-* Fix: Post List #2 empty image spacing issue 
-* Fix: Modal popup content scroll issue
-* Fix: Post Grid 5&6 Responsive issue
-* Update: View Count issue
-* Update: RTL Support Improved
-* Update: All blocks icon & layout icon convert to image
+= 5.1.9 – 30 November 2026 =
+* Fix: Pages build faster on block themes: the block style schema is read once per request instead of on every call
+* Fix: Blocks saved in non-public post types, such as a theme's layout parts, load their CSS for logged-out visitors
+* Fix: Block typography, colours and text keep their characters when PostX writes block content (synced patterns, template duplicates and starter site imports)
+* Fix: A category or tag filter keeps the block's Ascending order when the page has no Order filter
+* Fix: Site Builder templates keep template elements, file upload forms and output elements from other plugins' blocks
+* Fix: The add-on settings window and its multiselect dropdown no longer clip or hide options
 
-= 2.4.1 -  10 June 2021 =
-* Fix: Post Grid #1 pagination issue
+= 5.1.8 – 19 November 2026 =
+* Update: New plugin name, tags and short description in the readme and plugin header
+* Fix: The noscript fallback of lazy-loaded images is kept in rendered content
 
-= 2.4.0 - 08 June 2021 =
-* New: Archive Builder (Pro)
-* Fix: Post Grid #5 & Post Grid #6 fullscreen issue
-* Fix: Version Compatibility PHP Warning issue
-* Fix: Setting Change disable Addon issue
-* Update: Menu Name Change 
-* Update: Documentation URL change
+= 5.1.7 – 12 November 2026 =
+* Update: The PostX dashboard Home screen no longer contacts the PostX template service or loads remote preview images. The service is contacted only when you open Starter Sites, Site Builder, the editor's Template Kits / Builder Library button or a block's Ready-made Design button
+* Update: The readme scopes the activation and dashboard Home statement to the WPXPO template catalogue and preview images, while retaining the external-service and remote-media disclosures
 
-= 2.3.1 - 31 May 2021 =
-* Update: Rebranding PostX Plugin
+= 5.1.6 – 09 November 2026 =
+* Update: Post List #4 draws Load More and its navigation itself. They no longer depend on an add-on
+* Update: Remote Google Fonts is off until "Enable Remote Google Fonts" is turned on in PostX settings. It was on by default before
+* Update: Responsive hide rules, Title Hover Effects and Animation Color, the date formats of Post Date Meta and Advance Post Meta, and the News Ticker time badge format are provided by PostX Pro. Free keeps its default output and shows upgrade cards for the rest. Requires PostX Pro 1.11.0 or later
+* Update: The readme has a Privacy section, and External services lists what each service receives and when
+* Fix: The first-image output of Post List #1 is filtered before it is printed
+* Fix: The Archive Title background URL in layout 2 is encoded, so it cannot add CSS declarations
+* Fix: Core upgrader files are no longer included directly
 
-= 2.3.0 - 07 May 2021 =
-* New: Post List 3 Blocks Column Option Added
-* New: Post List 3 Blocks Column Pag Option Added
-* Fix: Post List 1-4 Pagination Color and Hover Color on Gutenberg editor issue
-* Fix: Post Grid 1-7 Pagination Color and Hover Color on Gutenberg editor issue
-* Fix: Post Slider Title Color on Gutenberg editor issue
+= 5.1.5 – 04 November 2026 =
+* Fix: CSS printed or saved by the plugin is checked with a CSS sanitizer that keeps only declarations WordPress allows, so it cannot close its style tag or load scripts
+* Update: PostX Pro now draws the filter bar of Post Grid #5, #6, #7, Post List #4 and Post Module #1, #2, the Post Grid #5 navigation, the navigation below the posts in Post Grid #6, #7 and Post Module #1, and the Load More and navigation of Post List #4. If you use PostX Pro, update it as well to keep them
+* Update: A saved Mega Menu block is shown like any other block
+* Fix: The Builder screen shows the Condition button again
+* Fix: The YouTube Gallery Inline layout thumbnail loads on case-sensitive servers
 
-= 2.2.9 - 28 April 2021 =
-* Fix: preview CSS broken issue
-* Fix: Settings radio button uncheck issue
-* Fix: Pagination focus CSS issue
-* Fix: Multi color issue & color class removed
-* Fix: Loadmore style issue
-* Fix: Empty taxonomy not showing issue
+= 5.1.4 – 01 November 2026 =
+* Fix: The Search block's live results require a valid front-end nonce and list only published posts of public post types
+* Fix: Admin requests check the security nonce and the user's permission as two separate steps
+* Fix: Custom font uploads check the media uploader's nonce and the user's permission
+* Fix: Site Builder templates, the template shortcode, page-builder modules and inline CSS are escaped with WordPress's own wp_kses() and wp_strip_all_tags()
+* Fix: The video popup works in Site Builder templates, AJAX pagination and the template shortcode
+* Fix: Advanced Filter keeps the block's Taxonomy Relation
+* Fix: Shape Divider previews show in the Row block's Type dropdown
+* Update: In Site Builder templates and the template shortcode, posts embedded from X, Instagram and TikTok show as a quote with a link, because their loader script is no longer printed
 
-= 2.2.7 - 12 April 2021 =
-* New: PostX compatible with WPML
-* New: PostX compatible with Loco
-* Fix: Some translation issue
-* Fix: Post Grid Read More Issue 
-* Update: Update all JS Translation String
+= 5.1.3 – 28 October 2026 =
+* Fix: Site Builder templates, the template shortcode and AJAX pagination no longer print inline scripts from the rendered content; embeds from X, Instagram and TikTok keep working
+* Fix: Escaping for the CSS printed by the Oxygen, Bricks, Elementor and Divi modules, and for the dark logo and custom font URLs
+* Fix: Block and preset CSS is escaped so it cannot close its style tag
+* Fix: Bricks wrapper attributes are filtered before they are printed
+* Fix: Social Share buttons in Site Builder templates open the share window and count shares again
 
-= 2.2.6 - 06 April 2021 =
-* New: Taxonomy Blocks Added
-* New: Pagination Next Previous Text
-* New: HTML Tag Settings Add in Section
-* Update: Excerpt Limit 
-* Fix: Some Translation Issue
+= 5.1.2 – 27 October 2026 =
+* Fix: Saved Templates actions check the permission for each template; changing the template wishlist, dark logo and global settings requires an administrator
+* Fix: Escaping in every block's output, the template shortcode and the page-builder modules
+* Fix: Sanitizing and security checks for request data across the plugin
+* Update: Plugin-prefixed names for two internal actions and for some stored settings; existing data is moved automatically
+* Fix: The builder template's widget area list shows only sidebars the theme provides
+* Fix: Starter site import skipped every page when a builder template was published
+* Fix: Starter site import sets the dark logo when none is saved, and replacing a starter site no longer leaves a broken dark logo
+* Fix: AJAX pagination after a category filter click now stays filtered
+* Fix: Breadcrumb on child pages shows Home and every parent page
+* Fix: Advance Post Meta tag links point to the right archive
+* Fix: Featured video caption is kept when the post is saved without it
+* Fix: Template favourites show in the editor's design library
+* Fix: Regenerate CSS keeps custom fonts when Google Fonts are disabled
+* Fix: Bricks builder shows the template placeholder for an empty PostX element
 
-= 2.2.5 - 02 March 2021 =
-* Fix: Gutenberg Post Blocks Template Issue
-* Update: Loading Style in Backend Editor
-* Fix: Carousel Spelling Issue
+= 5.1.1 – 22 October 2026 =
+* Update: Shorter, clearer External services section in the readme
+* Update: Readme lists the blocks and features included in the free plugin, and describes PostX Pro only as additions
 
-= 2.2.4 - 12 February 2021 =
-* New: Disable Image Size Added
-* New: Div and Span Added in Title
-* New: Order By Modified Date
-* New: Category Class Added
-* Update: Default Addon Enable Settings Change
-* Update: Performance Improved
-* Fix: No Thanks Button Issue
-* Fix: CSS Broken in Frontend Issue
-* Fix: Post Grid #4 Filter Issue
-* Fix: Pagination Bug on Click Issue
-* Fix: Pagination Active Hover Color Issue
+= 5.1.0 – 04 October 2026 =
+* Update: Now requires WordPress 6.0 and PHP 7.4
+* Update: Readme now lists every external service PostX connects to, and Pro features are labelled
+* Update: Third-party licence notices now ship with the plugin
+* Fix: ChatGPT requests are sent from your server, so the OpenAI key is no longer exposed in the browser
+* Fix: SVG font uploads are sanitized and allowed only for custom fonts
+* Fix: Builder premade import accepts only the PostX template service
+* Fix: Escaping in the post filter, Archive Title, Dark/Light and Advanced Filter output
+* Fix: Expired security tokens now recover instead of failing requests
+* Fix: Accessible names for icon-only social links
 
-= 2.2.3 - 13 January 2021 =
-* New: Theme Integration System Added
-* Fix: CSS Loading Issue
-* Fix: All Known Issue
+= 5.0.41 – 16 September 2026 =
+* Fix: Pattern library filter navigation showing incorrectly on homepage
 
-= 2.2.2 - 02 January 2021 =
-* Update: Plugin Name Rebranding
+= 5.0.40 – 13 September 2026 =
+* Fix: Unauthenticated custom fields disclosure issue in Dynamic Content addon (reported by Pedro Pinho via WPScan)
 
-= 2.2.1 - 23 December 2020 =
-* Update: Query Tag Compatiblity Added
+= 5.0.39 – 09 September 2026 =
+* Fix: Minor bug fixes and performance improved.
 
-= 2.2.0 - 22 December 2020 =
-* New: Custom Taxonomy Query Support Added
-* New: Custom Taxonomy Query Filter Support Added
-* Fix: Dashboard background color issue
-* Fix: Backend Editor Category color issue
-* Fix: Pagination Background Hover color issue
-* Fix: Slider JS Warning issue
-* Fix: Slider Full Width issue
+= 5.0.38 – 30 August 2026 =
+* Fix: Advanced Filter block current post ID detection issue causing incorrect filtering inside Query Loop and Builder templates
 
-= 2.1.5 - 16 December 2020 =
-* Fix: Import Block Library Button Issue
+= 5.0.37 – 27 August 2026 =
+* Fix: Undefined data type error in block editor when saving widget blocks
 
-= 2.1.4 - 12 December 2020 =
-* Fix: WordPress 5.6 Warning register_rest_route Issue
-* Fix: Settings Save Issue
-* Fix: CSS Minified to Single File
-* Fix: JS Minified to Single File 
-* Fix: Filter Dropdown Issue
-* Fix: Navigation Arrow Issue
-* Update: Dashicon Removed From Frontend
-* Fix: Homepage Pagination not Worked without AJAX Issue
-* New: Gutenberg Post Blocks Compatible With Twenty Twenty One Theme
+= 5.0.36 – 25 August 2026 =
+* Update: WordPress 7.0 compatibility updated.
 
-= 2.1.3 - 05 December 2020 =
-* Update: Removed Banner From Dashboard
-* Fix: All Known Issue
+= 5.0.35 – 12 August 2026 =
+* Fix: Search block optimized with debounced input, cancelled stale requests, output escaping, and input validation
+* Fix: Search popup now opens on the first search and resets pagination when the search term changes
+* Fix: Builder panel now scrolls to top on navigation
+* Fix: Range field issue in the dashboard settings
+* Fix: Add-ons toggle menu visibility
+* Fix: Plugin page broken design fix
 
-= 2.1.2 - 26 November 2020 =
-* Fix: Import Button Issue
-* Fix: String Translation Issue
+= 5.0.34 – 22 July 2026 =
+* Fix: Infinite loop issue fixed for Post List 2 block
+* Fix: Infinite loop issue fixed for Post List 3 block
+* Fix: Infinite loop issue fixed for Post List 4 block
 
-= 2.1.1 - 25 November 2020 =
-* New: Plugins Speed Optimize
-* New: New Layout Packs News3 for News Website
-* New: Modified Date Added Inside Meta
-* New: Default Font Weight 600,800,900 Added
-* Fix: Unit on Responsive Devices Issue
-* Fix: Broken Link Issue
-* Fix: Wrapper Addons Hide Device Issue
-* Fix: Filter Dropdown Responsive Issue
-* Fix: Text Spelling Issue
-* Fix: Post Grid 6 Responsive Issue
-* Fix: Backend Editor Error Issue
-* Fix: License Field Type Changed to Password
+= 5.0.33 – 19 July 2026 =
+* Fix: Improved HTML attribute escaping in the PostX Search block for enhanced security and WordPress coding standards compliance.
 
-= 2.1.0 - 27 October 2020 =
-* New: Equal Height Option in Post Grid #1 Added
-* New: Post Link Open in New Tab Option Added
-* New: Gutenberg Post Blocks Compatible With GeneratePress Theme
-* New: Image Select options in Post Grid #2 Added
-* Update: customClass ultp-pro-field
-* Fix: Gutenberg Reusable Blocks Issue fixed
-* Fix: Elementor CSS loading Issue fixed
-* Fix: All known Issue Fixed
+= 5.0.32 – 07 July 2026 =
+* Fix: Post grid 7 Css issue 
 
-= 2.0.3 - 13 October 2020 =
-* New: Introducing Gutenberg Blocks for Elementor Plugin
-* New: Save template Addons Added
-* New: News 3 Starter Packs Added
-* New: Support Align (center,wide,full) for all Blocks
-* New: Hide on Different Responsive Device Added
-* New: Typography Font Family Search Added
-* New: Gutenberg Post Blocks Integration Within Shortcode
-* New: Gutenberg Post Blocks Compatible With Go Theme
-* New: Gutenberg Post Blocks Compatible With Hestia Theme
-* New: Gutenberg Post Blocks Compatible With Kadence Theme
-* New: Block Library Import Popup Preloader Added
-* Update: Heading Blocks Dropdown
-* Fix: Post Module 1 Issue
-* Fix: Post Module 2 Issue
-* Fix: Post Grid 1 Column Responsive Issue
-* Fix: Post ID Duplicate Issue
-* Fix: Dismiss Button Issue
+= 5.0.31 – 01 July 2026 =
+* Fix: Dashboard responsive issue
+* Fix: WordPress submenu license routing issue
 
-= 2.0.2 - 30 September 2020 =
-* New: Meta Style 2 Added
-* New: Magazine Starter Packs Added
-* New: Preloader Color Added
-* New: Gutenberg Editor Container Width Added
-* New: Gutenberg Post Blocks Compatible With astra Theme
-* New: Gutenberg Post Blocks Compatible With neve Theme
-* New: Gutenberg Post Blocks Compatible With blocksy Theme
-* New: Gutenberg Post Blocks Compatible With sydney Theme
-* New: Gutenberg Post Blocks Compatible With twentytwenty Theme
-* Update: Premade Design Library Improved
-* Update: Compatible With Gutenberg Plugin Version 9.0
-* Fix: Heading Button Color Issue
-* Fix: Post Tags Filter Issue
-* Fix: WordPress Lazy Load Issue
-* Fix: Install Plugin Error Issue
-* Fix: Pagination Offset Issue
-* Fix: Order By Include Issue
+= 5.0.30 – 01 July 2026 =
+* Fix: Block validation error issue
 
+= 5.0.29 – 30 June 2026 =
+* Fix: Infinite scroll support added to Post Grid 1, 2, 3 and Post List 1, 2, 3, 4 (this feature is now provided by PostX Pro)
 
-= 2.0.1 - 23 September 2020 =
-* New: One ID / Class to identify the loop Added
-* New: Post List 2 Blocks Spacing Added
-* Fix: Heading Blocks Issue
-* Fix: Post List 2 Blocks Image Height Issue
-* Fix: Reading Time Issue
-* Fix: display All Post Issue
-* Fix: Sticky Post Issue
+= 5.0.28 – 22 June 2026 =
+* Fix: Dashboard user experience updated
 
-= 2.0.0 - 22 September 2020 =
-* New: Post List #4 Blocks Added
-* New: Post Grid #5 Blocks Added
-* New: Post Grid #6 Blocks Added
-* New: Post Grid #7 Blocks Added
-* New: Post Module #1 Blocks Added
-* New: Post Module #2 Blocks Added
-* New: Block library Readymade Block Design Added
-* New: New Readymade Design Added
-* New: New Starter Kit Design Added
-* New: Overview, Pro Features, Contact Us, License and Upgrade Page Added
-* New: Cache enable for blocks library
-* New: Image Lazy Load Added
-* Update: Settings Panel Improved
-* Update: Directory Content View Improved
-* Fix: Dynamic Post Slider Image Size Issue
-* Fix: All known Issue Fixed
+= 5.0.27 – 18 June 2026 =
+* Fix: Dashboard banner updated
 
-= 1.2.6 - 16 August 2020 =
-* Fix: Image Clickable Issue Fixed
+= 5.0.26 – 11 June 2026 =
+* Fix: Dashboard Notice issue
 
-= 1.2.5 - 02 August 2020 =
-* Fix: Post List 2 Responsive Issue Fixed
+= 5.0.25 – 10 June 2026 =
+* Fix: Setup wizard improved
+* Fix: Advanced list padding issue 
 
-= 1.2.4 - 19 July 2020 =
-* Update: Design improved for plugin dashboard landing page
+= 5.0.24 – 04 June 2026 =
+* Fix: WordPress 7.0 compatibility updated
 
-= 1.2.3 - 16 July 2020 =
-* Fix: CSS added via file system Issue Fixed
-* Fix: Hide Button Issue Fixed
-* Fix: Post List 2  Blocks Meta Position Issue Fixed
-* Fix: Dynamic Post Slider 1 Blocks Meta Position Issue Fixed
-* Fix: Post Grid 3 Blocks Meta Position Issue Fixed
-* Fix: Post Grid 4 Blocks Meta Position Issue Fixed
+= 5.0.23 – 04 June 2026 =
+* Fix: Tab block caret issue
+* Fix: Row block sticky issue
+* Fix: Post block title EM unit issue
+* Fix: WordPress 7 compatibility issue
+* Fix: Advanced Filter translation issue
+* Fix: Button block layout 4 gradient issue
+* Fix: Post Slider title link issue (Layouts 1 & 2)
+* Fix: Taxonomy block layout 3 background color issue
 
-= 1.2.2 - 02 July 2020 =
-* New: Multisite Support Added
-* Fix: Reading Time Issue Fixed
-* Known CSS Issue Fixed
+= 5.0.22 – 18 May 2026 =
+* Fix: Advanced filter & Saved template compatibility issue
 
-= 1.2.1 - 17 June 2020 =
-* Fix: Loadmore Button Position Resetting Issue
-* Fix: Known CSS Issue Fixed
+= 5.0.21 – 12 May 2026 =
+* New: Added tutorials section to the dashboard
+* New: Added tutorials for block settings
 
-= 1.2.0 - 11 June 2020 =
-* Fix: Title Tag CSS Issue Fixed
-* Fix: Dropdown Field Type Open Issue Fixed
-* Fix: Excerpt CSS Issue Fixed
+= 5.0.20 – 11 May 2026 =
+* Fix: Undefined attribute issue in Advanced Filter block
 
-= 1.1.9 - 05 June 2020 =
-* New: All Sections Title Tag P and SPAN Issue
-* Fix: Undefined Index in Options.php Page
+= 5.0.19 – 10 May 2026 =
+* Fix: Tab Block pattern support issue
+* Fix: Tab Block content mismatch issue
+* Fix: Enhanced CSS compatibility for block themes
+* Fix: Advanced Filter Search block icon issue
 
-= 1.1.8 - 01 June 2020 =
-* New: Import Layout Enable/Disable Button Added
-* Fix: Excerpt Duplicate Issue in Product Grid 2
-* Fix: Change name "Ultimate-post" to "Gutenberg Post Blocks"
-* Fix: Pagination Not Working for some Criteria
-* Fix: CSS links HTTPS mixed content view issue fixed
-* Fix: Post Filter Not working for the specific condition
-* Update: Add span and p in the title tag lists
-* Update: Option Panel Text has been Updated
+= 5.0.18 – 06 May 2026 =
+* Fix: List block spacing issue
+* Fix: Dark light block logo color issue
+* Fix: Query builder unwanted query removed  
+* Fix: Block Theme Editor width conflict issue
 
-= 1.1.7 - 28 May 2020 =
-* New: Load More Text Added
-* New: Include and Exclude Help Text Added
-* Fix: AJAX Pagination Viewport Issue
-* Update: Performance Improved
+= 5.0.17 – 26 April 2026 =
+* Fix: Advanced filter dynamic label issue 
+* Fix: Advanced filter tag inline view issue 
+* Fix: Advanced filter reset button nameing issue
+* Fix: Advanced filter postid removed from backend
 
-= 1.1.6 - 25 May 2020 =
-* New: Post Filter All Text Change Option
-* New: Query Order by Meta Value Added
-* New: Layout Click is now not Query Reset
-* New: Show Full Excerpt Added in Every Blocks
-* Fix: Post List #1 Bug Fix and it is Now Live
-* Fix: Post Filter is now not Showing Draft Popular Posts
-* Fix: Post Filter Design Improved
-* Fix: Blank Image Problem Solved
+= 5.0.16 – 16 April 2026 =
+* Fix: Starter pack Dark/Light mode css optimized
 
-= 1.1.5 - 21 May 2020 =
-* Update: Compatible With WordPress 5.4
-* Fix: Post Filter issue Fixed
+= 5.0.15 – 15 April 2026 =
+* Fix: Optimized ajax request handling using apiFetch
+* Fix: Synchronized dark/light mode in the starter pack
 
-= 1.1.4 - 18 May 2020 =
-* Fix: Sub Category Post Filter issue Fixed
-* Fix: Post Grid #3 CSS issue Fixed
+= 5.0.14 – 08 April 2026 =
+* Fix: Advanced Filter issue
 
-= 1.1.3 - 14 May 2020 =
-* New: Added New Layout Named Fashion for Fashion website and Fashion Blocks 
-* Update: Update Import Layout Popup
-* Fix: Navigation Color Issue Fixed
-* Fix: Font Typography Default Issue Fixed 
-* Fix: Pagination Color Issue Fixed
+= 5.0.13 – 07 April 2026 =
+* Fix: Post Grid 2 Video popup issue
+* Fix: Post Comment Block Vulnerability Patched
+* Fix: Advanced Filter ASC/DESC translation issue
+* Fix: Advanced Filter Custom taxonomy block issue
 
-= 1.1.2 - 10 May 2020 =
-* New: Wrapper Addons
-* New: Custom Post Type Added in Query
-* New: Post List 2 Inner Content View Style Added
-* New: Post List 3 inner Content View Style Added
-* Fix: Pagination Hover on Mobile Device Issue Fixed 
-* Fix: Post List 3 Number of Post in Query Save Issue Fixed
-* Fix: Slick Theme CSS issue Fixed
+= 5.0.12 – 01 April 2026 =
+* Fix: Image Block Cover issue
+* Fix: Starter pack typography issue
+* Fix: Block theme css conflict issue
+* Fix: Advanced Filter inline categories not visible
 
-= 1.1.1 - 07 May 2020 =
-* Fix: Query Builder Offset not Save Issue Fixed
-* Fix: Pagination Issue Fixed
-* Fix: Next Previous Issue Fixed
-* Fix: Load More Issue Fixed
-* Fix: Post Filter Issue Fixed
-* Fix: Pagination Style for Mobile CSS Issue Fixed
+= 5.0.11 – 12 March 2026 =
+* Fix: Tab Block deprecated issue
 
-= 1.1.0 - 03 May 2020 =
-* New: Image Block Added
-* Fix: Image Overlay Opacity Issue Fixed
-* Fix: Image Overlay Default Color Issue Fixed
-* Fix: Dashboard Settings Fix
-* Update: Setting Panel Design Update
+= 5.0.10 – 8 March 2026 =
+* Fix: News ticker block query field issue
+* Fix: Duplicate wp_head issue on Builder template
+* Fix: Typography settings Font family searching issue
+* Fix: Starter Pack preview mobile break point updated
+* Fix: Advanced filter and Archive builder conflict issue
 
-= 1.0.7 - 28 April 2020 =
+= 5.0.9 – 25 February 2026 =
+* New: Post Block inline video optimized
+* Fix: SSRF vulnerability in Starter pack importer
+* Fix: Pagination nonce conflict with cache plugins
+* Fix: Advanced Filter orderby conflict with pagination
 
-* New: Blocksy Theme Support Added
-* Update: Setting Panel Redesign
-* Fix: Fixed Dynamic Post Slider Height Issue
-* Fix: Fixed Pagination Issue
-* Fix: Fixed Post Grid 2 click Issue
-* Fix: Fixed Load More Issue 
-* Fix: Fixed Title Issue
+= 5.0.8 – 23 February 2026 =
+* Fix: Menu Item icon broken issue
+* Fix: Compatibility issue with older PHP versions
 
+= 5.0.7 – 22 February 2026 =
+* Fix: PostX button block attribute issue
 
-= 1.0.6 - 25 April 2020 =
+= 5.0.6 – 2 February 2026 =
+* Fix: Post Grid 5 layout broken
+* Fix: License page Upgrade to pro issue
+* Fix: Advanced Filter block default order
+* Fix: Post Share Count vulnerability patch
+* Fix: Author filter block author value issue
+* Fix: Gallery and Taxonomy block responsive issue
+* Fix: Server requests secured against vulnerabilities
+* Fix: Advanced Filter block inline settings enhancements
+* Fix: Single select for Category, Tags, and Custom Taxonomy filter block
 
-* New: Added Full Excerpt Setting in Post List 1
-* New: Added Full Excerpt Setting in Post List 2
-* New: Added Full Excerpt Setting in Post List 3 
-* New: Added Full Excerpt Setting in Post List 4
+= 5.0.5 – 22 December 2025 =
+* Fix: Menu icon issue
 
-= 1.0.5 - 22 April 2020 =
+= 5.0.4 – 17 December 2025 = 
+* Fix: Svg icon color issue
+* Fix: Wordpress 6.9 compatibility
+* Fix: Toolbar deprecation issue 
+* Fix: Starter site font family issue
+* Fix: Dynamic Content patchstack issue
+* Fix: Post grid block font size unit issue
+* Fix: Scroll to top after click block Navigation
+* Fix: Post Block pagination patchstack issue
 
-* Fix: Layout Reset Bug Fix
+= 5.0.3 – 25 November 2025 =
+* New: YouTube Gallery block
 
-= 1.0.4 - 20 April 2020 =
+= 5.0.1 – 05 November 2025 =
+* Fix: Dashboard menu broken issue 
+* Fix: Image block caption setting issue
+* Fix: Accordion block rendering issue on frontend
 
-* New: Coblog theme support added
-* New: Pre-made Design Option Added
-* Fix: Post Grid 1 Bug Fix
-* Fix: Responsive Issue Fix
-* Fix: Template Issue Fix
-* Fix: Import Option Improved
-* Fix: Block Preset Design Improvement
-* Update: Setting Panel Redesign
-* Update: WordPress 5.3.2 Tested
+= 5.0.0 – 04 November 2025 =
+* New: Tab block
+* New: Gallery Block
+* New: Replace All Svg Icon with new Icon Pack
+* New: Post List, Grid Block transferable option added
+* New: Block Settings Panel with new updated Field
+* Update: Dashboard UI and Setup wizard
+* Fix: Deprecated warning issue
 
-= 1.0.3 - 15 April 2020 =
+= 4.1.40 – 29 October 2025 =
+* Fix: WowOptin template compatibility improved with PostX Starter Pack
 
-* New: Added Read More Button Icon disable Option
-* Fix: Post List 1 Meta Position Issue Fixed
-* Fix: Post List 1 Separator Issue Fixed
-* Fix: Post List 1 Column Issue Fixed
-* Fix: Post List 2 Image Border Issue Fixed
-* Fix: Post List 2 Animation Issue Fixed
-* Fix: Post List 3 Image Border Issue Fixed
-* Fix: Post Grid 1 Image Border Issue Fixed
-* Update: WordPress 5.3 Tested
+= 4.1.37 – 6 August 2025 =
+* Fix: Plugin installation access control issue
+* Fix: Video autoplay issue in post blocks
+
+= 4.1.36 – 5 August 2025 =
+* Fix: Post Comment Blocks Placeholder updated
+* Fix: Preset accessibility issue
+
+= 4.1.35 – 22 July 2025 =
+* Fix: Builder post comment block only manually approved comment showing issue
+
+= 4.1.34 – 21 July 2025 =
+* Fix: Builder template import issue 
+* Fix: PostX Block video inline playing issue
+
+= 4.1.33 – 16 July 2025 =
+* Fix: Archive builder specific condition removing issue
+
+= 4.1.32 – 15 July 2025 =
+* Fix: License page user experience improved
+
+= 4.1.31 – 18 June 2025 =
+* Fix: Notice updated
+
+= 4.1.30 – 28 May 2025 =
+* New: Star Ratings block
+
+= 4.1.29 – 26 May 2025 =
+* New: Accordion Block
+* Fix: Php Namespace declaration issue
+* Fix: Menu block active link issue
+
+= 4.1.28 – 20 May 2025 =
+* Fix: Header block highlight color issue in frontend
+* Fix: Header Footer Builder condition issue
+* Fix: Post Slider 2 image attribute issue
+* Fix: Post Grid 1 Separator gap and style issue
+
+= 4.1.27 – 8 April 2025 =
+* Fix: Dynamic Content attribute issue
+* Fix: Dynamic Content Toolbar dropdown icon broken issue
+
+= 4.1.26 – 25 March 2025 =
+* Fix: Advanced Search Block Security issue 
+
+= 4.1.25 – 9 March 2025 =
+* Fix: php 7 compatibility issue
+* Fix: Wordpress Deprecated function removed
+* Fix: All Pro block can be visible after expired licenses
+* Fix: Frontend Post Submission Guest Post shortcode issue
+* Fix: Most visible post query content updated
+
+= 4.1.24 – 17 February 2025 =
+* Fix: Advanced Filter translation issue
+* Fix: Advanced Filter issue with FSE Theme
+* Fix: Author Filter valid author data issue
+* Fix: PostX Block Toolbar layout popup issue
+* Fix: Initial setup broken issue in Mozila Firefox
+* Update: Improved arrow position settings for Post Slider 2
+* Update: Table of Contents Block performance improvement
+* Update: Added Web URL disable setting for Post Comment Block
+* Update: Introduced active navigation style settings for Mega Menu Block
 
 
-= 1.0.2 - 10 April 2020 =
+= 4.1.23 – 21 January 2025 =
+* Fix: Non-Ajax pagination issue
+* Fix: Progress bar color value accuracy issue
+* Fix: Heading block View More button URL issue
+* Fix: Taxonomy block background hover color issue
+* Fix: Advanced meta block category, tag content width overlay issue
 
-* Fix: Template Issue Fixed
+= 4.1.22 – 9 January 2025 =
+* Fix: Dynamic Content setting issue
+* Fix: YouTube Embed is not working inside Saved Template and Builder Pages
+* Fix: Posts not found message added in advanced filter
+* Fix: Blocks in search page excludes post types given in Search Block
 
-= 1.0.1 - 08 April 2020 =
 
-* New: Added Twenty Twenty theme support
-* New: Added Language File
-* Update: Performance Improved
-* Fix: Post List 1 CSS Fixed
+= 4.1.21 – 24 December 2024 =
+* Fix: Mega Menu Block style issue
 
-= 1.0.0 - 05 Mar 2020 =
+= 4.1.20 – 3 December 2024 =
+* Fix: Sticky Row settings improve usability
 
-* New: Initaial version released
+= 4.1.19 – 3 December 2024 =
+* New: Sticky Row
+* Fix: Default value in Advance filter dropdown was not correctly set in some instances.
+
+[See changelog for all versions](https://bitbucket.org/wpstabon/ultimate-post/raw/release/changelog.txt).

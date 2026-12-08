@@ -1,574 +1,529 @@
 <?php
+
 /**
  * Initialization Action.
- * 
- * @package ULTP\Notice
+ *
+ * @package ULTP\ULTP_Initialization
  * @since v.1.1.0
  */
+
 namespace ULTP;
 
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
+
+use ULTP\Includes\Compatibility\Kses\Kses_Filters;
+use ULTP\Includes\Compatibility\Kses\Rendered_Content_Pre_Kses;
+use ULTP\Includes\Helper\Xpo;
+use ULTP\Includes\Notice\Notice;
 
 /**
  * Initialization class.
+ *
+ * Handles plugin initialization for Ultimate Post.
+ *
+ * @package ULTP\Initialization
+ * @since 4.0.0
  */
-class ULTP_Initialization{
+class ULTP_Initialization {
 
-    private $all_blocks;
-
-    /**
+	/**
 	 * Setup class.
 	 *
-	 * @since v.1.1.0
+	 * @since 4.0.0
+	 * @return void No return value.
 	 */
-    public function __construct(){
-        $this->compatibility_check();
-        $this->requires(); // Include Necessary Files
-        $this->blocks(); // Include Blocks
-        $this->include_addons(); // Include Addons
+	public function __construct() {
 
-        add_action('wp',                       array($this, 'popular_posts_tracker_callback'));
-        add_filter('block_categories',              array($this, 'register_category_callback'), 10, 2); // Block Category Register
-        add_action('after_setup_theme',             array($this, 'add_image_size'));
+		$this->compatibility_check();
+		$this->requires();
+		$this->include_addons();
 
-        add_action('enqueue_block_editor_assets',   array($this, 'register_scripts_back_callback')); // Only editor
-        add_action('admin_enqueue_scripts',         array($this, 'register_scripts_option_panel_callback')); // Option Panel
-        add_action('wp_enqueue_scripts',            array($this, 'register_scripts_front_callback')); // Both frontend
-        register_activation_hook(ULTP_PATH.'ultimate-post.php', array($this, 'install_hook'));
-        add_action( 'activated_plugin',             array($this, 'activation_redirect'));
+		add_filter( 'admin_body_class', array( $this, 'add_admin_body_class' ) );  // add body class in editor.
+		add_filter( 'body_class', array( $this, 'add_body_class' ) );  // add body class in front end.
 
-        add_action('wp_ajax_ultp_next_prev',        array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call
-        add_action('wp_ajax_nopriv_ultp_next_prev', array($this, 'ultp_next_prev_callback')); // Next Previous AJAX Call Logout User
-        add_action('wp_ajax_ultp_filter',           array($this, 'ultp_filter_callback')); // Next Previous AJAX Call
-        add_action('wp_ajax_nopriv_ultp_filter',    array($this, 'ultp_filter_callback')); // Next Previous AJAX Call Logout User
-        add_action('wp_ajax_ultp_pagination',       array($this, 'ultp_pagination_callback')); // Page Number AJAX Call
-        add_action('wp_ajax_nopriv_ultp_pagination',array($this, 'ultp_pagination_callback')); // Page Number AJAX Call Logout User
-        add_action('wp_ajax_ultp_addon',           array($this, 'ultp_addon_callback')); // Next Previous AJAX Call
+		add_action( 'wp', array( $this, 'popular_posts_tracker_callback' ) );
+		add_action( 'after_setup_theme', array( $this, 'add_image_size' ) );
+		add_filter( 'block_categories_all', array( $this, 'register_category_callback' ), 999999999, 2 );  // Block Category Register.
 
-        add_action('admin_init', array($this, 'check_theme_compatibility') );
-        add_action( 'after_switch_theme', array( $this, 'wpxpo_swithch_thememe' ) );
-    }
+		new Kses_Filters();               // SVG tags, CSS properties and functions, and the `url` attribute kept by wp_kses().
+		new Rendered_Content_Pre_Kses();  // no <style>/<script> code shown as text in rendered content.
 
+		add_action( 'enqueue_block_editor_assets', array( $this, 'register_block_scripts_editor_area' ) );    // Only editor.
+		add_action( 'admin_enqueue_scripts', array( $this, 'register_option_panel_scripts_callback' ) );    // Option Panel.
+		register_activation_hook( ULTP_PATH . 'ultimate-post.php', array( $this, 'plugin_activation_hook' ) );
+		add_action( 'activated_plugin', array( $this, 'ultp_plugin_activation' ) ); // Plugin Activation Call.
+		// new Notice();
+	}
 
-    /**
-	 * Theme Switch Callback
-     * 
-     * @since v.1.1.0
-	 * @return NULL
+	/**
+	 * Check plugin compatibility.
+	 *
+	 * @since v.1.0.0
+	 * @return void
 	 */
-    public function wpxpo_swithch_thememe () {
-        $this->check_theme_compatibility();   
-    }
+	public function compatibility_check() {
+		new \ULTP\Compatibility();
+	}
 
-    
-    /**
-	 * Theme Compatibility Action
-     * 
-     * @since v.1.1.0
-	 * @return NULL
+	/**
+	 * Initialize plugin services; their classes are loaded on demand.
+	 *
+	 * @since v.1.0.0
+	 * @return void No return value.
 	 */
-    public function check_theme_compatibility() {
-        $licence = apply_filters( 'ultp_theme_integration' , FALSE);
-        $theme = get_transient( 'ulpt_theme_enable' );
+	public function requires() {
+		new \ULTP\Legacy_Keys();
+		new \ULTP\REST_API();
+		new \ULTP\Options();
+		new \ULTP\Caches();
+		new \ULTP\Styles();
+		new \ULTP\Importer();
+		new \ULTP\Dashboard();
+		new \ULTP\Blocks();
+		new \ULTP\Includes\Notice\Notice();
+	}
 
-        if( $licence ) {
-            if( $theme != 'integration' ) {
-                $themes = wp_get_theme();
-                $api_params = array(
-                    'wpxpo_theme_action' => 'theme_license',
-                    'slug'      => $themes->get('TextDomain'),
-                    'author'    => $themes->get('Author'),
-                    'item_id'    => 181,
-                    'url'        => home_url()
-                );
-                
-                $response = wp_remote_post( 'https://www.wpxpo.com', array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
-
-                if ( !is_wp_error( $response ) || 200 === wp_remote_retrieve_response_code( $response ) ) {
-                    $license_data = json_decode( wp_remote_retrieve_body( $response ) );
-                    if(isset($license_data->license)) {
-                        if ( $license_data->license == 'valid' ) {
-                            set_transient( 'ulpt_theme_enable', 'integration', 2592000 ); // 30 days time
-                        }
-                    }
-                }
-            }
-        } else {
-            if ( $theme == 'integration' ) {
-                delete_transient('ulpt_theme_enable');
-            }
-        }
-    }
-
-
-    /**
-	 * Check Compatibility
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function compatibility_check(){
-        require_once ULTP_PATH.'classes/Compatibility.php';
-        new \ULTP\Compatibility();
-    }
-
-
-    /**
-	 * Option Panel CSS and JS Scripts
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function register_scripts_option_panel_callback(){
-        wp_enqueue_style('wp-color-picker');
-        wp_enqueue_script('wp-color-picker');
-        wp_enqueue_script('ultp-option-script', ULTP_URL.'assets/js/ultp-option.js', array('jquery'), ULTP_VER, true);
-        wp_enqueue_style('ultp-option-style', ULTP_URL.'assets/css/ultp-option.css', array(), ULTP_VER);
-        wp_localize_script('ultp-option-script', 'ultp_option_panel', array(
-            'width' => ultimate_post()->get_setting('editor_container'),
-            'security' => wp_create_nonce('ultp-nonce'),
-            'ajax' => admin_url('admin-ajax.php')
-        ));
-    }
-
-
-    /**
-	 * Common Frontend and Backend CSS and JS Scripts
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function register_scripts_common(){
-        wp_enqueue_style('ultp-style', ULTP_URL.'assets/css/style.min.css', array(), ULTP_VER );
-        wp_enqueue_script('ultp-script', ULTP_URL.'assets/js/ultp.min.js', array('jquery'), ULTP_VER, true);
-        wp_localize_script('ultp-script', 'ultp_data_frontend', array(
-            'url' => ULTP_URL,
-            'ajax' => admin_url('admin-ajax.php'),
-            'security' => wp_create_nonce('ultp-nonce')
-        ));
-
-    }
-
-
-    /**
-	 * Only Frontend CSS and JS Scripts
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function register_scripts_front_callback() {
-        if ('yes' == get_post_meta(get_the_ID(), '_ultp_active', true)) {
-            $this->register_scripts_common();
-        } else {
-            if (ultimate_post()->is_builder()) {
-                $this->register_scripts_common();
-            }
-        }
-    }
-
-
-    /**
-	 * Only Backend CSS and JS Scripts
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function register_scripts_back_callback() {
-        $this->register_scripts_common();
-        wp_enqueue_script('ultp-blocks-editor-script', ULTP_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), ULTP_VER, true);
-        wp_enqueue_style('ultp-blocks-editor-css', ULTP_URL.'assets/css/blocks.editor.css', array(), ULTP_VER);
-        if(is_rtl()){ 
-            wp_enqueue_style('ultp-blocks-editor-rtl-css', ULTP_URL.'assets/css/rtl.css', array(), ULTP_VER); 
-        }
-        $is_active = ultimate_post()->is_lc_active();
-        wp_localize_script('ultp-blocks-editor-script', 'ultp_data', array(
-            'url' => ULTP_URL,
-            'ajax' => admin_url('admin-ajax.php'),
-            'security' => wp_create_nonce('ultp-nonce'),
-            'hide_import_btn' => ultimate_post()->get_setting('hide_import_btn'),
-            'upload' => wp_upload_dir()['basedir'] . '/ultp',
-            'premium_link' => ultimate_post()->get_premium_link(),
-            'license' => $is_active ? get_option('edd_ultp_license_key') : '',
-            'active' => $is_active,
-            'archive' => $is_active ? ultimate_post()->is_archive_builder() : '',
-            'settings' => ultimate_post()->get_setting()
-        ));
-
-        wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
-    }
-
-
-    /**
-	 * Fire When Plugin First Install
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function install_hook() {
-        if (!get_option('ultp_options')) {
-            ultimate_post()->init_set_data();
-        }
-    }
-
-
-    /**
-	 * Redirect After Active Plugin
-     * 
-     * @since v.1.0.0
-     * @param STRING | Plugin Path
-	 * @return NULL
-	 */
-    public function activation_redirect($plugin) {
-        if( $plugin == 'ultimate-post/ultimate-post.php' ) {
-            exit(wp_redirect(admin_url('admin.php?page=ultp-settings')));
-        }
-    }
-
-
-    /**
-	 * Require Blocks 
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function blocks() {
-        $setting = ultimate_post()->get_setting();
-        if (!isset($setting['post_list_1']) || $setting['post_list_1'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_List_1.php';
-            $this->all_blocks['ultimate-post_post-list-1'] = new \ULTP\blocks\Post_List_1();
-        }
-        if (!isset($setting['post_list_2']) || $setting['post_list_2'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_List_2.php';
-            $this->all_blocks['ultimate-post_post-list-2'] = new \ULTP\blocks\Post_List_2();
-        }
-        if (!isset($setting['post_list_3']) || $setting['post_list_3'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_List_3.php';
-            $this->all_blocks['ultimate-post_post-list-3'] = new \ULTP\blocks\Post_List_3();
-        }
-        if (!isset($setting['post_list_4']) || $setting['post_list_4'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_List_4.php';
-            $this->all_blocks['ultimate-post_post-list-4'] = new \ULTP\blocks\Post_List_4();
-        }
-        if (!isset($setting['post_grid_1']) || $setting['post_grid_1'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_1.php';
-            $this->all_blocks['ultimate-post_post-grid-1'] = new \ULTP\blocks\Post_Grid_1();
-        }
-        if (!isset($setting['post_grid_2']) || $setting['post_grid_2'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_2.php';
-            $this->all_blocks['ultimate-post_post-grid-2'] = new \ULTP\blocks\Post_Grid_2();
-        }
-        if (!isset($setting['post_grid_3']) || $setting['post_grid_3'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_3.php';
-            $this->all_blocks['ultimate-post_post-grid-3'] = new \ULTP\blocks\Post_Grid_3();
-        }
-        if (!isset($setting['post_grid_4']) || $setting['post_grid_4'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_4.php';
-            $this->all_blocks['ultimate-post_post-grid-4'] = new \ULTP\blocks\Post_Grid_4();
-        }
-        if (!isset($setting['post_grid_5']) || $setting['post_grid_5'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_5.php';
-            $this->all_blocks['ultimate-post_post-grid-5'] = new \ULTP\blocks\Post_Grid_5();
-        }
-        if (!isset($setting['post_grid_6']) || $setting['post_grid_6'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_6.php';
-            $this->all_blocks['ultimate-post_post-grid-6'] = new \ULTP\blocks\Post_Grid_6();
-        }
-        if (!isset($setting['post_grid_7']) || $setting['post_grid_7'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Grid_7.php';
-            $this->all_blocks['ultimate-post_post-grid-7'] = new \ULTP\blocks\Post_Grid_7();
-        }
-        if (!isset($setting['post_slider_1']) || $setting['post_slider_1'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Slider_1.php';
-            $this->all_blocks['ultimate-post_post-slider-1'] = new \ULTP\blocks\Post_Slider_1();
-        }
-        if (!isset($setting['post_module_1']) || $setting['post_module_1'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Module_1.php';
-            $this->all_blocks['ultimate-post_post-module-1'] = new \ULTP\blocks\Post_Module_1();
-        }
-        if (!isset($setting['post_module_2']) || $setting['post_module_2'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Post_Module_2.php';
-            $this->all_blocks['ultimate-post_post-module-2'] = new \ULTP\blocks\Post_Module_2();
-        }
-        if (!isset($setting['heading']) || $setting['heading'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Heading.php';
-            $this->all_blocks['ultimate-post_heading'] = new \ULTP\blocks\Heading();
-        }
-        if (!isset($setting['image']) || $setting['image'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Image.php';
-            $this->all_blocks['ultimate-post_image'] = new \ULTP\blocks\Image();
-        }
-        if (!isset($setting['taxonomy']) || $setting['taxonomy'] == 'yes') {
-            require_once ULTP_PATH.'blocks/Taxonomy.php';
-            $this->all_blocks['ultimate-post_ultp-taxonomy'] = new \ULTP\blocks\Taxonomy();
-        }
-        
-        require_once ULTP_PATH.'blocks/Archive_Title.php';
-        $this->all_blocks['ultimate-post_archive-title'] = new \ULTP\blocks\Archive_Title();
-    }
-
-
-    /**
-	 * Necessary Requires Class 
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function requires() {
-        require_once ULTP_PATH.'classes/Notice.php';
-        require_once ULTP_PATH.'classes/Styles.php';
-        require_once ULTP_PATH.'classes/Options.php';
-        require_once ULTP_PATH.'classes/REST_API.php';
-        require_once ULTP_PATH.'classes/Caches.php';
-        new \ULTP\REST_API();
-        new \ULTP\Caches();
-        new \ULTP\Options();
-        new \ULTP\Styles();
-        new \ULTP\Notice();
-
-        require_once ULTP_PATH.'classes/Deactive.php';
-        new \ULTP\Deactive();
-    }
-
-
-    /**
-	 * Block Categories Initialization
-     * 
-     * @since v.1.0.0
-     * @param $categories(ARRAY) | $post (ARRAY)
-	 * @return NULL
-	 */
-    public function register_category_callback( $categories, $post ) {
-        return array_merge(
-            array(
-                array( 
-                    'slug' => 'ultimate-post', 
-                    'title' => __( 'PostX - Gutenberg Post Blocks', 'ultimate-post' ) 
-                )
-            ), $categories 
-        );
-    }
-
-    
-    /**
-	 * Post View Counter for Every Post
-     * 
-     * @since v.1.0.0
-     * @param NUMBER | Post ID
-	 * @return NULL
-	 */
-    public function popular_posts_tracker_callback($post_id) {
-        if (!is_single()){ return; }
-        global $post;
-        $post_id = $post->ID;
-        if ($post_id) {
-            $has_cookie = isset( $_COOKIE['ultp_view_'.$post_id] ) ? $_COOKIE['ultp_view_'.$post_id] : false;
-            if (!$has_cookie) {
-                $count = (int)get_post_meta( $post_id, '__post_views_count', true );
-                update_post_meta($post_id, '__post_views_count', $count ? (int)$count + 1 : 1 );
-                setcookie( 'ultp_view_'.$post_id, 1, time() + 86400, COOKIEPATH ); // 1 days cookies
-            }
-        }
-    }
-
-
-    /**
-	 * Set Image Size
-     * 
-     * @since v.1.0.0
-	 * @return NULL
-	 */
-    public function add_image_size() {
-        $size_disable = ultimate_post()->get_setting('disable_image_size');
-        if ($size_disable != 'yes') {
-            add_image_size('ultp_layout_landscape_large', 1200, 800, true);
-            add_image_size('ultp_layout_landscape', 870, 570, true);
-            add_image_size('ultp_layout_portrait', 600, 900, true);
-            add_image_size('ultp_layout_square', 600, 600, true);
-        }
-    }
-
-
-    /**
-	 * Include Addons Directory
-     * 
-     * @since v.1.0.0
-	 * @return NULL
+	/**
+	 * Include all addons from the addons directory.
+	 *
+	 * @since v.1.0.0
+	 * @return void
 	 */
 	public function include_addons() {
-		$addons_dir = array_filter(glob(ULTP_PATH.'addons/*'), 'is_dir');
-		if (count($addons_dir) > 0) {
-			foreach( $addons_dir as $key => $value ) {
-				$addon_dir_name = str_replace(dirname($value).'/', '', $value);
-				$file_name = ULTP_PATH . 'addons/'.$addon_dir_name.'/init.php';
-				if ( file_exists($file_name) ) {
+		$addons_dir = array_filter( glob( ULTP_PATH . 'addons/*' ), 'is_dir' );
+		if ( count( $addons_dir ) > 0 ) {
+			foreach ( $addons_dir as $key => $value ) {
+				$addon_dir_name = str_replace( dirname( $value ) . '/', '', $value );
+				$file_name      = ULTP_PATH . 'addons/' . $addon_dir_name . '/init.php';
+				if ( file_exists( $file_name ) ) {
 					include_once $file_name;
 				}
 			}
 		}
-    }
+	}
 
 
-    /**
-	 * Addon Callback
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Add admin body class in editor.
+	 *
+	 * @since v.3.1.6
+	 * @param STRING $classes The existing admin body classes.
+	 * @return STRING Modified admin body classes.
 	 */
-    public function ultp_addon_callback() {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
-            return ;
-        }
-        $addon_name = sanitize_text_field($_POST['addon']);
-        $addon_value = sanitize_text_field($_POST['value']);
-        if ($addon_name) {
-            $addon_data = ultimate_post()->get_setting();
-            $addon_data[$addon_name] = $addon_value;
-            $GLOBALS['ultp_settings'][$addon_name] = $addon_value;
-            update_option('ultp_options', $addon_data);
-        }
-    }
+	public function add_admin_body_class( $classes ) {
+		$classes .= ' postx-admin-page ';
+		return $classes;
+	}
 
-
-    /**
-	 * Next Preview Callback of the Blocks
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Add body class in front end.
+	 *
+	 * @since v.3.1.6
+	 * @param ARRAY $classes The existing body classes.
+	 * @return ARRAY Modified body classes.
 	 */
-    public function ultp_next_prev_callback() {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
-            return ;
-        }
+	public function add_body_class( $classes ) {
+		$classes[] = 'postx-page';
+		return $classes;
+	}
 
-        $paged      = sanitize_text_field($_POST['paged']);
-        $blockId    = sanitize_text_field($_POST['blockId']);
-        $postId     = sanitize_text_field($_POST['postId']);
-        $blockRaw   = sanitize_text_field($_POST['blockName']);
-        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
-        
-        $blockName  = str_replace('_','/', $blockRaw);
-
-        if( $paged && $blockId && $postId && $blockName ) {
-            $post = get_post($postId); 
-            if (has_blocks($post->post_content)) {
-                $blocks = parse_blocks($post->post_content);
-                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
-            }
-        }
-    }
-
-
-    /**
-	 * Filter Callback of the Blocks
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Post view counter for every post.
+	 *
+	 * @since v.1.0.0
+	 * @param INT $post_id The post ID.
+	 * @return NULL No return value.
 	 */
-    public function filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy) {
-        foreach ($blocks as $key => $value) {
-            if($blockName == $value['blockName']) {
-                if($value['attrs']['blockId'] == $blockId) {
-                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                    if($taxonomy) {
-                        $value['attrs']['queryTaxValue'] = json_encode(array($taxonomy));
-                        $value['attrs']['queryTax'] = $taxtype;
-                    }
-                    if(isset($value['attrs']['queryNumber'])){
-                        $value['attrs']['queryNumber'] = $value['attrs']['queryNumber'];
-                    }
-                    $attr = array_merge($attr, $value['attrs']);
-                    echo $this->all_blocks[$blockRaw]->content($attr, true);
-                    die();
-                }
-            }
-            if(!empty($value['innerBlocks'])){
-                $this->filter_block_return($value['innerBlocks'], $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
-            }
-        }
-    }
+	public function popular_posts_tracker_callback( $post_id ) {
+		if ( ! is_single() ) {
+			return;
+		}
+		global $post;
+		$post_id  = isset( $post->ID ) ? $post->ID : '';
+		$isEnable = apply_filters( 'ultp_view_cookies', true );
+		// add_filter( 'ultp_view_cookies', '__return_false' );
+		$cookies_disable = ultimate_post()->get_setting( 'disable_view_cookies' );
+		if ( $post_id && $isEnable && $cookies_disable != 'yes' ) {
+			$has_cookie = isset( $_COOKIE[ 'ultp_view_' . $post_id ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ 'ultp_view_' . $post_id ] ) ) : false;
+			if ( ! $has_cookie ) {
+				$count = (int) get_post_meta( $post_id, '_ultp_post_views_count', true );
+				update_post_meta( $post_id, '_ultp_post_views_count', $count ? (int) $count + 1 : 1 );
+				setcookie( 'ultp_view_' . $post_id, 1, time() + 86400, COOKIEPATH ); // 1 days cookies
+			}
+		}
+	}
 
-
-    /**
-	 * Filter Callback of the Blocks
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Set image sizes for the plugin.
+	 *
+	 * @since v.1.0.0
+	 * @return void No return value.
 	 */
-    public function ultp_filter_callback() {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local){
-            return ;
-        }
-     
-        $taxtype    = sanitize_text_field($_POST['taxtype']);
-        $blockId    = sanitize_text_field($_POST['blockId']);
-        $postId     = sanitize_text_field($_POST['postId']);
-        $taxonomy   = sanitize_text_field($_POST['taxonomy']);
-        $blockRaw   = sanitize_text_field($_POST['blockName']);
-        $blockName  = str_replace('_','/', $blockRaw);
+	public function add_image_size() {
+		$size_disable = ultimate_post()->get_setting( 'disable_image_size' );
+		if ( $size_disable != 'yes' ) {
+			add_image_size( 'ultp_layout_landscape_large', 1200, 800, true );
+			add_image_size( 'ultp_layout_landscape', 870, 570, true );
+			add_image_size( 'ultp_layout_portrait', 600, 900, true );
+			add_image_size( 'ultp_layout_square', 600, 600, true );
+		}
+	}
 
-        if( $taxtype ) {
-            $post = get_post($postId); 
-            if (has_blocks($post->post_content)) {
-                $blocks = parse_blocks($post->post_content);
-                $this->filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
-            }
-        }
-    }
-
-
-    /**
-	 * Pagination of the Blocks
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Block categories initialization.
+	 *
+	 * @since v.1.0.0
+	 * @param ARRAY $categories The block categories.
+	 * @param ARRAY $post The post object.
+	 * @return ARRAY Modified block categories.
 	 */
-    public function ultp_pagination_callback() {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'ultp-nonce') && $local) {
-            return ;
-        }
+	public function register_category_callback( $categories, $post ) {
+		$attr = array(
+			array(
+				'slug'  => 'ultimate-post',
+				'title' => __( 'PostX - Gutenberg Post Blocks', 'ultimate-post' ),
+			),
+			array(
+				'slug'  => 'postx-site-builder',
+				'title' => __( 'PostX Site Builder', 'ultimate-post' ),
+			),
+		);
+		return array_merge( $attr, $categories );
+	}
 
-        $paged      = sanitize_text_field($_POST['paged']);
-        $blockId    = sanitize_text_field($_POST['blockId']);
-        $postId     = sanitize_text_field($_POST['postId']);
-        $blockRaw   = sanitize_text_field($_POST['blockName']);
-        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
-
-        $blockName  = str_replace('_','/', $blockRaw);
-
-        if($paged) {
-            $post = get_post($postId); 
-            if (has_blocks($post->post_content)) {
-                $blocks = parse_blocks($post->post_content);
-                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
-            }
-        }
-    }
-
-
-    /**
-	 * Blocks Content Start
-     * 
-     * @since v.1.0.0
-	 * @return STRING
+	/**
+	 * Plugin activation callback.
+	 *
+	 * @since v.1.1.0
+	 * @param STRING $plugin The plugin file path.
+	 * @return NULL No return value.
 	 */
-    public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder) {
-        foreach ($blocks as $key => $value) {
-            if($blockName == $value['blockName']) {
-                if($value['attrs']['blockId'] == $blockId) {
-                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true); 
-                    $value['attrs']['paged'] = $paged;
-                    if ($builder) {
-                        $value['attrs']['builder'] = $builder;
-                    }
-                    $attr = array_merge($attr, $value['attrs']);
-                    echo $this->all_blocks[$blockRaw]->content($attr, true);
-                    die();
-                }
-            }
-            if(!empty($value['innerBlocks'])){
-                $this->block_return($value['innerBlocks'], $paged, $blockId, $blockRaw, $blockName, $builder);
-            }
-        }
-    }
+	public function ultp_plugin_activation( $plugin ) {
+		if ( wp_doing_ajax() ) {
+			return;
+		}
+		if ( $plugin == ULTP_BASE ) {
+			if ( wp_doing_ajax() || is_network_admin() || isset( $_GET['activate-multi'] ) || isset( $_POST['action'] ) && 'activate-selected' == $_POST['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.NonceVerification.Missing -- Read-only check for bulk/multi activation.
+				return;
+			}
+			$first_run = ultimate_post()->get_setting( 'init_setup' ) != 'yes';
+			if ( $first_run ) {
+				ultimate_post()->set_setting( 'init_setup', 'yes' );
+			}
+			// Only a single activation from plugins.php?action=activate redirects. CLI, cron and programmatic activations continue.
+			if ( ! $this->is_single_admin_activation( $plugin ) ) {
+				return;
+			}
+			if ( $first_run ) {
+				wp_safe_redirect( admin_url( 'admin.php?page=ultp-setup-wizard' ) );
+				exit;
+			} else {
+				wp_safe_redirect( admin_url( 'admin.php?page=ultp-settings#home' ) );
+				exit;
+			}
+		}
+	}
 
+	/**
+	 * Whether the current request is the admin single-plugin activation link for this plugin.
+	 *
+	 * @since v.1.1.0
+	 * @param STRING $plugin The plugin file path.
+	 * @return BOOLEAN
+	 */
+	private function is_single_admin_activation( $plugin ) {
+		if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() || ! is_admin() ) {
+			return false;
+		}
+		if ( ! isset( $_GET['action'], $_GET['plugin'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the request type; core verifies the nonce before activate_plugin().
+			return false;
+		}
+		$action = sanitize_key( wp_unslash( $_GET['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- See above.
+		$target = sanitize_text_field( wp_unslash( $_GET['plugin'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- See above.
+		return 'activate' === $action && $plugin === $target;
+	}
+
+	/**
+	 * Enqueue option panel CSS and JS scripts.
+	 *
+	 * @since v.1.0.0
+	 * @return void No return value.
+	 */
+	public function register_option_panel_scripts_callback() {
+		// Menu visibility and plugin links are shared by all site-admin screens.
+		wp_enqueue_style( 'ultp-admin-shared-style', ULTP_URL . 'assets/css/ultp-admin-shared.css', array(), ULTP_VER );
+		wp_enqueue_script( 'ultp-admin-shared-script', ULTP_URL . 'assets/js/ultp-admin-shared.js', array( 'jquery' ), ULTP_VER, true );
+		wp_localize_script( 'ultp-admin-shared-script', 'ultp_admin_menu', array( 'addon_submenus' => Options::get_addon_submenu_visibility() ) );
+
+		$screen = get_current_screen();
+		if ( ! $screen ) {
+			return;
+		}
+		$is_settings       = 'toplevel_page_ultp-settings' === $screen->id;
+		$is_wizard         = 'postx_page_ultp-setup-wizard' === $screen->id;
+		$post_type         = $screen->post_type;
+		$is_postx_post     = in_array( $screen->base, array( 'post', 'edit' ), true ) && in_array( $post_type, array( 'ultp_builder', 'ultp_templates', 'ultp_custom_font' ), true );
+		$has_video_metabox = 'post' === $screen->base && 'post' === $post_type && 'true' === ultimate_post()->get_setting( 'ultp_builder' );
+		if ( ! $is_settings && ! $is_wizard && ! $is_postx_post && ! $has_video_metabox && ! $screen->is_block_editor() ) {
+			return;
+		}
+
+		$show_upsell = Xpo::show_upsell();
+
+		$is_woocommerce_active = class_exists( 'WooCommerce' ) ? true : false;
+
+		$option_dependencies = array( 'jquery', 'ultp-admin-shared-script' );
+		if ( $is_settings ) {
+			wp_enqueue_style( 'wp-color-picker' );
+			wp_enqueue_script( 'wp-color-picker' );
+			$option_dependencies[] = 'wp-color-picker';
+		}
+
+		wp_enqueue_script( 'ultp-option-script', ULTP_URL . 'assets/js/ultp-option.js', $option_dependencies, ULTP_VER, true );
+		wp_enqueue_style( 'ultp-option-style', ULTP_URL . 'assets/css/ultp-option.css', array( 'ultp-admin-shared-style' ), ULTP_VER );
+		wp_localize_script(
+			'ultp-option-script',
+			'ultp_option_panel',
+			array(
+				'url'                => ULTP_URL,
+				'version'            => ULTP_VER,
+				'show_upsell'      => $show_upsell,
+				'security'           => wp_create_nonce( 'ultp-admin-nonce' ),
+				'ajax'               => admin_url( 'admin-ajax.php' ),
+				'settings'           => ultimate_post()->get_client_settings(),
+				'post_type'          => $post_type,
+				'saved_template_url' => admin_url( 'admin.php?page=ultp-settings#saved-templates' ),
+				'builder_url'        => admin_url( 'admin.php?page=ultp-settings#builder' ),
+				'woocommerce'        => $is_woocommerce_active,
+			)
+		);
+
+		if ( $post_type == 'ultp_custom_font' ) {
+			$font_settings = ultimate_post()->get_setting( 'ultp_custom_font' );
+			if ( $font_settings == 'true' ) {
+				// Pass the font post so uploads send its ID; Custom_Font allows SVG only for that post.
+				wp_enqueue_media( array( 'post' => get_the_ID() ) );
+			}
+		}
+
+		/* === Installation Wizard === */
+		if ( $is_wizard ) {
+			wp_enqueue_style( 'wp-components' );
+			wp_enqueue_script( 'ultp-initial-setup-script', ULTP_URL . 'assets/js/ultp_initial_setup_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components' ), ULTP_VER, true );
+			wp_set_script_translations( 'ultp-initial-setup-script', 'ultimate-post', ULTP_PATH . 'languages/' );
+		}
+
+		/* === Builder And Setting Pannel === */
+		if ( 'post' === $screen->base && 'ultp_builder' === $post_type ) {
+			wp_enqueue_script( 'ultp-conditions-script', ULTP_URL . 'addons/builder/assets/js/conditions.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-components', 'wp-plugins', 'wp-data', 'wp-editor', 'wp-blocks', 'wp-hooks' ), ULTP_VER, true );
+			wp_localize_script(
+				'ultp-conditions-script',
+				'ultp_condition',
+				array(
+					'url'         => ULTP_URL,
+					'show_upsell'      => $show_upsell,
+					'builder_url' => admin_url( 'admin.php?page=ultp-settings#builder' ),
+				)
+			);
+			wp_set_script_translations( 'ultp-conditions-script', 'ultimate-post', ULTP_PATH . 'languages/' );
+		}
+
+		/* === Dashboard === */
+		if ( $is_settings ) {
+			wp_enqueue_style( 'wp-components' );
+			wp_enqueue_script( 'ultp-dashboard-script', ULTP_URL . 'assets/js/ultp_dashboard_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components', 'wp-blocks', 'wp-data', 'wp-hooks' ), ULTP_VER, true );
+			wp_localize_script(
+				'ultp-dashboard-script',
+				'ultp_dashboard_pannel',
+				array_merge(
+					array(
+						'ajax'              => admin_url( 'admin-ajax.php' ),
+						'security'          => wp_create_nonce( 'ultp-admin-nonce' ),
+						'url'               => ULTP_URL,
+						'show_upsell'      => $show_upsell,
+						// The menu capability is filterable; restrict saved secrets to administrators.
+						'settings'          => current_user_can( 'manage_options' ) ? ultimate_post()->get_setting() : ultimate_post()->get_client_settings(),
+						'addons_settings'   => apply_filters( 'ultp_settings', array() ),
+						'builder_url'       => admin_url( 'admin.php?page=ultp-settings#builder' ),
+						'version'           => ULTP_VER,
+						'setup_wizard_link' => admin_url( 'admin.php?page=ultp-setup-wizard' ),
+						'pro_outdated'      => defined( 'ULTP_PRO_VER' ) && ( ! defined( 'ULTP_PRO_EDITOR_API' ) || ULTP_PRO_EDITOR_API < ULTP_PRO_MIN_EDITOR_API || Extended_Compat::addon_outdated() ),
+						'plugins_url'       => admin_url( 'plugins.php' ),
+						'home_url'          => home_url(),
+						'generalDiscount'   => get_transient( 'ultp_generalDiscount' ),
+						'helloBar'          => Notice::get_hellobar_config(),
+					),
+					Xpo::get_wow_products_details()
+				)
+			);
+			wp_set_script_translations( 'ultp-dashboard-script', 'ultimate-post', ULTP_PATH . 'languages/' );
+		}
+	}
+
+	/**
+	 * Enqueue backend CSS and JS scripts for the block editor.
+	 *
+	 * @since v.1.0.0
+	 * @return void No return value.
+	 */
+	public function register_block_scripts_editor_area() {
+		ultimate_post()->register_scripts_common();
+		global $pagenow;
+		$depends = 'wp-editor';
+		if ( $pagenow === 'widgets.php' ) {
+			$depends = 'wp-edit-widgets';
+		}
+		wp_enqueue_script( 'ultp-blocks-editor-script', ULTP_URL . 'assets/js/editor.blocks.js', array( 'wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-api-fetch', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-hooks', $depends ), ULTP_VER, true );
+		wp_enqueue_style( 'ultp-blocks-editor-css', ULTP_URL . 'assets/css/blocks.editor.css', array(), ULTP_VER );
+		if ( is_rtl() ) {
+			wp_enqueue_style( 'ultp-blocks-editor-rtl-css', ULTP_URL . 'assets/css/rtl.css', array(), ULTP_VER );
+		}
+		$show_upsell = Xpo::show_upsell();
+		$post_type   = get_post_type();
+
+		// Custom Font Support Added
+		$font_settings = ultimate_post()->get_setting( 'ultp_custom_font' );
+		$custom_fonts  = array();
+		if ( $font_settings == 'true' ) {
+			$args  = array(
+				'post_type'   => 'ultp_custom_font',
+				'post_status' => 'publish',
+				'numberposts' => -1,
+				'order'       => 'ASC',
+			);
+			$posts = get_posts( $args );
+			if ( $posts ) {
+				foreach ( $posts as $post ) {
+					setup_postdata( $post );
+					$font = get_post_meta( $post->ID, '_ultp_font_settings', true );
+
+					if ( $font ) {
+						array_push(
+							$custom_fonts,
+							array(
+								'title' => $post->post_title,
+								'font'  => $font,
+							)
+						);
+					}
+				}
+				wp_reset_postdata();
+			}
+		}
+
+		wp_localize_script(
+			'ultp-blocks-editor-script',
+			'ultp_data',
+			array(
+				'url'                => ULTP_URL,
+				'ajax'               => admin_url( 'admin-ajax.php' ),
+				'security'           => wp_create_nonce( 'ultp-admin-nonce' ),
+				'hide_import_btn'    => ultimate_post()->get_setting( 'hide_import_btn' ),
+				'premium_link'       => Xpo::generate_utm_link(),
+				'show_upsell'      => $show_upsell,
+				'archive'            => ultimate_post()->is_archive_builder(),
+				'settings'           => ultimate_post()->get_client_settings(),
+				'post_type'          => $post_type == 'premade' ? 'ultp_builder' : $post_type, // premade used for ultp.wpxpo.com
+				'date_format'        => get_option( 'date_format' ),
+				'time_format'        => get_option( 'time_format' ),
+				'blog'               => get_current_blog_id(),
+				'affiliate_id'       => apply_filters( 'ultp_affiliate_id', false ),
+				'category_url'       => admin_url( 'edit-tags.php?taxonomy=category' ),
+				'disable_image_size' => ultimate_post()->get_setting( 'disable_image_size' ),
+				'dark_logo'          => get_option( 'ultp_site_dark_logo' ) ? get_option( 'ultp_site_dark_logo' ) : false,
+				'builder_url'        => admin_url( 'admin.php?page=ultp-settings#builder' ),
+				'custom_fonts'       => $custom_fonts,
+				'editor_api'         => ULTP_EDITOR_API,
+				'block_style_api'    => ULTP_BLOCK_STYLE_API,
+				'plugins_url'        => admin_url( 'plugins.php' ),
+			)
+		);
+		wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
+	}
+
+
+	/**
+	 * Fire when plugin is first installed.
+	 *
+	 * @since v.1.0.0
+	 * @return void No return value.
+	 */
+	public function plugin_activation_hook() {
+		$data        = get_option( 'ultp_options', array() );
+		$currentDate = new \DateTime();
+		$currentDate->setTime( 0, 0, 0, 0 );
+		$init_data = array(
+			'preloader_style'             => 'style1',
+			'preloader_color'             => '#037fff',
+			'container_width'             => '1140',
+			'hide_import_btn'             => '',
+			'disable_image_size'          => '',
+			'disable_view_cookies'        => '',
+			'enable_google_fonts'         => '',
+			'ultp_templates'              => 'true',
+			'ultp_elementor'              => 'true',
+			'ultp_table_of_content'       => 'true',
+			'ultp_builder'                => 'true',
+			'ultp_dynamic_content'        => 'true',
+			'ultp_custom_font'            => 'true',
+			'post_grid_1'                 => 'yes',
+			'post_grid_2'                 => 'yes',
+			'post_grid_3'                 => 'yes',
+			'post_grid_4'                 => 'yes',
+			'post_grid_5'                 => 'yes',
+			'post_grid_6'                 => 'yes',
+			'post_grid_7'                 => 'yes',
+			'post_list_1'                 => 'yes',
+			'post_list_2'                 => 'yes',
+			'post_list_3'                 => 'yes',
+			'post_list_4'                 => 'yes',
+			'post_module_1'               => 'yes',
+			'post_module_2'               => 'yes',
+			'post_slider_1'               => 'yes',
+			'post_slider_2'               => 'yes',
+			'heading'                     => 'yes',
+			'image'                       => 'yes',
+			'taxonomy'                    => 'yes',
+			'wrapper'                     => 'yes',
+			'news_ticker'                 => 'yes',
+			'accordion'                   => 'yes',
+			'star_rating'                 => 'yes',
+			'youtube_gallery'             => 'yes',
+			'builder_advance_post_meta'   => 'yes',
+			'builder_archive_title'       => 'yes',
+			'builder_author_box'          => 'yes',
+			'builder_post_next_previous'  => 'yes',
+			'builder_post_author_meta'    => 'yes',
+			'builder_post_breadcrumb'     => 'yes',
+			'builder_post_category'       => 'yes',
+			'builder_post_comment_count'  => 'yes',
+			'builder_post_comments'       => 'yes',
+			'builder_post_content'        => 'yes',
+			'builder_post_date_meta'      => 'yes',
+			'builder_post_excerpt'        => 'yes',
+			'builder_post_featured_image' => 'yes',
+			'builder_post_reading_time'   => 'yes',
+			'builder_post_social_share'   => 'yes',
+			'builder_post_tag'            => 'yes',
+			'builder_post_title'          => 'yes',
+			'builder_post_view_count'     => 'yes',
+			'save_version'                => wp_rand( 1, 1000 ),
+			'activated_date'              => $currentDate->getTimestamp(),
+		);
+		if ( empty( $data ) ) {
+			update_option( 'ultp_options', $init_data );
+			$GLOBALS['ultp_settings'] = $init_data;
+		} else {
+			foreach ( $init_data as $key => $single ) {
+				if ( ! isset( $data[ $key ] ) ) {
+					$data[ $key ] = $single;
+				}
+			}
+			update_option( 'ultp_options', $data );
+			$GLOBALS['ultp_settings'] = $data;
+		}
+		if ( ! get_transient( 'wpxpo_installation_date' ) ) {
+			set_transient( 'wpxpo_installation_date', 'yes', 5 * DAY_IN_SECONDS ); // 5 Days Notice
+		}
+	}
 }
